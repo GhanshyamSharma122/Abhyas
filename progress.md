@@ -10,6 +10,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - Working on: server complete for main branch (41 server tests pass); starting the frontend (`client/src`)
 - Last verified: 2026-12-25 `npm test -w server` -> 8 files, 41 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
+- Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
 - Next step: build the client in small commits (FE-01–14 foundation, UI-01–27 components, PAGE-01–24 screens), then run `npm test` and `npm run build -w client`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
@@ -116,11 +117,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] LOGIC-11 services/sample
 - [x] LOGIC-12 Prompts: quiz, qna, keyPoints, feedback, followUp, decisionFallback
 - [x] LOGIC-13 providers/index.js
-- [~] LOGIC-14 LLM providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
-- [~] LOGIC-15 Decision providers: mock, llm, prism (mock path tested; real Sarvam calls pending TM-02)
-- [~] LOGIC-16 STT providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
-- [~] LOGIC-17 OCR providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
-- [~] LOGIC-18 TTS providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
+- [~] LOGIC-14 LLM providers: mock, sarvam (live smoke call passed 2026-12-25: budget floor 4096, retry 8192, ANSWER wrapper stripped; full generation live check pending TM-02)
+- [~] LOGIC-15 Decision providers: mock, llm, prism (live smoke call passed 2026-12-25: Prism answered p0/contradiction; real grading in Hindi and English pending TM-02)
+- [~] LOGIC-16 STT providers: mock, sarvam (live smoke call passed 2026-12-25: Saaras transcribed TTS English and Hindi WAVs; phone microphone test pending TM-02)
+- [~] LOGIC-17 OCR providers: mock, sarvam (live smoke call passed 2026-12-25: Document AI read a PNG with printed text in 11 s; handwritten photo check pending TM-02)
+- [~] LOGIC-18 TTS providers: mock, sarvam (live smoke calls passed 2026-12-25: Bulbul Hindi and English WAVs; English speaker must be `shubh_enhi_ads`)
 - [x] LOGIC-19 jobs: OCR and generation loops
 - [x] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
 - [x] LOGIC-21 jobs: temp file cleanup
@@ -293,3 +294,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | DATA-11, API-31 (fix) | Fixed conditional `count` schema (`.when` needed a number schema) and added `requireAuth` to `GET /generation-jobs/:id`; both found by the first API test run | server/src/middlewares/validate.js, server/src/routes/job.routes.js | auth API test 5/5; later full suite 41/41 | fix: conditional count schema and auth on generation job route |
 | 2026-12-25 | OpenCode agent | TA-01–15 | Added API tests for all 15 plan §22.2 flows (auth, cookie, ownership, validation, generation + append jobs, mistakes lifecycle, empty answer, cascade delete, upload checks, error shape, recovery/duplicate guard, temp cleanup, samples load/race/edit/secret key) plus stats, follow-ups, OCR, speech cache; tests run on MongoDB in Docker (`abhyas-mongo`) with one database per file; removed `mongodb-memory-server`; README test section | server/tests/helpers.js, server/tests/api/*, server/tests/setup-env.js, server/package.json, package-lock.json, README.md | `npx -y npm@11 test -w server`: 8 files, 41 tests passed (MongoDB 8.2.7 in Docker) | TA-01-15: API tests against Docker MongoDB, remove mongodb-memory-server |
 | 2026-12-25 | OpenCode agent | status, docs | Marked verified units done; kept PDF path, real Sarvam providers and startup wiring open; recorded Docker MongoDB test decision and API `id` shape | progress.md, DECISIONS.md | statuses reflect passing 41-test server run | docs: update progress statuses and decisions after server tests |
+| 2026-12-25 | OpenCode agent | LOGIC-14-18 (live), TM-02 (part) | Ran a live smoke test against Sarvam with the owner key: Prism, OCR (PNG), TTS (hi/en) and STT (on the TTS WAVs) passed. Found sarvam-105b with `reasoning_effort: low` spends ~1500-3500 reasoning tokens and returns empty content at the planned 150/200 maxTokens; provider now starts at 4096 tokens, retries once at 8192, and strips stray ANSWER wrappers. `.env.example` English speaker typo fixed. Local `.env` provider settings corrected (`DECISION_PROVIDER=prism`, `SARVAM_TTS_SPEAKER_EN=shubh_enhi_ads`) without printing secrets | server/src/providers/llm/sarvam.js, server/tests/unit/llm-sarvam.test.js, .env.example, DECISIONS.md, progress.md | unit tests 25/25 pass; live provider calls verified (unit tests cover the new LLM behaviour) | fix: Sarvam LLM token budget and TTS speaker after live smoke test |
