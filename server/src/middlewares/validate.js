@@ -2,7 +2,7 @@ import Joi from 'joi';
 import { AppError } from '../utils/AppError.js';
 
 const id = Joi.string().hex().length(24);
-const lang = Joi.string().valid('en-IN', 'hi-IN');
+const lang = Joi.string().valid('en-IN', 'hi-IN', 'bn-IN', 'mr-IN', 'ta-IN', 'te-IN');
 const gradingMode = Joi.string().valid('lenient', 'balanced', 'strict');
 
 export const registerSchema = Joi.object({

@@ -503,6 +503,10 @@ export function CreateSetForm({ kind, defaultLanguage }: CreateSetFormProps) {
         >
           <option value="en-IN">{en.languages['en-IN']}</option>
           <option value="hi-IN">{en.languages['hi-IN']}</option>
+          <option value="bn-IN">{en.languages['bn-IN']}</option>
+          <option value="mr-IN">{en.languages['mr-IN']}</option>
+          <option value="ta-IN">{en.languages['ta-IN']}</option>
+          <option value="te-IN">{en.languages['te-IN']}</option>
         </Select>
       </div>
 

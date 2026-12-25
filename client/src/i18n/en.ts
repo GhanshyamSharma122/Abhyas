@@ -7,7 +7,11 @@ export const en = {
   languages: {
     'en-IN': 'English',
     'hi-IN': 'हिंदी',
-  } as Record<'en-IN' | 'hi-IN', string>,
+    'bn-IN': 'বাংলা',
+    'mr-IN': 'मराठी',
+    'ta-IN': 'தமிழ்',
+    'te-IN': 'తెలుగు',
+  } as Record<'en-IN' | 'hi-IN' | 'bn-IN' | 'mr-IN' | 'ta-IN' | 'te-IN', string>,
   common: {
     loading: 'Loading…',
     errorTitle: 'Something went wrong.',
