@@ -1,0 +1,20 @@
+// Deterministic env for every test run; overrides anything in the root .env.
+process.env.NODE_ENV = 'test';
+process.env.PORT = '8000';
+process.env.MONGO_URI = 'mongodb://127.0.0.1:27017/abhyas-test';
+process.env.JWT_SECRET = 'test-secret-that-is-at-least-32-characters-long';
+process.env.CORS_ORIGIN = 'http://localhost:5173,http://localhost:8000';
+process.env.COOKIE_SECURE = 'false';
+process.env.APP_TIMEZONE = 'Asia/Kolkata';
+process.env.LOG_LEVEL = 'silent';
+process.env.LLM_PROVIDER = 'mock';
+process.env.DECISION_PROVIDER = 'mock';
+process.env.STT_PROVIDER = 'mock';
+process.env.OCR_PROVIDER = 'mock';
+process.env.TTS_PROVIDER = 'mock';
+process.env.SARVAM_API_KEY = '';
+process.env.SARVAM_BASE_URL = 'https://api.sarvam.ai';
+process.env.SARVAM_LLM_MODEL = 'sarvam-105b';
+process.env.SARVAM_TTS_SPEAKER_HI = 'aparna_hi_customer';
+process.env.SARVAM_TTS_SPEAKER_EN = 'shubh_enhi_ads';
+process.env.USER_DAILY_AI_LIMIT = '200';

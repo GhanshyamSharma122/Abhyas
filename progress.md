@@ -231,11 +231,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 Mark `[x]` only after a run that passed, and note it in the log. A later change that breaks a test sets it back to `[~]`.
 
 ### Unit tests (§22.1)
-- [ ] TU-01 Batching table
-- [ ] TU-02 Grading vectors
-- [ ] TU-03 JSON repair and think-block removal
-- [ ] TU-04 Hindi sentence split
-- [ ] TU-05 Question hash equality
+- [x] TU-01 Batching table
+- [x] TU-02 Grading vectors
+- [x] TU-03 JSON repair and think-block removal
+- [x] TU-04 Hindi sentence split
+- [x] TU-05 Question hash equality
 
 ### API tests (§22.2)
 - [ ] TA-01 1 register, duplicate, wrong password
@@ -289,3 +289,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | LOGIC-01–18,24–25 | Built services (auth, set CRUD/attempts for quiz and Q&A, generation, grading, mistakes, stats, usage, pdf, tts, samples), prompts, provider wrapper and mock/sarvam/prism providers, fixtures incl. generated silence.wav and sample-sets.json from plan | server/src/services/*, server/src/prompts/*, server/src/providers/*, server/fixtures/* | built; automated checks pending | LOGIC-01–18,24–25: services, prompts, providers and fixtures (built, checks pending) |
 | 2026-12-25 | OpenCode agent | CORE-02, LOGIC-19–23 | Fixed logger redaction path for `api-subscription-key` (fast-redact needs bracket notation); built generation/OCR job worker, handlers, recovery/cleanup, media service with magic-byte checks, OCR job lookup, multipart validation helpers | server/src/config/logger.js, server/src/jobs/*, server/src/services/media.service.js, server/src/middlewares/upload.js, server/src/services/generation.service.js | worker modules load; batching/grading/parsing unit tests pass (18/18); API tests pending | LOGIC-19-23: job worker, handlers and media service |
 | 2026-12-25 | OpenCode agent | API-01–34 | Built controllers (auth, quiz, qna-sets, mistakes, media, jobs, stats, samples), route modules, API router with health + sample route, Express app with security/CORS/JSON/cookies/origin/rate limit/static/error wiring, and server startup/shutdown with recovery and worker start | server/src/controllers/*, server/src/routes/*, server/src/app.js, server/src/index.js | modules load; API tests pending | API-01-34: controllers, routes and app wiring (built, API tests pending) |
+| 2026-12-25 | OpenCode agent | TU-01–05 | Added vitest config, deterministic test env setup, and unit tests for batching table, grading vectors, JSON repair/think-block removal, Hindi sentence split, question hash equality | server/vitest.config.js, server/tests/setup-env.js, server/tests/unit/* | `npm test -w server -- tests/unit` 3 files, 18 tests passed | TU-01-05: vitest setup and unit tests |
