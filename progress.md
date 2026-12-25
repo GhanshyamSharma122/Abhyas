@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: implementation audit and release checks; frontend screens PAGE-01–24 are complete. Next: repair the Alpine Docker build, run fresh compose checks, then finish the remaining non-external verification.
+- Working on: ship-readiness for a live demo today; frontend screens PAGE-01–24 are complete. Next: run compose health and persistence checks, then polish the live deployment path.
 - Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
-- Blockers: real-provider phone checks, Sarvam terms approval, deployment credentials, calibration answers and public-release decisions need external input. The Docker build currently needs a cross-platform Rollup optional-dependency fix.
+- Blockers: real-provider phone checks, deployment credentials and calibration answers need external input. Public-release/BYOK work is deferred by the user.
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: fix and verify the Alpine Docker build, then run compose health and persistence checks. Product frontend FE-01 is complete.
+- Next step: commit the Alpine build fix, run compose health and persistence checks, then prepare the live-demo README and acceptance checklist. Product frontend FE-01 is complete.
 
 ## Units
 
@@ -37,7 +37,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] CORE-03 config/db.js
 - [x] CORE-04 config/constants.js
 - [x] CORE-05 app.js middleware order, helmet, CORS, static client
-- [~] CORE-06 index.js startup and shutdown (built; exercised only when the server is started in Docker, TM-01 pending)
+- [~] CORE-06 index.js startup and shutdown (Docker image build passed; compose startup check pending)
 - [x] CORE-07 utils/AppError.js and respond.js
 - [x] CORE-08 middlewares/error.js and error codes
 - [x] CORE-09 middlewares/auth.js
@@ -304,4 +304,5 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | Codex | API-07, API-15 | Added multipart PDF API coverage for quiz and Q&A creation. Tests verify 202 job responses, generation job kind and PDF payload metadata, plus missing-file validation. | server/tests/api/pdf.test.js | `npx vitest run tests/api/pdf.test.js`: 1 file, 2 tests passed | API-07/API-15 PDF upload path |
 | 2026-12-25 | Codex | SET-04 | Rechecked the committed workspace lockfile with npm's dry-run install. | package-lock.json | `npm ci --dry-run` passed; Node 24 emitted only the declared Node 22 engine warning | SET-04 lockfile verification |
 | 2026-12-25 | Codex | plan audit | Updated the older plan with the current repository rules, provider/job constraints, completed main-branch scope, official Sarvam language coverage and the remaining verification order. Removed the stale `mongodb-memory-server` test dependency note. | plan.md, progress.md | Documentation audit completed against the current code, package files and git history | docs: refresh plan and handoff |
+| 2026-12-25 | Codex | CORE-06 | Fixed the Alpine Docker build by installing the platform-native Rollup, Lightning CSS and Tailwind binaries omitted by cross-platform `npm ci`. | Dockerfile, progress.md | `docker compose build` passed with Node 22 Alpine and the client Vite build | CORE-06: fix Alpine native build dependencies |
 | 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |
