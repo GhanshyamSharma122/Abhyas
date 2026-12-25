@@ -74,7 +74,7 @@ function createSetSchema(kind) {
     language: lang.required(),
     count: Joi.number().integer().when('source.type', {
       is: Joi.valid('text', 'topic', 'pdf'),
-      then: Joi.required().min(1).max(max),
+      then: Joi.number().integer().min(1).max(max).required(),
       otherwise: Joi.optional(),
     }),
     source: source.required(),
