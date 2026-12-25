@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva and Mistakes (inside AppShell via `routes.tsx`); next PAGE-24 data-screen handling audit
+- Working on: implementation audit and release checks; frontend screens PAGE-01–24 are complete. Next: repair the Alpine Docker build, run fresh compose checks, then finish the remaining non-external verification.
 - Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
-- Blockers: PDF-path coverage, Docker fresh-clone checks and real-provider phone checks remain environment-dependent; public release also needs Sarvam's written terms response and deployment credentials.
+- Blockers: real-provider phone checks, Sarvam terms approval, deployment credentials, calibration answers and public-release decisions need external input. The Docker build currently needs a cross-platform Rollup optional-dependency fix.
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: complete the remaining environment-dependent checks: PDF-path test, Docker TM-01, real-provider TM-02, and public-release requirements; product frontend FE-01 is complete
+- Next step: fix and verify the Alpine Docker build, then run compose health and persistence checks. Product frontend FE-01 is complete.
 
 ## Units
 
@@ -303,4 +303,5 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | FE-01 (part), PAGE-01, 02, 23 | Wrote `main.tsx`, `App.tsx` (QueryClient defaults, global 401 handler, ToastHost, router) and `routes.tsx` (public routes only for now), plus Register, Login and NotFound pages; protected routes are added with the next screens | client/src/main.tsx, client/src/App.tsx, client/src/routes.tsx, client/src/pages/{Register,Login,NotFound}.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (start): app entry, auth pages, not found |
 | 2026-12-25 | Codex | API-07, API-15 | Added multipart PDF API coverage for quiz and Q&A creation. Tests verify 202 job responses, generation job kind and PDF payload metadata, plus missing-file validation. | server/tests/api/pdf.test.js | `npx vitest run tests/api/pdf.test.js`: 1 file, 2 tests passed | API-07/API-15 PDF upload path |
 | 2026-12-25 | Codex | SET-04 | Rechecked the committed workspace lockfile with npm's dry-run install. | package-lock.json | `npm ci --dry-run` passed; Node 24 emitted only the declared Node 22 engine warning | SET-04 lockfile verification |
+| 2026-12-25 | Codex | plan audit | Updated the older plan with the current repository rules, provider/job constraints, completed main-branch scope, official Sarvam language coverage and the remaining verification order. Removed the stale `mongodb-memory-server` test dependency note. | plan.md, progress.md | Documentation audit completed against the current code, package files and git history | docs: refresh plan and handoff |
 | 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |

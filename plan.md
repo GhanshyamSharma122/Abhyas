@@ -107,7 +107,7 @@ In development Vite (5173) proxies `/api` to Express (8000). In production Expre
 Runtime: Node `22` (`node:22-alpine`), MongoDB `8.0` (`mongo:8.0`), npm workspaces.
 
 Server: `express 5.1.0`, `mongoose 9.13.3`, `joi 17.13.9`, `multer 2.5.0`, `cors 2.8.5`, `dotenv 17.2.0`, `cookie-parser 1.4.7`, `bcryptjs 3.0.2`, `jsonwebtoken 9.0.2`, `helmet 8.1.0`, `express-rate-limit 7.5.0`, `pino 9.7.0`, `pino-http 10.5.0`, `pdf.js-extract 0.2.1`, `file-type 21.3.4`, `sarvamai 1.1.23`.
-Server dev: `nodemon 3.1.10`, `vitest 4.1.12`, `supertest 7.1.4`, `mongodb-memory-server 12.0.0` (tests only).
+Server dev: `nodemon 3.1.10`, `vitest 4.1.12`, `supertest 7.1.4`. API tests use a Docker MongoDB service so test data matches the supported runtime.
 
 Client: `react 19.1.0`, `react-dom 19.1.0`, `react-router 7.18.7`, `@tanstack/react-query 5.81.5`.
 Client dev: `vite 7.3.8`, `@vitejs/plugin-react 4.6.0`, `typescript 5.8.3`, `tailwindcss 4.1.18`, `@tailwindcss/vite 4.1.18`, `@types/react 19.1.8`, `@types/react-dom 19.1.6`, `vitest 4.1.12`.
@@ -1397,6 +1397,20 @@ A **unit** is one thing that can be checked on its own: an endpoint, data model,
 5. Commit the code and `progress.md` together: `<ID>: <what>`. The log row records this commit message, not a hash, which does not exist until after the commit. Then `git push`, so the next agent has the latest work.
 
 Do not save the updates for the end of a session. Never delete or rewrite old log rows. Anything built that has no item gets a new ID in the right group. Tick a §27 box when all units it covers are `[x]`. Never write secrets or user data in these files.
+
+### 26.1 Current execution addendum
+
+This addendum updates the older plan without changing the product scope. The repository is `https://github.com/GhanshyamSharma122/Abhyas.git` on `main`. Preserve the existing history, set up `.gitignore` before any new repository commit, never commit `.env` or keys, and push after every checked unit.
+
+Use the pinned versions in the repository package files. When the lockfile must be regenerated, run `npx -y npm@11 install`. Mongoose 9 code uses `returnDocument: 'after'`, and async Express middleware does not call `next()` after a successful response.
+
+The only AI providers on `main` are `sarvam` and `mock`. Do not add NVIDIA or a provider throttle. Keep the existing credit note of 100 signup credits plus 1,000 hackathon credits in project documentation only. Keep separate OCR and generation loops, a maximum of three job attempts, idempotent set/question writes with a set id and last-job id, startup recovery, temporary-file cleanup after job completion, 20-second interactive-call timeouts with one retry, batches of 10 quiz or 5 Q&A questions, at most 10 batches, and one daily-limit action per user rather than one count per provider retry. Count is required for topic, text and PDF sources only.
+
+The current product flow is complete on `main`: auth, dashboard, set creation, quiz detail/play/results, Q&A detail/practice/history, viva, mistakes, settings, samples, loading/error/401 handling, and the shared voice/photo/audio components. The remaining executable work is verification and polish. Public-release BYOK work stays documentation-only until Sarvam terms approval and a deployment decision.
+
+Sarvam’s current official language documentation says Saaras v4 speech-to-text and Sarvam Vision cover 23 languages, including English, Hindi, Bengali, Marathi, Tamil and Telugu. Bulbul v4 Flash text-to-speech covers 11 languages, including those six. Sarvam 105B supports 10 Indian languages plus English. Keep the application’s current `en-IN` and `hi-IN` product inputs unless the user expands the UI scope, but use the official coverage when planning real-provider checks. Sources: https://docs.sarvam.ai/api/getting-started/supported-languages and https://docs.sarvam.ai/api/getting-started/models.
+
+The scoring priorities are: core flow, HTTPS deployment, Bengali/Marathi/Tamil/Telugu, other P0, P1, README and demo. Do not claim phone, live-provider, deployment, calibration, terms, or submission work without a completed check and its evidence.
 
 ## 27. Checklist
 
