@@ -8,6 +8,7 @@ import { NotFound } from './pages/NotFound';
 import { QuizDetail } from './pages/QuizDetail';
 import { QuizPlay } from './pages/QuizPlay';
 import { QnaDetail } from './pages/QnaDetail';
+import { QnaPractice } from './pages/QnaPractice';
 import { Register } from './pages/Register';
 import { Settings } from './pages/Settings';
 
@@ -33,6 +34,7 @@ export function AppRoutes() {
         <Route path="/quizzes/:id" element={<QuizDetail />} />
         <Route path="/quizzes/:id/play" element={<QuizPlay />} />
         <Route path="/qna/:id" element={<QnaDetail />} />
+        <Route path="/qna/:id/practice" element={<QnaPractice />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<NotFound />} />
