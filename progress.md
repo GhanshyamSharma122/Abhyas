@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail and QnaPractice (inside AppShell via `routes.tsx`); next Viva and Mistakes
+- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail, QnaPractice and Mistakes (inside AppShell via `routes.tsx`); next Viva
 - Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: build the remaining screens (Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: build the remaining screen (Viva), add it to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -195,7 +195,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] PAGE-17 Q&A practice: Show model answer
 - [x] PAGE-18 Q&A practice: Listen to feedback (P1)
 - [ ] PAGE-19 Viva mode (P1)
-- [ ] PAGE-20 Mistakes: cards, Remove, Start practising, resume
+- [x] PAGE-20 Mistakes: cards, Remove, Start practising, resume
 - [x] PAGE-21 Settings: form, Save, Log out, privacy text
 - [x] PAGE-22 Settings: Load sample sets
 - [x] PAGE-23 Not found page
