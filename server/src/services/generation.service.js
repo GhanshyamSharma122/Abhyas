@@ -138,7 +138,9 @@ export async function processGeneration(job) {
         const { text } = await providers.llm.generate({
           system: SYSTEM,
           prompt,
-          maxTokens: 4000,
+          // Ten MCQs contain substantially more JSON than five Q&A items.
+          // Leave room for Sarvam's reasoning tokens and the complete array.
+          maxTokens: kind === 'quiz' && batchCount >= 10 ? 8000 : 4000,
           temperature: 0.7,
           userId: job.userId,
           interactive: false,

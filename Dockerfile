@@ -6,7 +6,7 @@ COPY client/package.json client/
 RUN npm ci
 COPY . .
 # npm ci on a lockfile generated on Windows can omit native optional binaries
-# for Alpine. Install only the two platform binaries needed by Vite/Tailwind.
+# for Alpine. Install the three platform binaries needed by Vite and Tailwind.
 RUN npm install --no-save --ignore-scripts @rollup/rollup-linux-x64-musl@4.71.1 lightningcss-linux-x64-musl@1.30.2 @tailwindcss/oxide-linux-x64-musl@4.1.18
 RUN npm run build
 
