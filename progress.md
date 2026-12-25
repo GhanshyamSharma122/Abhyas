@@ -7,10 +7,10 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: server tests (jobs, API controllers/routes and app wiring are built)
-- Last verified: 2026-12-25 server unit tests pass (3 files, 18 tests, `npm test -w server -- tests/unit`)
+- Working on: server complete for main branch (41 server tests pass); starting the frontend (`client/src`)
+- Last verified: 2026-12-25 `npm test -w server` -> 8 files, 41 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
-- Next step: commit jobs + API + tests in small commits, write API tests (TA-01–15), then build the client
+- Next step: build the client in small commits (FE-01–14 foundation, UI-01–27 components, PAGE-01–24 screens), then run `npm test` and `npm run build -w client`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -31,103 +31,103 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] SET-13 DECISIONS.md
 
 ### Server core (§8, §21)
-- [~] CORE-01 config/env.js validation
-- [~] CORE-02 config/logger.js with redaction
-- [~] CORE-03 config/db.js
-- [~] CORE-04 config/constants.js
-- [~] CORE-05 app.js middleware order, helmet, CORS, static client
-- [~] CORE-06 index.js startup and shutdown
-- [~] CORE-07 utils/AppError.js and respond.js
-- [~] CORE-08 middlewares/error.js and error codes
-- [~] CORE-09 middlewares/auth.js
-- [~] CORE-10 middlewares/validate.js
-- [~] CORE-11 middlewares/origin.js
-- [~] CORE-12 middlewares/rateLimit.js
-- [~] CORE-13 middlewares/dailyLimit.js
-- [~] CORE-14 middlewares/upload.js
-- [~] CORE-15 routes/index.js
-- [~] CORE-16 utils/json.js
-- [~] CORE-17 utils/sentences.js
-- [~] CORE-18 utils/chunk.js
-- [~] CORE-19 utils/hash.js
-- [~] CORE-20 utils/retry.js
+- [x] CORE-01 config/env.js validation
+- [x] CORE-02 config/logger.js with redaction
+- [x] CORE-03 config/db.js
+- [x] CORE-04 config/constants.js
+- [x] CORE-05 app.js middleware order, helmet, CORS, static client
+- [~] CORE-06 index.js startup and shutdown (built; exercised only when the server is started in Docker, TM-01 pending)
+- [x] CORE-07 utils/AppError.js and respond.js
+- [x] CORE-08 middlewares/error.js and error codes
+- [x] CORE-09 middlewares/auth.js
+- [x] CORE-10 middlewares/validate.js
+- [x] CORE-11 middlewares/origin.js
+- [x] CORE-12 middlewares/rateLimit.js
+- [x] CORE-13 middlewares/dailyLimit.js
+- [x] CORE-14 middlewares/upload.js
+- [x] CORE-15 routes/index.js
+- [x] CORE-16 utils/json.js
+- [x] CORE-17 utils/sentences.js
+- [x] CORE-18 utils/chunk.js
+- [x] CORE-19 utils/hash.js
+- [x] CORE-20 utils/retry.js
 
 ### Data models and validation (§9–10)
-- [~] DATA-01 User model
-- [~] DATA-02 Quiz model
-- [~] DATA-03 QnASet model
-- [~] DATA-04 QuizAttempt model
-- [~] DATA-05 QnAAttempt model
-- [~] DATA-06 Mistake model
-- [~] DATA-07 Job model
-- [~] DATA-08 UsageLog model
-- [~] DATA-09 Indexes, toJSON transform, cascade deletes
-- [~] DATA-10 Joi: auth and settings schemas
-- [~] DATA-11 Joi: mcq, qa, createSet, patchSet, addQs
-- [~] DATA-12 Joi: attempts, mistakePatch, speech, listQuery
+- [x] DATA-01 User model
+- [x] DATA-02 Quiz model
+- [x] DATA-03 QnASet model
+- [x] DATA-04 QuizAttempt model
+- [x] DATA-05 QnAAttempt model
+- [x] DATA-06 Mistake model
+- [x] DATA-07 Job model
+- [x] DATA-08 UsageLog model
+- [x] DATA-09 Indexes, toJSON transform, cascade deletes
+- [x] DATA-10 Joi: auth and settings schemas
+- [x] DATA-11 Joi: mcq, qa, createSet, patchSet, addQs
+- [x] DATA-12 Joi: attempts, mistakePatch, speech, listQuery
 
 ### API endpoints under /api/v1 (§11)
-- [~] API-01 POST /auth/register
-- [~] API-02 POST /auth/login
-- [~] API-03 POST /auth/logout
-- [~] API-04 GET /auth/me
-- [~] API-05 PATCH /auth/me
-- [~] API-06 GET /quizzes
-- [~] API-07 POST /quizzes
-- [~] API-08 GET /quizzes/:id
-- [~] API-09 PATCH /quizzes/:id
-- [~] API-10 DELETE /quizzes/:id
-- [~] API-11 POST /quizzes/:id/questions
-- [~] API-12 GET /quizzes/:id/attempts
-- [~] API-13 POST /quizzes/:id/attempts
-- [~] API-14 GET /qna-sets
-- [~] API-15 POST /qna-sets
-- [~] API-16 GET /qna-sets/:id
-- [~] API-17 PATCH /qna-sets/:id
-- [~] API-18 DELETE /qna-sets/:id
-- [~] API-19 POST /qna-sets/:id/questions
-- [~] API-20 GET /qna-sets/:id/attempts
-- [~] API-21 POST /qna-sets/:id/attempts
-- [~] API-22 POST /qna-sets/:id/follow-up (P1)
-- [~] API-23 POST /qna-sets/:id/follow-up/grade (P1)
-- [~] API-24 GET /mistakes
-- [~] API-25 PATCH /mistakes/:id
-- [~] API-26 DELETE /mistakes/:id
-- [~] API-27 POST /transcriptions
-- [~] API-28 POST /ocr-jobs
-- [~] API-29 GET /ocr-jobs/:id
-- [~] API-30 POST /speech (P1)
-- [~] API-31 GET /generation-jobs/:id
-- [~] API-32 GET /stats
-- [~] API-33 GET /health
-- [~] API-34 POST /samples
+- [x] API-01 POST /auth/register
+- [x] API-02 POST /auth/login
+- [x] API-03 POST /auth/logout
+- [x] API-04 GET /auth/me
+- [x] API-05 PATCH /auth/me
+- [x] API-06 GET /quizzes
+- [~] API-07 POST /quizzes (JSON, manual, topic and text tested; multipart PDF path pending test)
+- [x] API-08 GET /quizzes/:id
+- [x] API-09 PATCH /quizzes/:id
+- [x] API-10 DELETE /quizzes/:id
+- [x] API-11 POST /quizzes/:id/questions
+- [x] API-12 GET /quizzes/:id/attempts
+- [x] API-13 POST /quizzes/:id/attempts
+- [x] API-14 GET /qna-sets
+- [~] API-15 POST /qna-sets (JSON, manual, topic and text tested; multipart PDF path pending test)
+- [x] API-16 GET /qna-sets/:id
+- [x] API-17 PATCH /qna-sets/:id
+- [x] API-18 DELETE /qna-sets/:id
+- [x] API-19 POST /qna-sets/:id/questions
+- [x] API-20 GET /qna-sets/:id/attempts
+- [x] API-21 POST /qna-sets/:id/attempts
+- [x] API-22 POST /qna-sets/:id/follow-up (P1)
+- [x] API-23 POST /qna-sets/:id/follow-up/grade (P1)
+- [x] API-24 GET /mistakes
+- [x] API-25 PATCH /mistakes/:id
+- [x] API-26 DELETE /mistakes/:id
+- [x] API-27 POST /transcriptions
+- [x] API-28 POST /ocr-jobs
+- [x] API-29 GET /ocr-jobs/:id
+- [x] API-30 POST /speech (P1)
+- [x] API-31 GET /generation-jobs/:id
+- [x] API-32 GET /stats
+- [x] API-33 GET /health
+- [x] API-34 POST /samples
 
 ### Services, jobs, providers (§12–17)
-- [~] LOGIC-01 services/auth
-- [~] LOGIC-02 services/quiz
-- [~] LOGIC-03 services/qnaSet
-- [~] LOGIC-04 services/generation (batching, parsing, dedup)
-- [~] LOGIC-05 services/grading
-- [~] LOGIC-06 services/mistake
-- [~] LOGIC-07 services/stats
-- [~] LOGIC-08 services/usage and daily limit
-- [~] LOGIC-09 services/pdf with OCR fallback
-- [~] LOGIC-10 services/tts with cache (P1)
-- [~] LOGIC-11 services/sample
-- [~] LOGIC-12 Prompts: quiz, qna, keyPoints, feedback, followUp, decisionFallback
-- [~] LOGIC-13 providers/index.js
-- [~] LOGIC-14 LLM providers: mock, sarvam
-- [~] LOGIC-15 Decision providers: mock, llm, prism
-- [~] LOGIC-16 STT providers: mock, sarvam
-- [~] LOGIC-17 OCR providers: mock, sarvam
-- [~] LOGIC-18 TTS providers: mock, sarvam
-- [~] LOGIC-19 jobs: OCR and generation loops
-- [~] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
-- [~] LOGIC-21 jobs: temp file cleanup
-- [~] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers
-- [~] LOGIC-23 Media checks: size, magic bytes, temp deletion
-- [~] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
-- [~] LOGIC-25 Fixture: sample-sets.json
+- [x] LOGIC-01 services/auth
+- [x] LOGIC-02 services/quiz
+- [x] LOGIC-03 services/qnaSet
+- [x] LOGIC-04 services/generation (batching, parsing, dedup)
+- [x] LOGIC-05 services/grading
+- [x] LOGIC-06 services/mistake
+- [x] LOGIC-07 services/stats
+- [x] LOGIC-08 services/usage and daily limit
+- [~] LOGIC-09 services/pdf with OCR fallback (built; PDF extraction and OCR fallback not covered by automated tests yet)
+- [x] LOGIC-10 services/tts with cache (P1)
+- [x] LOGIC-11 services/sample
+- [x] LOGIC-12 Prompts: quiz, qna, keyPoints, feedback, followUp, decisionFallback
+- [x] LOGIC-13 providers/index.js
+- [~] LOGIC-14 LLM providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
+- [~] LOGIC-15 Decision providers: mock, llm, prism (mock path tested; real Sarvam calls pending TM-02)
+- [~] LOGIC-16 STT providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
+- [~] LOGIC-17 OCR providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
+- [~] LOGIC-18 TTS providers: mock, sarvam (mock path tested; real Sarvam calls pending TM-02)
+- [x] LOGIC-19 jobs: OCR and generation loops
+- [x] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
+- [x] LOGIC-21 jobs: temp file cleanup
+- [x] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers
+- [x] LOGIC-23 Media checks: size, magic bytes, temp deletion
+- [x] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
+- [x] LOGIC-25 Fixture: sample-sets.json
 
 ### Frontend foundation (§18, §20)
 - [ ] FE-01 main.tsx, App.tsx, routes.tsx
@@ -292,3 +292,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | TU-01–05 | Added vitest config, deterministic test env setup, and unit tests for batching table, grading vectors, JSON repair/think-block removal, Hindi sentence split, question hash equality | server/vitest.config.js, server/tests/setup-env.js, server/tests/unit/* | `npm test -w server -- tests/unit` 3 files, 18 tests passed | TU-01-05: vitest setup and unit tests |
 | 2026-12-25 | OpenCode agent | DATA-11, API-31 (fix) | Fixed conditional `count` schema (`.when` needed a number schema) and added `requireAuth` to `GET /generation-jobs/:id`; both found by the first API test run | server/src/middlewares/validate.js, server/src/routes/job.routes.js | auth API test 5/5; later full suite 41/41 | fix: conditional count schema and auth on generation job route |
 | 2026-12-25 | OpenCode agent | TA-01–15 | Added API tests for all 15 plan §22.2 flows (auth, cookie, ownership, validation, generation + append jobs, mistakes lifecycle, empty answer, cascade delete, upload checks, error shape, recovery/duplicate guard, temp cleanup, samples load/race/edit/secret key) plus stats, follow-ups, OCR, speech cache; tests run on MongoDB in Docker (`abhyas-mongo`) with one database per file; removed `mongodb-memory-server`; README test section | server/tests/helpers.js, server/tests/api/*, server/tests/setup-env.js, server/package.json, package-lock.json, README.md | `npx -y npm@11 test -w server`: 8 files, 41 tests passed (MongoDB 8.2.7 in Docker) | TA-01-15: API tests against Docker MongoDB, remove mongodb-memory-server |
+| 2026-12-25 | OpenCode agent | status, docs | Marked verified units done; kept PDF path, real Sarvam providers and startup wiring open; recorded Docker MongoDB test decision and API `id` shape | progress.md, DECISIONS.md | statuses reflect passing 41-test server run | docs: update progress statuses and decisions after server tests |
