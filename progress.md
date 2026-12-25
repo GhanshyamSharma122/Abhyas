@@ -121,11 +121,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [~] LOGIC-16 STT providers: mock, sarvam
 - [~] LOGIC-17 OCR providers: mock, sarvam
 - [~] LOGIC-18 TTS providers: mock, sarvam
-- [~] LOGIC-19 jobs: OCR and generation loops (built; API tests pending)
-- [~] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates (built; API tests pending)
-- [~] LOGIC-21 jobs: temp file cleanup (built; API tests pending)
-- [~] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers (built; API tests pending)
-- [~] LOGIC-23 Media checks: size, magic bytes, temp deletion (built; API tests pending)
+- [~] LOGIC-19 jobs: OCR and generation loops
+- [~] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
+- [~] LOGIC-21 jobs: temp file cleanup
+- [~] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers
+- [~] LOGIC-23 Media checks: size, magic bytes, temp deletion
 - [~] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
 - [~] LOGIC-25 Fixture: sample-sets.json
 
@@ -238,21 +238,21 @@ Mark `[x]` only after a run that passed, and note it in the log. A later change 
 - [x] TU-05 Question hash equality
 
 ### API tests (§22.2)
-- [ ] TA-01 1 register, duplicate, wrong password
-- [ ] TA-02 2 no cookie
-- [ ] TA-03 3 other user gets 404
-- [ ] TA-04 4 unknown body key
-- [ ] TA-05 5 topic quiz job
-- [ ] TA-06 6 mistakes lifecycle
-- [ ] TA-07 7 empty answer
-- [ ] TA-08 8 cascade delete
-- [ ] TA-09 9 wrong type and oversize
-- [ ] TA-10 10 error shape
-- [ ] TA-11 11 job recovery, no duplicates
-- [ ] TA-12 12 temp cleanup
-- [ ] TA-13 13 samples load and reload
-- [ ] TA-14 14 simultaneous sample loads
-- [ ] TA-15 15 edited sample kept, key hidden
+- [x] TA-01 1 register, duplicate, wrong password
+- [x] TA-02 2 no cookie
+- [x] TA-03 3 other user gets 404
+- [x] TA-04 4 unknown body key
+- [x] TA-05 5 topic quiz job
+- [x] TA-06 6 mistakes lifecycle
+- [x] TA-07 7 empty answer
+- [x] TA-08 8 cascade delete
+- [x] TA-09 9 wrong type and oversize
+- [x] TA-10 10 error shape
+- [x] TA-11 11 job recovery, no duplicates
+- [x] TA-12 12 temp cleanup
+- [x] TA-13 13 samples load and reload
+- [x] TA-14 14 simultaneous sample loads
+- [x] TA-15 15 edited sample kept, key hidden
 
 ### Manual checks
 - [ ] TM-01 Fresh clone with mocks (§22.3)
@@ -291,3 +291,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | API-01–34 | Built controllers (auth, quiz, qna-sets, mistakes, media, jobs, stats, samples), route modules, API router with health + sample route, Express app with security/CORS/JSON/cookies/origin/rate limit/static/error wiring, and server startup/shutdown with recovery and worker start | server/src/controllers/*, server/src/routes/*, server/src/app.js, server/src/index.js | modules load; API tests pending | API-01-34: controllers, routes and app wiring (built, API tests pending) |
 | 2026-12-25 | OpenCode agent | TU-01–05 | Added vitest config, deterministic test env setup, and unit tests for batching table, grading vectors, JSON repair/think-block removal, Hindi sentence split, question hash equality | server/vitest.config.js, server/tests/setup-env.js, server/tests/unit/* | `npm test -w server -- tests/unit` 3 files, 18 tests passed | TU-01-05: vitest setup and unit tests |
 | 2026-12-25 | OpenCode agent | DATA-11, API-31 (fix) | Fixed conditional `count` schema (`.when` needed a number schema) and added `requireAuth` to `GET /generation-jobs/:id`; both found by the first API test run | server/src/middlewares/validate.js, server/src/routes/job.routes.js | auth API test 5/5; later full suite 41/41 | fix: conditional count schema and auth on generation job route |
+| 2026-12-25 | OpenCode agent | TA-01–15 | Added API tests for all 15 plan §22.2 flows (auth, cookie, ownership, validation, generation + append jobs, mistakes lifecycle, empty answer, cascade delete, upload checks, error shape, recovery/duplicate guard, temp cleanup, samples load/race/edit/secret key) plus stats, follow-ups, OCR, speech cache; tests run on MongoDB in Docker (`abhyas-mongo`) with one database per file; removed `mongodb-memory-server`; README test section | server/tests/helpers.js, server/tests/api/*, server/tests/setup-env.js, server/package.json, package-lock.json, README.md | `npx -y npm@11 test -w server`: 8 files, 41 tests passed (MongoDB 8.2.7 in Docker) | TA-01-15: API tests against Docker MongoDB, remove mongodb-memory-server |

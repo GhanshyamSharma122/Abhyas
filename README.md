@@ -13,6 +13,17 @@ npm run dev                   # server :8000, client :5173 (Windows: run each -w
 
 Open http://localhost:5173. Mock providers are the default, so no Sarvam key is needed to try the app.
 
+## Tests
+
+API tests use a disposable MongoDB in Docker and mock providers:
+
+```bash
+docker run -d --name abhyas-mongo -p 127.0.0.1:27017:27017 mongo:latest
+npm test
+```
+
+Each test file creates its own database (`abhyas_test_*`) and drops it when done. Set `TEST_MONGO_URI` to use a different MongoDB.
+
 ## Production
 
 ```bash
