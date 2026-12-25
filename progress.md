@@ -7,7 +7,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: server core, data models, providers, services
+- Working on: server jobs, API controllers/routes, app wiring, tests (core/data/logic files are built, checks pending)
 - Last verified: initial commit pushed; npm install with npm 11 created the lockfile
 - Blockers: none
 - Next step: commit setup units, then remaining server files (jobs, controllers, routes, app) and tests
@@ -31,40 +31,40 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] SET-13 DECISIONS.md
 
 ### Server core (§8, §21)
-- [ ] CORE-01 config/env.js validation
-- [ ] CORE-02 config/logger.js with redaction
-- [ ] CORE-03 config/db.js
-- [ ] CORE-04 config/constants.js
-- [ ] CORE-05 app.js middleware order, helmet, CORS, static client
-- [ ] CORE-06 index.js startup and shutdown
-- [ ] CORE-07 utils/AppError.js and respond.js
-- [ ] CORE-08 middlewares/error.js and error codes
-- [ ] CORE-09 middlewares/auth.js
-- [ ] CORE-10 middlewares/validate.js
-- [ ] CORE-11 middlewares/origin.js
-- [ ] CORE-12 middlewares/rateLimit.js
-- [ ] CORE-13 middlewares/dailyLimit.js
-- [ ] CORE-14 middlewares/upload.js
-- [ ] CORE-15 routes/index.js
-- [ ] CORE-16 utils/json.js
-- [ ] CORE-17 utils/sentences.js
-- [ ] CORE-18 utils/chunk.js
-- [ ] CORE-19 utils/hash.js
-- [ ] CORE-20 utils/retry.js
+- [~] CORE-01 config/env.js validation
+- [~] CORE-02 config/logger.js with redaction
+- [~] CORE-03 config/db.js
+- [~] CORE-04 config/constants.js
+- [~] CORE-05 app.js middleware order, helmet, CORS, static client
+- [~] CORE-06 index.js startup and shutdown
+- [~] CORE-07 utils/AppError.js and respond.js
+- [~] CORE-08 middlewares/error.js and error codes
+- [~] CORE-09 middlewares/auth.js
+- [~] CORE-10 middlewares/validate.js
+- [~] CORE-11 middlewares/origin.js
+- [~] CORE-12 middlewares/rateLimit.js
+- [~] CORE-13 middlewares/dailyLimit.js
+- [~] CORE-14 middlewares/upload.js
+- [~] CORE-15 routes/index.js
+- [~] CORE-16 utils/json.js
+- [~] CORE-17 utils/sentences.js
+- [~] CORE-18 utils/chunk.js
+- [~] CORE-19 utils/hash.js
+- [~] CORE-20 utils/retry.js
 
 ### Data models and validation (§9–10)
-- [ ] DATA-01 User model
-- [ ] DATA-02 Quiz model
-- [ ] DATA-03 QnASet model
-- [ ] DATA-04 QuizAttempt model
-- [ ] DATA-05 QnAAttempt model
-- [ ] DATA-06 Mistake model
-- [ ] DATA-07 Job model
-- [ ] DATA-08 UsageLog model
-- [ ] DATA-09 Indexes, toJSON transform, cascade deletes
-- [ ] DATA-10 Joi: auth and settings schemas
-- [ ] DATA-11 Joi: mcq, qa, createSet, patchSet, addQs
-- [ ] DATA-12 Joi: attempts, mistakePatch, speech, listQuery
+- [~] DATA-01 User model
+- [~] DATA-02 Quiz model
+- [~] DATA-03 QnASet model
+- [~] DATA-04 QuizAttempt model
+- [~] DATA-05 QnAAttempt model
+- [~] DATA-06 Mistake model
+- [~] DATA-07 Job model
+- [~] DATA-08 UsageLog model
+- [~] DATA-09 Indexes, toJSON transform, cascade deletes
+- [~] DATA-10 Joi: auth and settings schemas
+- [~] DATA-11 Joi: mcq, qa, createSet, patchSet, addQs
+- [~] DATA-12 Joi: attempts, mistakePatch, speech, listQuery
 
 ### API endpoints under /api/v1 (§11)
 - [ ] API-01 POST /auth/register
@@ -103,31 +103,31 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [ ] API-34 POST /samples
 
 ### Services, jobs, providers (§12–17)
-- [ ] LOGIC-01 services/auth
-- [ ] LOGIC-02 services/quiz
-- [ ] LOGIC-03 services/qnaSet
-- [ ] LOGIC-04 services/generation (batching, parsing, dedup)
-- [ ] LOGIC-05 services/grading
-- [ ] LOGIC-06 services/mistake
-- [ ] LOGIC-07 services/stats
-- [ ] LOGIC-08 services/usage and daily limit
-- [ ] LOGIC-09 services/pdf with OCR fallback
-- [ ] LOGIC-10 services/tts with cache (P1)
-- [ ] LOGIC-11 services/sample
-- [ ] LOGIC-12 Prompts: quiz, qna, keyPoints, feedback, followUp, decisionFallback
-- [ ] LOGIC-13 providers/index.js
-- [ ] LOGIC-14 LLM providers: mock, sarvam
-- [ ] LOGIC-15 Decision providers: mock, llm, prism
-- [ ] LOGIC-16 STT providers: mock, sarvam
-- [ ] LOGIC-17 OCR providers: mock, sarvam
-- [ ] LOGIC-18 TTS providers: mock, sarvam
+- [~] LOGIC-01 services/auth
+- [~] LOGIC-02 services/quiz
+- [~] LOGIC-03 services/qnaSet
+- [~] LOGIC-04 services/generation (batching, parsing, dedup)
+- [~] LOGIC-05 services/grading
+- [~] LOGIC-06 services/mistake
+- [~] LOGIC-07 services/stats
+- [~] LOGIC-08 services/usage and daily limit
+- [~] LOGIC-09 services/pdf with OCR fallback
+- [~] LOGIC-10 services/tts with cache (P1)
+- [~] LOGIC-11 services/sample
+- [~] LOGIC-12 Prompts: quiz, qna, keyPoints, feedback, followUp, decisionFallback
+- [~] LOGIC-13 providers/index.js
+- [~] LOGIC-14 LLM providers: mock, sarvam
+- [~] LOGIC-15 Decision providers: mock, llm, prism
+- [~] LOGIC-16 STT providers: mock, sarvam
+- [~] LOGIC-17 OCR providers: mock, sarvam
+- [~] LOGIC-18 TTS providers: mock, sarvam
 - [ ] LOGIC-19 jobs: OCR and generation loops
 - [ ] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
 - [ ] LOGIC-21 jobs: temp file cleanup
 - [ ] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers
 - [ ] LOGIC-23 Media checks: size, magic bytes, temp deletion
-- [ ] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
-- [ ] LOGIC-25 Fixture: sample-sets.json
+- [~] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
+- [~] LOGIC-25 Fixture: sample-sets.json
 
 ### Frontend foundation (§18, §20)
 - [ ] FE-01 main.tsx, App.tsx, routes.tsx
@@ -284,3 +284,6 @@ Append at the bottom, one row per unit.
 | 2026-12-23 | Claude (chat) | docs | Updated version pins, batch sizes, daily limit, screen details, phone testing. No app code written | plan.md, progress.md | pins: flat install, audit 0 found, npm ci passed | none |
 | 2026-12-25 | OpenCode agent | SET-00 | Initialised git, added .gitignore and DECISIONS.md, committed and pushed to GitHub | .gitignore, DECISIONS.md | repo pushed, git status clean for secrets | SET-00: initial commit |
 | 2026-12-25 | OpenCode agent | SET-01–SET-13 | Root workspace package.json, pinned server/client package.json, lockfile via npm 11, .nvmrc, ignore files, .env.example, Dockerfile, compose files, vite/tsconfig, README, DECISIONS | package.json, package-lock.json, server/package.json, client/package.json, client/vite.config.ts, client/tsconfig.json, client/index.html, .nvmrc, .dockerignore, .env.example, Dockerfile, docker-compose.yml, docker-compose.dev.yml, README.md, DECISIONS.md | npm install (npm 11) exit 0; lockfile created; npm ci re-check pending | SET-01–13: project setup and pinned workspaces |
+| 2026-12-25 | OpenCode agent | CORE-01–20 | Built env validation, logger with redaction, db, constants, AppError/respond, JSON/sentences/chunk/hash/retry utils, auth/validate/origin/rateLimit/dailyLimit/upload/error middleware | server/src/config/*, server/src/utils/*, server/src/middlewares/* | built; automated checks pending | CORE-01–20: server core config, utils and middleware (built, checks pending) |
+| 2026-12-25 | OpenCode agent | DATA-01–12 | Built all 8 Mongoose models with shared toJSON transform and indexes, plus Joi schemas for auth, settings, mcq, qa, createSet, patchSet, addQs, attempts, mistakes, speech, listQuery, follow-ups | server/src/models/*, server/src/middlewares/validate.js | built; automated checks pending | DATA-01–12: models and Joi validation (built, checks pending) |
+| 2026-12-25 | OpenCode agent | LOGIC-01–18,24–25 | Built services (auth, set CRUD/attempts for quiz and Q&A, generation, grading, mistakes, stats, usage, pdf, tts, samples), prompts, provider wrapper and mock/sarvam/prism providers, fixtures incl. generated silence.wav and sample-sets.json from plan | server/src/services/*, server/src/prompts/*, server/src/providers/*, server/fixtures/* | built; automated checks pending | LOGIC-01–18,24–25: services, prompts, providers and fixtures (built, checks pending) |

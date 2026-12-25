@@ -1,0 +1,97 @@
+[
+  {
+    "question": "Mock Q&A question 1?",
+    "answer": "Mock benchmark answer 1. This is the second sentence of mock answer 1.",
+    "keywords": [
+      "mock",
+      "answer",
+      "term1"
+    ],
+    "keyPoints": [
+      {
+        "text": "Mock key point 1 a",
+        "weight": 2
+      },
+      {
+        "text": "Mock key point 1 b",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "question": "Mock Q&A question 2?",
+    "answer": "Mock benchmark answer 2. This is the second sentence of mock answer 2.",
+    "keywords": [
+      "mock",
+      "answer",
+      "term2"
+    ],
+    "keyPoints": [
+      {
+        "text": "Mock key point 2 a",
+        "weight": 2
+      },
+      {
+        "text": "Mock key point 2 b",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "question": "Mock Q&A question 3?",
+    "answer": "Mock benchmark answer 3. This is the second sentence of mock answer 3.",
+    "keywords": [
+      "mock",
+      "answer",
+      "term3"
+    ],
+    "keyPoints": [
+      {
+        "text": "Mock key point 3 a",
+        "weight": 2
+      },
+      {
+        "text": "Mock key point 3 b",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "question": "Mock Q&A question 4?",
+    "answer": "Mock benchmark answer 4. This is the second sentence of mock answer 4.",
+    "keywords": [
+      "mock",
+      "answer",
+      "term4"
+    ],
+    "keyPoints": [
+      {
+        "text": "Mock key point 4 a",
+        "weight": 2
+      },
+      {
+        "text": "Mock key point 4 b",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "question": "Mock Q&A question 5?",
+    "answer": "Mock benchmark answer 5. This is the second sentence of mock answer 5.",
+    "keywords": [
+      "mock",
+      "answer",
+      "term5"
+    ],
+    "keyPoints": [
+      {
+        "text": "Mock key point 5 a",
+        "weight": 2
+      },
+      {
+        "text": "Mock key point 5 b",
+        "weight": 1
+      }
+    ]
+  }
+]
