@@ -5,6 +5,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Login } from './pages/Login';
 import { NewSet } from './pages/NewSet';
 import { NotFound } from './pages/NotFound';
+import { QuizDetail } from './pages/QuizDetail';
 import { Register } from './pages/Register';
 import { Settings } from './pages/Settings';
 
@@ -27,6 +28,7 @@ export function AppRoutes() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/quizzes/new" element={<NewSet kind="quiz" />} />
         <Route path="/qna/new" element={<NewSet kind="qna" />} />
+        <Route path="/quizzes/:id" element={<QuizDetail />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<NotFound />} />
