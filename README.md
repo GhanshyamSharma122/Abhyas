@@ -95,6 +95,41 @@ The response must contain `"status":"ok"` and `"db":"up"`. The compose override 
 
 Put HTTPS in front of port 8000 before you share the application on the public internet. Set `COOKIE_SECURE=true` only after the public URL uses HTTPS.
 
+## Free public demo with Render and Atlas
+
+Use Render Free for the Docker web service and MongoDB Atlas M0 for MongoDB. Render Free includes a public `onrender.com` URL and managed TLS. Render stops a free service after 15 minutes without traffic, so the first request after an idle period can take about one minute. Atlas M0 is free for small proof-of-concept applications.
+
+Create the database first.
+
+1. Create a MongoDB Atlas project.
+2. Create an M0 free cluster.
+3. Create a database user with a strong password.
+4. Add the required network access rule.
+5. Copy the Atlas connection string.
+
+Create the web service next.
+
+1. Open Render and select **New > Blueprint**.
+2. Connect the GitHub repository `GhanshyamSharma122/Abhyas`.
+3. Select the `main` branch.
+4. Let Render read `render.yaml`.
+5. Set `MONGO_URI` to the Atlas connection string.
+6. Set `CORS_ORIGIN` to the HTTPS URL that Render gives the service.
+7. Deploy the service.
+8. Open `https://YOUR-SERVICE.onrender.com/api/v1/health`.
+9. Confirm that the response contains `"status":"ok"` and `"db":"up"`.
+10. Open the service root URL and register a fresh account.
+
+The Render blueprint uses mock providers and an empty Sarvam key. This configuration does not spend Sarvam credits and does not place a key on the host. Ask for approval before changing the provider variables or adding `SARVAM_API_KEY` in Render.
+
+Use these official guides:
+
+- Render free services: <https://render.com/docs/free>
+- Render Docker services: <https://render.com/docs/docker>
+- Render environment variables: <https://render.com/docs/configure-environment-variables>
+- Render health checks: <https://render.com/docs/health-checks>
+- Atlas free cluster: <https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/>
+
 To stop the demo without removing persistent data:
 
 ```bash
