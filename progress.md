@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend components UI-01–27 are done; next FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`) and pages PAGE-01–24
-- Last verified: 2026-12-25 `npx -y npm@11 test -w client` -> 4 files, 34 tests passed; `npx tsc -p client/tsconfig.json --noEmit` clean; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
+- Working on: frontend screens PAGE-01–24; app entry FE-01 written (`main.tsx`, `App.tsx`, `routes.tsx`), auth pages and NotFound done; protected routes still to add
+- Last verified: 2026-12-25 `npx -y npm@11 run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`), then pages PAGE-01–24, then `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: build the protected screens (Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -176,8 +176,8 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] UI-27 SpeakButton (P1)
 
 ### Screens and their buttons (§19, §25)
-- [ ] PAGE-01 Register: fields, Sign up, login link
-- [ ] PAGE-02 Login: fields, Log in, register link
+- [x] PAGE-01 Register: fields, Sign up, login link
+- [x] PAGE-02 Login: fields, Log in, register link
 - [ ] PAGE-03 Dashboard: greeting and four stat cards
 - [ ] PAGE-04 Dashboard: New quiz, New Q&A set, Practise mistakes
 - [ ] PAGE-05 Dashboard: tabs, search, subject groups, empty state
@@ -198,7 +198,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [ ] PAGE-20 Mistakes: cards, Remove, Start practising, resume
 - [ ] PAGE-21 Settings: form, Save, Log out, privacy text
 - [ ] PAGE-22 Settings: Load sample sets
-- [ ] PAGE-23 Not found page
+- [x] PAGE-23 Not found page
 - [ ] PAGE-24 Loading, error and 401 handling on all data screens
 
 ### Public release only (§24)
@@ -300,3 +300,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | UI-01–14 | Built base UI primitives: Button (variants, loading), Input, Textarea, Select (label/hint/error linked with aria-describedby), Card, Badge, Tabs (ARIA tablist, arrow/Home/End keys), Modal (native dialog, Esc, focus return), ConfirmDialog, Toast (bottom, 4 s, aria-live polite), Progress, Spinner, EmptyState, ErrorState | client/src/components/ui/* | npx tsc -p client/tsconfig.json --noEmit clean | UI-01-14: base UI components |
 
 | 2026-12-25 | OpenCode agent | UI-15–27 | Built the app components: AppShell (top bar from 640px, bottom tabs below, Create modal), ProtectedRoute, SetCard, QuestionEditor, JobProgress, SpeakButton, VoiceInput, GradeResult, ImageCropper, PhotoInput, CreateSetForm; Modal gained `size`, Tabs uses `idBase`, `parseKeywords` added | client/src/components/*.tsx, client/src/components/ui/{Modal,Tabs}.tsx, client/src/i18n/en.ts, client/src/lib/{format,format.test}.ts | npx tsc -p client/tsconfig.json --noEmit clean; npx -y npm@11 test -w client: 4 files, 34 tests passed | UI-15-27: app components |
+| 2026-12-25 | OpenCode agent | FE-01 (part), PAGE-01, 02, 23 | Wrote `main.tsx`, `App.tsx` (QueryClient defaults, global 401 handler, ToastHost, router) and `routes.tsx` (public routes only for now), plus Register, Login and NotFound pages; protected routes are added with the next screens | client/src/main.tsx, client/src/App.tsx, client/src/routes.tsx, client/src/pages/{Register,Login,NotFound}.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (start): app entry, auth pages, not found |
