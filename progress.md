@@ -9,7 +9,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - Branch: `main`
 - Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva and Mistakes (inside AppShell via `routes.tsx`); next PAGE-24 data-screen handling audit
 - Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
-- Blockers: none
+- Blockers: PDF-path coverage, Docker fresh-clone checks and real-provider phone checks remain environment-dependent; public release also needs Sarvam's written terms response and deployment credentials.
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
 - Next step: complete the remaining environment-dependent checks: PDF-path test, Docker TM-01, real-provider TM-02, and public-release requirements; product frontend FE-01 is complete
 
