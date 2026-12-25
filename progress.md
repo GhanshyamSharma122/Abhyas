@@ -147,20 +147,20 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] FE-14 hooks/useAudio
 
 ### Components
-- [ ] UI-01 Button
-- [ ] UI-02 Input
-- [ ] UI-03 Textarea
-- [ ] UI-04 Select
-- [ ] UI-05 Card
-- [ ] UI-06 Badge
-- [ ] UI-07 Tabs
-- [ ] UI-08 Modal
-- [ ] UI-09 ConfirmDialog
-- [ ] UI-10 Toast
-- [ ] UI-11 Progress
-- [ ] UI-12 Spinner
-- [ ] UI-13 EmptyState
-- [ ] UI-14 ErrorState
+- [x] UI-01 Button
+- [x] UI-02 Input
+- [x] UI-03 Textarea
+- [x] UI-04 Select
+- [x] UI-05 Card
+- [x] UI-06 Badge
+- [x] UI-07 Tabs
+- [x] UI-08 Modal
+- [x] UI-09 ConfirmDialog
+- [x] UI-10 Toast
+- [x] UI-11 Progress
+- [x] UI-12 Spinner
+- [x] UI-13 EmptyState
+- [x] UI-14 ErrorState
 - [ ] UI-15 AppShell
 - [ ] UI-16 Top navigation bar (640px and wider)
 - [ ] UI-17 Bottom tab bar (below 640px): Home, Create, Mistakes, Settings
@@ -297,3 +297,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | LOGIC-14-18 (live), TM-02 (part) | Ran a live smoke test against Sarvam with the owner key: Prism, OCR (PNG), TTS (hi/en) and STT (on the TTS WAVs) passed. Found sarvam-105b with `reasoning_effort: low` spends ~1500-3500 reasoning tokens and returns empty content at the planned 150/200 maxTokens; provider now starts at 4096 tokens, retries once at 8192, and strips stray ANSWER wrappers. `.env.example` English speaker typo fixed. Local `.env` provider settings corrected (`DECISION_PROVIDER=prism`, `SARVAM_TTS_SPEAKER_EN=shubh_enhi_ads`) without printing secrets | server/src/providers/llm/sarvam.js, server/tests/unit/llm-sarvam.test.js, .env.example, DECISIONS.md, progress.md | unit tests 25/25 pass; live provider calls verified (unit tests cover the new LLM behaviour) | fix: Sarvam LLM token budget and TTS speaker after live smoke test |
 
 | 2026-12-25 | OpenCode agent | FE-02–14 | Built the client foundation: Tailwind v4 tokens and base styles (light/dark), complete `en` string table, API types, `ApiError` + fetch wrapper with 401 event, all API modules, shuffle/format/storage/WAV libs with 33 unit tests, auth/job/audio/recorder hooks and the toast store (`components/ui/Toast.tsx`, added early because `useAudio` needs it) | client/src/index.css, client/src/types.ts, client/src/i18n/en.ts, client/src/api/*, client/src/lib/*, client/src/hooks/*, client/src/components/ui/Toast.tsx, DECISIONS.md | `npx tsc -p client/tsconfig.json --noEmit` clean; `npx -y npm@11 test -w client`: 4 files, 33 tests passed | FE-02-14: client foundation (styles, i18n, types, api, libs, hooks) |
+| 2026-12-25 | OpenCode agent | UI-01–14 | Built base UI primitives: Button (variants, loading), Input, Textarea, Select (label/hint/error linked with aria-describedby), Card, Badge, Tabs (ARIA tablist, arrow/Home/End keys), Modal (native dialog, Esc, focus return), ConfirmDialog, Toast (bottom, 4 s, aria-live polite), Progress, Spinner, EmptyState, ErrorState | client/src/components/ui/* | npx tsc -p client/tsconfig.json --noEmit clean | UI-01-14: base UI components |

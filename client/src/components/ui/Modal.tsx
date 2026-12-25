@@ -1,0 +1,77 @@
+import { useEffect, useId, useRef } from 'react';
+import type { ReactNode } from 'react';
+import { en } from '../../i18n/en';
+import { cx } from '../../lib/format';
+
+export type ModalProps = {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+};
+
+/**
+ * Native <dialog> modal (plan §18). Renders nothing while closed, so children
+ * (and their queries) only mount when open. Esc cancels; focus returns to the
+ * element that opened the dialog.
+ */
+export function Modal({ open, onClose, title, children, footer, className }: ModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      const target = returnFocusRef.current;
+      if (target && target.isConnected) target.focus();
+    };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onCloseRef.current();
+      }}
+      className={cx(
+        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-card border border-line bg-surface p-0 text-text shadow-xl backdrop:bg-black/50',
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+        <h2 id={titleId} className="text-lg font-semibold text-text">
+          {title}
+        </h2>
+        <button
+          type="button"
+          onClick={() => onCloseRef.current()}
+          aria-label={en.common.close}
+          className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-lg text-muted hover:bg-bg hover:text-text"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div className="max-h-[60vh] overflow-y-auto px-5 py-4">{children}</div>
+      {footer ? (
+        <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4">{footer}</div>
+      ) : null}
+    </dialog>
+  );
+}
