@@ -11,7 +11,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: audit PAGE-24 loading, error and 401 handling, then run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: complete the remaining environment-dependent checks: PDF-path test, Docker TM-01, real-provider TM-02, and public-release requirements; product frontend FE-01 is complete
 
 ## Units
 
@@ -131,7 +131,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] LOGIC-25 Fixture: sample-sets.json
 
 ### Frontend foundation (§18, §20)
-- [ ] FE-01 main.tsx, App.tsx, routes.tsx
+- [x] FE-01 main.tsx, App.tsx, routes.tsx
 - [x] FE-02 index.css tokens, light and dark
 - [x] FE-03 i18n/en.ts
 - [x] FE-04 types.ts
@@ -199,7 +199,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] PAGE-21 Settings: form, Save, Log out, privacy text
 - [x] PAGE-22 Settings: Load sample sets
 - [x] PAGE-23 Not found page
-- [ ] PAGE-24 Loading, error and 401 handling on all data screens
+- [x] PAGE-24 Loading, error and 401 handling on all data screens
 
 ### Public release only (§24)
 - [ ] PUB-01 Written answer from Sarvam on terms (§24.2)
