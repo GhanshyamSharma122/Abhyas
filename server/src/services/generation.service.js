@@ -54,6 +54,23 @@ export async function createGenerationJob({ userId, kind, append = false, setId,
   });
 }
 
+export async function getGenerationJob(userId, id) {
+  if (typeof id !== 'string' || !/^[0-9a-fA-F]{24}$/.test(id)) throw new AppError(404, 'NOT_FOUND', 'Not found.');
+  const job = await Job.findOne({ _id: id, userId, type: { $in: ['generate_quiz', 'generate_qna'] } });
+  if (!job) throw new AppError(404, 'NOT_FOUND', 'Not found.');
+  const result =
+    job.status === 'done' && job.result
+      ? { setId: job.result.setId, added: job.result.added, requested: job.result.requested }
+      : null;
+  return {
+    id: String(job._id),
+    status: job.status,
+    progress: job.progress,
+    result,
+    error: job.error ? { code: job.error.code, message: job.error.message } : null,
+  };
+}
+
 async function finishJob(job, result) {
   await Job.updateOne(
     { _id: job._id },

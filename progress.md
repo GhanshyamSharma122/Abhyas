@@ -8,9 +8,9 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 
 - Branch: `main`
 - Working on: server jobs, API controllers/routes, app wiring, tests (core/data/logic files are built, checks pending)
-- Last verified: initial commit pushed; npm install with npm 11 created the lockfile
+- Last verified: 2026-12-25 server unit tests pass (3 files, 18 tests, `npm test -w server -- tests/unit`)
 - Blockers: none
-- Next step: commit setup units, then remaining server files (jobs, controllers, routes, app) and tests
+- Next step: commit jobs + API + tests in small commits, write API tests (TA-01–15), then build the client
 
 ## Units
 
@@ -121,11 +121,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [~] LOGIC-16 STT providers: mock, sarvam
 - [~] LOGIC-17 OCR providers: mock, sarvam
 - [~] LOGIC-18 TTS providers: mock, sarvam
-- [ ] LOGIC-19 jobs: OCR and generation loops
-- [ ] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates
-- [ ] LOGIC-21 jobs: temp file cleanup
-- [ ] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers
-- [ ] LOGIC-23 Media checks: size, magic bytes, temp deletion
+- [~] LOGIC-19 jobs: OCR and generation loops (built; API tests pending)
+- [~] LOGIC-20 jobs: startup recovery, attempt limit, no duplicates (built; API tests pending)
+- [~] LOGIC-21 jobs: temp file cleanup (built; API tests pending)
+- [~] LOGIC-22 jobs: generate_quiz, generate_qna and ocr handlers (built; API tests pending)
+- [~] LOGIC-23 Media checks: size, magic bytes, temp deletion (built; API tests pending)
 - [~] LOGIC-24 Fixtures: quiz, qna, transcript, ocr, silence.wav
 - [~] LOGIC-25 Fixture: sample-sets.json
 
@@ -287,3 +287,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | CORE-01–20 | Built env validation, logger with redaction, db, constants, AppError/respond, JSON/sentences/chunk/hash/retry utils, auth/validate/origin/rateLimit/dailyLimit/upload/error middleware | server/src/config/*, server/src/utils/*, server/src/middlewares/* | built; automated checks pending | CORE-01–20: server core config, utils and middleware (built, checks pending) |
 | 2026-12-25 | OpenCode agent | DATA-01–12 | Built all 8 Mongoose models with shared toJSON transform and indexes, plus Joi schemas for auth, settings, mcq, qa, createSet, patchSet, addQs, attempts, mistakes, speech, listQuery, follow-ups | server/src/models/*, server/src/middlewares/validate.js | built; automated checks pending | DATA-01–12: models and Joi validation (built, checks pending) |
 | 2026-12-25 | OpenCode agent | LOGIC-01–18,24–25 | Built services (auth, set CRUD/attempts for quiz and Q&A, generation, grading, mistakes, stats, usage, pdf, tts, samples), prompts, provider wrapper and mock/sarvam/prism providers, fixtures incl. generated silence.wav and sample-sets.json from plan | server/src/services/*, server/src/prompts/*, server/src/providers/*, server/fixtures/* | built; automated checks pending | LOGIC-01–18,24–25: services, prompts, providers and fixtures (built, checks pending) |
+| 2026-12-25 | OpenCode agent | CORE-02, LOGIC-19–23 | Fixed logger redaction path for `api-subscription-key` (fast-redact needs bracket notation); built generation/OCR job worker, handlers, recovery/cleanup, media service with magic-byte checks, OCR job lookup, multipart validation helpers | server/src/config/logger.js, server/src/jobs/*, server/src/services/media.service.js, server/src/middlewares/upload.js, server/src/services/generation.service.js | worker modules load; batching/grading/parsing unit tests pass (18/18); API tests pending | LOGIC-19-23: job worker, handlers and media service |
