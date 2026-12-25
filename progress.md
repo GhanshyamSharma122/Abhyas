@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings (inside AppShell via `routes.tsx`); next QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes
-- Last verified: 2026-12-25 `npx -y npm@11 run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
+- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings, QuizDetail and QuizPlay (inside AppShell via `routes.tsx`); next QnaDetail, QnaPractice, Viva, Mistakes
+- Last verified: 2026-12-25 `npm run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: build the remaining screens (QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: build the remaining screens (QnaDetail, QnaPractice, Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -185,10 +185,10 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] PAGE-07 Dashboard: Try sample sets
 - [x] PAGE-08 New set: common fields, Topic and Text tabs, Create
 - [x] PAGE-09 New set: PDF, JSON and Manual tabs
-- [ ] PAGE-10 Quiz detail: Start quiz, Show answers
-- [ ] PAGE-11 Quiz detail: Edit, Add harder questions, Delete
-- [ ] PAGE-12 Quiz play: Previous, Check answer, Next, Pause, Finish
-- [ ] PAGE-13 Quiz results: score, review, Retry
+- [x] PAGE-10 Quiz detail: Start quiz, Show answers
+- [x] PAGE-11 Quiz detail: Edit, Add harder questions, Delete
+- [x] PAGE-12 Quiz play: Previous, Check answer, Next, Pause, Finish
+- [x] PAGE-13 Quiz results: score, review, Retry
 - [ ] PAGE-14 Q&A detail: list, Practise, Viva, Edit, Add more, Delete, History
 - [ ] PAGE-15 Q&A practice: answer box, Speak, Photo, Submit answer
 - [ ] PAGE-16 Q&A practice: result, Try again, Next, average
