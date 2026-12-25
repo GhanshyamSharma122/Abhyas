@@ -80,6 +80,14 @@ export function collapseSpaces(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
+/** Split comma-separated keywords into trimmed, non-empty entries. */
+export function parseKeywords(text: string): string[] {
+  return text
+    .split(',')
+    .map((keyword) => keyword.trim())
+    .filter(Boolean);
+}
+
 /** Append a transcript or OCR text to existing answer text. */
 export function appendText(existing: string, addition: string): string {
   const add = addition.trim();

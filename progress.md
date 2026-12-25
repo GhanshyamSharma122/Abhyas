@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend UI components UI-01–27 (`client/src/components/ui`, app components); foundation FE-02–14 is done
-- Last verified: 2026-12-25 `npx -y npm@11 test -w client` -> 4 files, 33 tests passed; `npx tsc -p client/tsconfig.json --noEmit` clean; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
+- Working on: frontend components UI-01–27 are done; next FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`) and pages PAGE-01–24
+- Last verified: 2026-12-25 `npx -y npm@11 test -w client` -> 4 files, 34 tests passed; `npx tsc -p client/tsconfig.json --noEmit` clean; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: build the UI components (UI-01–14 primitives, then UI-15–27 app components), then FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`) and pages PAGE-01–24; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`), then pages PAGE-01–24, then `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -161,19 +161,19 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] UI-12 Spinner
 - [x] UI-13 EmptyState
 - [x] UI-14 ErrorState
-- [ ] UI-15 AppShell
-- [ ] UI-16 Top navigation bar (640px and wider)
-- [ ] UI-17 Bottom tab bar (below 640px): Home, Create, Mistakes, Settings
-- [ ] UI-18 ProtectedRoute
-- [ ] UI-19 SetCard
-- [ ] UI-20 CreateSetForm
-- [ ] UI-21 QuestionEditor
-- [ ] UI-22 JobProgress
-- [ ] UI-23 VoiceInput: Speak, Stop, timer, Retry
-- [ ] UI-24 PhotoInput
-- [ ] UI-25 ImageCropper: Use selected area, Use full image, Cancel
-- [ ] UI-26 GradeResult
-- [ ] UI-27 SpeakButton (P1)
+- [x] UI-15 AppShell
+- [x] UI-16 Top navigation bar (640px and wider)
+- [x] UI-17 Bottom tab bar (below 640px): Home, Create, Mistakes, Settings
+- [x] UI-18 ProtectedRoute
+- [x] UI-19 SetCard
+- [x] UI-20 CreateSetForm
+- [x] UI-21 QuestionEditor
+- [x] UI-22 JobProgress
+- [x] UI-23 VoiceInput: Speak, Stop, timer, Retry
+- [x] UI-24 PhotoInput
+- [x] UI-25 ImageCropper: Use selected area, Use full image, Cancel
+- [x] UI-26 GradeResult
+- [x] UI-27 SpeakButton (P1)
 
 ### Screens and their buttons (§19, §25)
 - [ ] PAGE-01 Register: fields, Sign up, login link
@@ -298,3 +298,5 @@ Append at the bottom, one row per unit.
 
 | 2026-12-25 | OpenCode agent | FE-02–14 | Built the client foundation: Tailwind v4 tokens and base styles (light/dark), complete `en` string table, API types, `ApiError` + fetch wrapper with 401 event, all API modules, shuffle/format/storage/WAV libs with 33 unit tests, auth/job/audio/recorder hooks and the toast store (`components/ui/Toast.tsx`, added early because `useAudio` needs it) | client/src/index.css, client/src/types.ts, client/src/i18n/en.ts, client/src/api/*, client/src/lib/*, client/src/hooks/*, client/src/components/ui/Toast.tsx, DECISIONS.md | `npx tsc -p client/tsconfig.json --noEmit` clean; `npx -y npm@11 test -w client`: 4 files, 33 tests passed | FE-02-14: client foundation (styles, i18n, types, api, libs, hooks) |
 | 2026-12-25 | OpenCode agent | UI-01–14 | Built base UI primitives: Button (variants, loading), Input, Textarea, Select (label/hint/error linked with aria-describedby), Card, Badge, Tabs (ARIA tablist, arrow/Home/End keys), Modal (native dialog, Esc, focus return), ConfirmDialog, Toast (bottom, 4 s, aria-live polite), Progress, Spinner, EmptyState, ErrorState | client/src/components/ui/* | npx tsc -p client/tsconfig.json --noEmit clean | UI-01-14: base UI components |
+
+| 2026-12-25 | OpenCode agent | UI-15–27 | Built the app components: AppShell (top bar from 640px, bottom tabs below, Create modal), ProtectedRoute, SetCard, QuestionEditor, JobProgress, SpeakButton, VoiceInput, GradeResult, ImageCropper, PhotoInput, CreateSetForm; Modal gained `size`, Tabs uses `idBase`, `parseKeywords` added | client/src/components/*.tsx, client/src/components/ui/{Modal,Tabs}.tsx, client/src/i18n/en.ts, client/src/lib/{format,format.test}.ts | npx tsc -p client/tsconfig.json --noEmit clean; npx -y npm@11 test -w client: 4 files, 34 tests passed | UI-15-27: app components |

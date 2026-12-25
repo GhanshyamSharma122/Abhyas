@@ -9,7 +9,15 @@ export type ModalProps = {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** Width of the dialog; md is the default. */
+  size?: 'md' | 'lg' | 'xl';
   className?: string;
+};
+
+const sizes: Record<'md' | 'lg' | 'xl', string> = {
+  md: 'max-w-lg',
+  lg: 'max-w-2xl',
+  xl: 'max-w-3xl',
 };
 
 /**
@@ -17,7 +25,7 @@ export type ModalProps = {
  * (and their queries) only mount when open. Esc cancels; focus returns to the
  * element that opened the dialog.
  */
-export function Modal({ open, onClose, title, children, footer, className }: ModalProps) {
+export function Modal({ open, onClose, title, children, footer, size = 'md', className }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -51,7 +59,8 @@ export function Modal({ open, onClose, title, children, footer, className }: Mod
         onCloseRef.current();
       }}
       className={cx(
-        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-card border border-line bg-surface p-0 text-text shadow-xl backdrop:bg-black/50',
+        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-card border border-line bg-surface p-0 text-text shadow-xl backdrop:bg-black/50',
+        sizes[size],
         className,
       )}
     >

@@ -10,6 +10,7 @@ import {
   formatScoreOutOfTen,
   newDraftKey,
   optionLetter,
+  parseKeywords,
   toSpeechText,
 } from './format';
 
@@ -69,6 +70,11 @@ describe('format helpers', () => {
     expect(appendText('first', 'second')).toBe('first second');
     expect(appendText('first   ', '  second  ')).toBe('first second');
     expect(appendText('first', '   ')).toBe('first');
+  });
+
+  it('parseKeywords splits on commas and drops empty entries', () => {
+    expect(parseKeywords('')).toEqual([]);
+    expect(parseKeywords(' DNA, RNA ,, chromosome ')).toEqual(['DNA', 'RNA', 'chromosome']);
   });
 
   it('newDraftKey returns unique keys', () => {

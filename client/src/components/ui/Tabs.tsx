@@ -13,13 +13,17 @@ export type TabsProps<T extends string = string> = {
   onChange: (value: T) => void;
   /** Accessible name of the tab list. */
   label: string;
-  /** Optional id of the tab panel; when set, every tab points to it with aria-controls. */
-  panelId?: string;
+  /**
+   * Prefix for tab and tab panel ids. A panel for value V uses id
+   * `${idBase}-panel-${V}` and aria-labelledby `${idBase}-tab-${V}`.
+   */
+  idBase?: string;
   className?: string;
 };
 
-export function Tabs<T extends string>({ items, value, onChange, label, panelId, className }: TabsProps<T>) {
-  const baseId = useId();
+export function Tabs<T extends string>({ items, value, onChange, label, idBase, className }: TabsProps<T>) {
+  const autoId = useId();
+  const baseId = idBase ?? autoId;
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -54,7 +58,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, panelId,
             role="tab"
             id={`${baseId}-tab-${item.value}`}
             aria-selected={selected}
-            aria-controls={panelId}
+            aria-controls={`${baseId}-panel-${item.value}`}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(item.value)}
             onKeyDown={(event) => handleKeyDown(event, index)}
