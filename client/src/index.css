@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f8f4;
+  --surface: #ffffff;
+  --text: #17221d;
+  --muted: #5e6a63;
+  --line: #dde3d8;
+  --primary: #1f5c47;
+  --on-primary: #ffffff;
+  --accent: #c9f27b;
+  --success: #2e7d32;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101512;
+    --surface: #18201c;
+    --text: #eef3ef;
+    --muted: #a4b0a9;
+    --line: #2b352f;
+    --primary: #7fd1ae;
+    --on-primary: #0d1b14;
+    --accent: #c9f27b;
+    --success: #81c784;
+    --danger: #f2b8b5;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --radius-control: 12px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    line-height: 1.6;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+}

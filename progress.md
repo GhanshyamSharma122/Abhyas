@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: server complete for main branch (41 server tests pass); starting the frontend (`client/src`)
-- Last verified: 2026-12-25 `npm test -w server` -> 8 files, 41 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
+- Working on: frontend UI components UI-01–27 (`client/src/components/ui`, app components); foundation FE-02–14 is done
+- Last verified: 2026-12-25 `npx -y npm@11 test -w client` -> 4 files, 33 tests passed; `npx tsc -p client/tsconfig.json --noEmit` clean; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: build the client in small commits (FE-01–14 foundation, UI-01–27 components, PAGE-01–24 screens), then run `npm test` and `npm run build -w client`; later PDF-path test, Docker TM-01, REL items
+- Next step: build the UI components (UI-01–14 primitives, then UI-15–27 app components), then FE-01 (`main.tsx`, `App.tsx`, `routes.tsx`) and pages PAGE-01–24; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -132,19 +132,19 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 
 ### Frontend foundation (§18, §20)
 - [ ] FE-01 main.tsx, App.tsx, routes.tsx
-- [ ] FE-02 index.css tokens, light and dark
-- [ ] FE-03 i18n/en.ts
-- [ ] FE-04 types.ts
-- [ ] FE-05 api/http.ts and ApiError
-- [ ] FE-06 api modules: auth, quizzes, qnaSets, mistakes, media, jobs, stats, samples
-- [ ] FE-07 lib/shuffle
-- [ ] FE-08 lib/storage (saved sessions)
-- [ ] FE-09 lib/wav
-- [ ] FE-10 lib/format
-- [ ] FE-11 hooks/useAuth
-- [ ] FE-12 hooks/useJob
-- [ ] FE-13 hooks/useRecorder
-- [ ] FE-14 hooks/useAudio
+- [x] FE-02 index.css tokens, light and dark
+- [x] FE-03 i18n/en.ts
+- [x] FE-04 types.ts
+- [x] FE-05 api/http.ts and ApiError
+- [x] FE-06 api modules: auth, quizzes, qnaSets, mistakes, media, jobs, stats, samples
+- [x] FE-07 lib/shuffle
+- [x] FE-08 lib/storage (saved sessions)
+- [x] FE-09 lib/wav
+- [x] FE-10 lib/format
+- [x] FE-11 hooks/useAuth
+- [x] FE-12 hooks/useJob
+- [x] FE-13 hooks/useRecorder
+- [x] FE-14 hooks/useAudio
 
 ### Components
 - [ ] UI-01 Button
@@ -295,3 +295,5 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | TA-01–15 | Added API tests for all 15 plan §22.2 flows (auth, cookie, ownership, validation, generation + append jobs, mistakes lifecycle, empty answer, cascade delete, upload checks, error shape, recovery/duplicate guard, temp cleanup, samples load/race/edit/secret key) plus stats, follow-ups, OCR, speech cache; tests run on MongoDB in Docker (`abhyas-mongo`) with one database per file; removed `mongodb-memory-server`; README test section | server/tests/helpers.js, server/tests/api/*, server/tests/setup-env.js, server/package.json, package-lock.json, README.md | `npx -y npm@11 test -w server`: 8 files, 41 tests passed (MongoDB 8.2.7 in Docker) | TA-01-15: API tests against Docker MongoDB, remove mongodb-memory-server |
 | 2026-12-25 | OpenCode agent | status, docs | Marked verified units done; kept PDF path, real Sarvam providers and startup wiring open; recorded Docker MongoDB test decision and API `id` shape | progress.md, DECISIONS.md | statuses reflect passing 41-test server run | docs: update progress statuses and decisions after server tests |
 | 2026-12-25 | OpenCode agent | LOGIC-14-18 (live), TM-02 (part) | Ran a live smoke test against Sarvam with the owner key: Prism, OCR (PNG), TTS (hi/en) and STT (on the TTS WAVs) passed. Found sarvam-105b with `reasoning_effort: low` spends ~1500-3500 reasoning tokens and returns empty content at the planned 150/200 maxTokens; provider now starts at 4096 tokens, retries once at 8192, and strips stray ANSWER wrappers. `.env.example` English speaker typo fixed. Local `.env` provider settings corrected (`DECISION_PROVIDER=prism`, `SARVAM_TTS_SPEAKER_EN=shubh_enhi_ads`) without printing secrets | server/src/providers/llm/sarvam.js, server/tests/unit/llm-sarvam.test.js, .env.example, DECISIONS.md, progress.md | unit tests 25/25 pass; live provider calls verified (unit tests cover the new LLM behaviour) | fix: Sarvam LLM token budget and TTS speaker after live smoke test |
+
+| 2026-12-25 | OpenCode agent | FE-02–14 | Built the client foundation: Tailwind v4 tokens and base styles (light/dark), complete `en` string table, API types, `ApiError` + fetch wrapper with 401 event, all API modules, shuffle/format/storage/WAV libs with 33 unit tests, auth/job/audio/recorder hooks and the toast store (`components/ui/Toast.tsx`, added early because `useAudio` needs it) | client/src/index.css, client/src/types.ts, client/src/i18n/en.ts, client/src/api/*, client/src/lib/*, client/src/hooks/*, client/src/components/ui/Toast.tsx, DECISIONS.md | `npx tsc -p client/tsconfig.json --noEmit` clean; `npx -y npm@11 test -w client`: 4 files, 33 tests passed | FE-02-14: client foundation (styles, i18n, types, api, libs, hooks) |
