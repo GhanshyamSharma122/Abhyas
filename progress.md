@@ -7,7 +7,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: server jobs, API controllers/routes, app wiring, tests (core/data/logic files are built, checks pending)
+- Working on: server tests (jobs, API controllers/routes and app wiring are built)
 - Last verified: 2026-12-25 server unit tests pass (3 files, 18 tests, `npm test -w server -- tests/unit`)
 - Blockers: none
 - Next step: commit jobs + API + tests in small commits, write API tests (TA-01–15), then build the client
@@ -67,40 +67,40 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [~] DATA-12 Joi: attempts, mistakePatch, speech, listQuery
 
 ### API endpoints under /api/v1 (§11)
-- [ ] API-01 POST /auth/register
-- [ ] API-02 POST /auth/login
-- [ ] API-03 POST /auth/logout
-- [ ] API-04 GET /auth/me
-- [ ] API-05 PATCH /auth/me
-- [ ] API-06 GET /quizzes
-- [ ] API-07 POST /quizzes
-- [ ] API-08 GET /quizzes/:id
-- [ ] API-09 PATCH /quizzes/:id
-- [ ] API-10 DELETE /quizzes/:id
-- [ ] API-11 POST /quizzes/:id/questions
-- [ ] API-12 GET /quizzes/:id/attempts
-- [ ] API-13 POST /quizzes/:id/attempts
-- [ ] API-14 GET /qna-sets
-- [ ] API-15 POST /qna-sets
-- [ ] API-16 GET /qna-sets/:id
-- [ ] API-17 PATCH /qna-sets/:id
-- [ ] API-18 DELETE /qna-sets/:id
-- [ ] API-19 POST /qna-sets/:id/questions
-- [ ] API-20 GET /qna-sets/:id/attempts
-- [ ] API-21 POST /qna-sets/:id/attempts
-- [ ] API-22 POST /qna-sets/:id/follow-up (P1)
-- [ ] API-23 POST /qna-sets/:id/follow-up/grade (P1)
-- [ ] API-24 GET /mistakes
-- [ ] API-25 PATCH /mistakes/:id
-- [ ] API-26 DELETE /mistakes/:id
-- [ ] API-27 POST /transcriptions
-- [ ] API-28 POST /ocr-jobs
-- [ ] API-29 GET /ocr-jobs/:id
-- [ ] API-30 POST /speech (P1)
-- [ ] API-31 GET /generation-jobs/:id
-- [ ] API-32 GET /stats
-- [ ] API-33 GET /health
-- [ ] API-34 POST /samples
+- [~] API-01 POST /auth/register
+- [~] API-02 POST /auth/login
+- [~] API-03 POST /auth/logout
+- [~] API-04 GET /auth/me
+- [~] API-05 PATCH /auth/me
+- [~] API-06 GET /quizzes
+- [~] API-07 POST /quizzes
+- [~] API-08 GET /quizzes/:id
+- [~] API-09 PATCH /quizzes/:id
+- [~] API-10 DELETE /quizzes/:id
+- [~] API-11 POST /quizzes/:id/questions
+- [~] API-12 GET /quizzes/:id/attempts
+- [~] API-13 POST /quizzes/:id/attempts
+- [~] API-14 GET /qna-sets
+- [~] API-15 POST /qna-sets
+- [~] API-16 GET /qna-sets/:id
+- [~] API-17 PATCH /qna-sets/:id
+- [~] API-18 DELETE /qna-sets/:id
+- [~] API-19 POST /qna-sets/:id/questions
+- [~] API-20 GET /qna-sets/:id/attempts
+- [~] API-21 POST /qna-sets/:id/attempts
+- [~] API-22 POST /qna-sets/:id/follow-up (P1)
+- [~] API-23 POST /qna-sets/:id/follow-up/grade (P1)
+- [~] API-24 GET /mistakes
+- [~] API-25 PATCH /mistakes/:id
+- [~] API-26 DELETE /mistakes/:id
+- [~] API-27 POST /transcriptions
+- [~] API-28 POST /ocr-jobs
+- [~] API-29 GET /ocr-jobs/:id
+- [~] API-30 POST /speech (P1)
+- [~] API-31 GET /generation-jobs/:id
+- [~] API-32 GET /stats
+- [~] API-33 GET /health
+- [~] API-34 POST /samples
 
 ### Services, jobs, providers (§12–17)
 - [~] LOGIC-01 services/auth
@@ -288,3 +288,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | DATA-01–12 | Built all 8 Mongoose models with shared toJSON transform and indexes, plus Joi schemas for auth, settings, mcq, qa, createSet, patchSet, addQs, attempts, mistakes, speech, listQuery, follow-ups | server/src/models/*, server/src/middlewares/validate.js | built; automated checks pending | DATA-01–12: models and Joi validation (built, checks pending) |
 | 2026-12-25 | OpenCode agent | LOGIC-01–18,24–25 | Built services (auth, set CRUD/attempts for quiz and Q&A, generation, grading, mistakes, stats, usage, pdf, tts, samples), prompts, provider wrapper and mock/sarvam/prism providers, fixtures incl. generated silence.wav and sample-sets.json from plan | server/src/services/*, server/src/prompts/*, server/src/providers/*, server/fixtures/* | built; automated checks pending | LOGIC-01–18,24–25: services, prompts, providers and fixtures (built, checks pending) |
 | 2026-12-25 | OpenCode agent | CORE-02, LOGIC-19–23 | Fixed logger redaction path for `api-subscription-key` (fast-redact needs bracket notation); built generation/OCR job worker, handlers, recovery/cleanup, media service with magic-byte checks, OCR job lookup, multipart validation helpers | server/src/config/logger.js, server/src/jobs/*, server/src/services/media.service.js, server/src/middlewares/upload.js, server/src/services/generation.service.js | worker modules load; batching/grading/parsing unit tests pass (18/18); API tests pending | LOGIC-19-23: job worker, handlers and media service |
+| 2026-12-25 | OpenCode agent | API-01–34 | Built controllers (auth, quiz, qna-sets, mistakes, media, jobs, stats, samples), route modules, API router with health + sample route, Express app with security/CORS/JSON/cookies/origin/rate limit/static/error wiring, and server startup/shutdown with recovery and worker start | server/src/controllers/*, server/src/routes/*, server/src/app.js, server/src/index.js | modules load; API tests pending | API-01-34: controllers, routes and app wiring (built, API tests pending) |
