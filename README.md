@@ -114,7 +114,7 @@ Create the web service next.
 3. Select the `main` branch.
 4. Let Render read `render.yaml`.
 5. Set `MONGO_URI` to the Atlas connection string.
-6. Set `CORS_ORIGIN` to the HTTPS URL that Render gives the service.
+6. Set `CORS_ORIGIN` to the HTTPS URL that Render gives the service, without a trailing slash.
 7. Deploy the service.
 8. Open `https://YOUR-SERVICE.onrender.com/api/v1/health`.
 9. Confirm that the response contains `"status":"ok"` and `"db":"up"`.

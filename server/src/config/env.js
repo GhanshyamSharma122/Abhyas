@@ -51,7 +51,11 @@ if (usesSarvam && !value.SARVAM_API_KEY) {
 }
 
 export const env = Object.freeze(value);
+export function normalizeOrigin(origin) {
+  return String(origin).trim().replace(/\/+$/, '');
+}
+
 export const corsOrigins = Object.freeze(
-  value.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean),
+  value.CORS_ORIGIN.split(',').map(normalizeOrigin).filter(Boolean),
 );
 export const isTest = env.NODE_ENV === 'test';
