@@ -74,7 +74,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] API-04 GET /auth/me
 - [x] API-05 PATCH /auth/me
 - [x] API-06 GET /quizzes
-- [~] API-07 POST /quizzes (JSON, manual, topic and text tested; multipart PDF path pending test)
+- [x] API-07 POST /quizzes (JSON, manual, topic, text and multipart PDF job paths tested)
 - [x] API-08 GET /quizzes/:id
 - [x] API-09 PATCH /quizzes/:id
 - [x] API-10 DELETE /quizzes/:id
@@ -82,7 +82,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] API-12 GET /quizzes/:id/attempts
 - [x] API-13 POST /quizzes/:id/attempts
 - [x] API-14 GET /qna-sets
-- [~] API-15 POST /qna-sets (JSON, manual, topic and text tested; multipart PDF path pending test)
+- [x] API-15 POST /qna-sets (JSON, manual, topic, text and multipart PDF job paths tested)
 - [x] API-16 GET /qna-sets/:id
 - [x] API-17 PATCH /qna-sets/:id
 - [x] API-18 DELETE /qna-sets/:id
@@ -301,4 +301,5 @@ Append at the bottom, one row per unit.
 
 | 2026-12-25 | OpenCode agent | UI-15–27 | Built the app components: AppShell (top bar from 640px, bottom tabs below, Create modal), ProtectedRoute, SetCard, QuestionEditor, JobProgress, SpeakButton, VoiceInput, GradeResult, ImageCropper, PhotoInput, CreateSetForm; Modal gained `size`, Tabs uses `idBase`, `parseKeywords` added | client/src/components/*.tsx, client/src/components/ui/{Modal,Tabs}.tsx, client/src/i18n/en.ts, client/src/lib/{format,format.test}.ts | npx tsc -p client/tsconfig.json --noEmit clean; npx -y npm@11 test -w client: 4 files, 34 tests passed | UI-15-27: app components |
 | 2026-12-25 | OpenCode agent | FE-01 (part), PAGE-01, 02, 23 | Wrote `main.tsx`, `App.tsx` (QueryClient defaults, global 401 handler, ToastHost, router) and `routes.tsx` (public routes only for now), plus Register, Login and NotFound pages; protected routes are added with the next screens | client/src/main.tsx, client/src/App.tsx, client/src/routes.tsx, client/src/pages/{Register,Login,NotFound}.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (start): app entry, auth pages, not found |
+| 2026-12-25 | Codex | API-07, API-15 | Added multipart PDF API coverage for quiz and Q&A creation. Tests verify 202 job responses, generation job kind and PDF payload metadata, plus missing-file validation. | server/tests/api/pdf.test.js | `npx vitest run tests/api/pdf.test.js`: 1 file, 2 tests passed | API-07/API-15 PDF upload path |
 | 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |
