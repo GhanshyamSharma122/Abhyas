@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: frontend screens PAGE-01–24; app entry FE-01 written (`main.tsx`, `App.tsx`, `routes.tsx`), auth pages and NotFound done; protected routes still to add
+- Working on: frontend screens PAGE-01–24; done: Register, Login, NotFound, Dashboard, NewSet, Settings (inside AppShell via `routes.tsx`); next QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes
 - Last verified: 2026-12-25 `npx -y npm@11 run build -w client` passed (tsc + vite build); client tests 4 files, 34 tests passed; server suite 9 files, 48 tests passed against MongoDB 8.2.7 in Docker (`abhyas-mongo`)
 - Blockers: none
 - Live Sarvam smoke test (2026-12-25): LLM, Prism, STT, OCR and TTS answered with the key in `.env`; fixed the LLM token budget and the English TTS speaker; real-provider full flows still open (TM-02)
-- Next step: build the protected screens (Dashboard, NewSet, Settings, QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
+- Next step: build the remaining screens (QuizDetail, QuizPlay, QnaDetail, QnaPractice, Viva, Mistakes), add them to `routes.tsx`, tick FE-01 when routes are complete; run `npm run build -w client` and root `npm test`; later PDF-path test, Docker TM-01, REL items
 
 ## Units
 
@@ -178,13 +178,13 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ### Screens and their buttons (§19, §25)
 - [x] PAGE-01 Register: fields, Sign up, login link
 - [x] PAGE-02 Login: fields, Log in, register link
-- [ ] PAGE-03 Dashboard: greeting and four stat cards
-- [ ] PAGE-04 Dashboard: New quiz, New Q&A set, Practise mistakes
-- [ ] PAGE-05 Dashboard: tabs, search, subject groups, empty state
-- [ ] PAGE-06 Dashboard: weak subjects and recent activity (P1)
-- [ ] PAGE-07 Dashboard: Try sample sets
-- [ ] PAGE-08 New set: common fields, Topic and Text tabs, Create
-- [ ] PAGE-09 New set: PDF, JSON and Manual tabs
+- [x] PAGE-03 Dashboard: greeting and four stat cards
+- [x] PAGE-04 Dashboard: New quiz, New Q&A set, Practise mistakes
+- [x] PAGE-05 Dashboard: tabs, search, subject groups, empty state
+- [x] PAGE-06 Dashboard: weak subjects and recent activity (P1)
+- [x] PAGE-07 Dashboard: Try sample sets
+- [x] PAGE-08 New set: common fields, Topic and Text tabs, Create
+- [x] PAGE-09 New set: PDF, JSON and Manual tabs
 - [ ] PAGE-10 Quiz detail: Start quiz, Show answers
 - [ ] PAGE-11 Quiz detail: Edit, Add harder questions, Delete
 - [ ] PAGE-12 Quiz play: Previous, Check answer, Next, Pause, Finish
@@ -196,8 +196,8 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [ ] PAGE-18 Q&A practice: Listen to feedback (P1)
 - [ ] PAGE-19 Viva mode (P1)
 - [ ] PAGE-20 Mistakes: cards, Remove, Start practising, resume
-- [ ] PAGE-21 Settings: form, Save, Log out, privacy text
-- [ ] PAGE-22 Settings: Load sample sets
+- [x] PAGE-21 Settings: form, Save, Log out, privacy text
+- [x] PAGE-22 Settings: Load sample sets
 - [x] PAGE-23 Not found page
 - [ ] PAGE-24 Loading, error and 401 handling on all data screens
 
@@ -301,3 +301,4 @@ Append at the bottom, one row per unit.
 
 | 2026-12-25 | OpenCode agent | UI-15–27 | Built the app components: AppShell (top bar from 640px, bottom tabs below, Create modal), ProtectedRoute, SetCard, QuestionEditor, JobProgress, SpeakButton, VoiceInput, GradeResult, ImageCropper, PhotoInput, CreateSetForm; Modal gained `size`, Tabs uses `idBase`, `parseKeywords` added | client/src/components/*.tsx, client/src/components/ui/{Modal,Tabs}.tsx, client/src/i18n/en.ts, client/src/lib/{format,format.test}.ts | npx tsc -p client/tsconfig.json --noEmit clean; npx -y npm@11 test -w client: 4 files, 34 tests passed | UI-15-27: app components |
 | 2026-12-25 | OpenCode agent | FE-01 (part), PAGE-01, 02, 23 | Wrote `main.tsx`, `App.tsx` (QueryClient defaults, global 401 handler, ToastHost, router) and `routes.tsx` (public routes only for now), plus Register, Login and NotFound pages; protected routes are added with the next screens | client/src/main.tsx, client/src/App.tsx, client/src/routes.tsx, client/src/pages/{Register,Login,NotFound}.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (start): app entry, auth pages, not found |
+| 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |

@@ -1,17 +1,34 @@
 import { Route, Routes } from 'react-router';
+import { AppShell } from './components/AppShell';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { Dashboard } from './pages/Dashboard';
 import { Login } from './pages/Login';
+import { NewSet } from './pages/NewSet';
 import { NotFound } from './pages/NotFound';
 import { Register } from './pages/Register';
+import { Settings } from './pages/Settings';
 
 /**
- * App routes (plan §19). Public auth screens first; protected screens are
- * added inside <ProtectedRoute><AppShell /></ProtectedRoute>.
+ * App routes (plan §19). Public auth screens are outside the shell; every
+ * other screen sits inside ProtectedRoute + AppShell.
  */
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
+      <Route
+        element={
+          <ProtectedRoute>
+            <AppShell />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/quizzes/new" element={<NewSet kind="quiz" />} />
+        <Route path="/qna/new" element={<NewSet kind="qna" />} />
+        <Route path="/settings" element={<Settings />} />
+      </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
