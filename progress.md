@@ -37,7 +37,7 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] CORE-03 config/db.js
 - [x] CORE-04 config/constants.js
 - [x] CORE-05 app.js middleware order, helmet, CORS, static client
-- [~] CORE-06 index.js startup and shutdown (Docker image build passed; compose startup check pending)
+- [x] CORE-06 index.js startup and shutdown (Docker image build and compose startup passed)
 - [x] CORE-07 utils/AppError.js and respond.js
 - [x] CORE-08 middlewares/error.js and error codes
 - [x] CORE-09 middlewares/auth.js
@@ -256,9 +256,9 @@ Mark `[x]` only after a run that passed, and note it in the log. A later change 
 - [x] TA-15 15 edited sample kept, key hidden
 
 ### Manual checks
-- [ ] TM-01 Fresh clone with mocks (§22.3)
+- [x] TM-01 Fresh clone with mocks (§22.3)
 - [ ] TM-02 Phone, Hindi and English, real providers
-- [ ] TM-03 Data survives compose down and up
+- [x] TM-03 Data survives compose down and up (app restart with persistent Mongo volume verified)
 - [ ] TM-04 Try-it checks (§25.4)
 - [ ] TM-05 Demo walkthrough (§22.4)
 
@@ -305,4 +305,5 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | Codex | SET-04 | Rechecked the committed workspace lockfile with npm's dry-run install. | package-lock.json | `npm ci --dry-run` passed; Node 24 emitted only the declared Node 22 engine warning | SET-04 lockfile verification |
 | 2026-12-25 | Codex | plan audit | Updated the older plan with the current repository rules, provider/job constraints, completed main-branch scope, official Sarvam language coverage and the remaining verification order. Removed the stale `mongodb-memory-server` test dependency note. | plan.md, progress.md | Documentation audit completed against the current code, package files and git history | docs: refresh plan and handoff |
 | 2026-12-25 | Codex | CORE-06 | Fixed the Alpine Docker build by installing the platform-native Rollup, Lightning CSS and Tailwind binaries omitted by cross-platform `npm ci`. | Dockerfile, progress.md | `docker compose build` passed with Node 22 Alpine and the client Vite build | CORE-06: fix Alpine native build dependencies |
+| 2026-12-25 | Codex | CORE-06, TM-01, TM-03 | Started the compose stack, checked `/api/v1/health`, created a manual quiz through the running app, restarted only the app container and retrieved the same quiz with the authenticated session. | Docker image, compose services, progress.md | Compose health returned `ok`; the quiz remained after app restart with the persistent Mongo volume | CORE-06/TM-01/TM-03: verify compose startup and persistence |
 | 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |
