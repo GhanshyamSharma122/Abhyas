@@ -107,10 +107,26 @@ export function Settings() {
               <option value="en-IN">{en.languages['en-IN']}</option>
               <option value="hi-IN">{en.languages['hi-IN']}</option>
               <option value="bn-IN">{en.languages['bn-IN']}</option>
+              <option value="gu-IN">{en.languages['gu-IN']}</option>
+              <option value="kn-IN">{en.languages['kn-IN']}</option>
+              <option value="ml-IN">{en.languages['ml-IN']}</option>
               <option value="mr-IN">{en.languages['mr-IN']}</option>
+              <option value="od-IN">{en.languages['od-IN']}</option>
+              <option value="pa-IN">{en.languages['pa-IN']}</option>
               <option value="ta-IN">{en.languages['ta-IN']}</option>
               <option value="te-IN">{en.languages['te-IN']}</option>
+              <option value="as-IN">{en.languages['as-IN']}</option>
+              <option value="ur-IN">{en.languages['ur-IN']}</option>
               <option value="ne-IN">{en.languages['ne-IN']}</option>
+              <option value="kok-IN">{en.languages['kok-IN']}</option>
+              <option value="ks-IN">{en.languages['ks-IN']}</option>
+              <option value="sd-IN">{en.languages['sd-IN']}</option>
+              <option value="sa-IN">{en.languages['sa-IN']}</option>
+              <option value="sat-IN">{en.languages['sat-IN']}</option>
+              <option value="mni-IN">{en.languages['mni-IN']}</option>
+              <option value="brx-IN">{en.languages['brx-IN']}</option>
+              <option value="mai-IN">{en.languages['mai-IN']}</option>
+              <option value="doi-IN">{en.languages['doi-IN']}</option>
             </Select>
             <Select
               label={en.settings.gradingMode}

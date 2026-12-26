@@ -1,4 +1,4 @@
-export type Language = 'en-IN' | 'hi-IN' | 'bn-IN' | 'mr-IN' | 'ta-IN' | 'te-IN' | 'ne-IN';
+export type Language = 'en-IN' | 'hi-IN' | 'bn-IN' | 'gu-IN' | 'kn-IN' | 'ml-IN' | 'mr-IN' | 'od-IN' | 'pa-IN' | 'ta-IN' | 'te-IN' | 'as-IN' | 'ur-IN' | 'ne-IN' | 'kok-IN' | 'ks-IN' | 'sd-IN' | 'sa-IN' | 'sat-IN' | 'mni-IN' | 'brx-IN' | 'mai-IN' | 'doi-IN';
 export type GradingMode = 'lenient' | 'balanced' | 'strict';
 export type InputMode = 'typed' | 'voice' | 'photo';
 export type SourceType = 'manual' | 'json' | 'text' | 'pdf' | 'topic';

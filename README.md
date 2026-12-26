@@ -13,15 +13,33 @@ Questions, answers and feedback can be in any of these, plus English. The menus 
 
 | Language | Script | Code |
 |---|---|---|
+| English (India) | English | `en-IN` |
 | Hindi | हिंदी | `hi-IN` |
 | Bengali | বাংলা | `bn-IN` |
+| Gujarati | ગુજરાતી | `gu-IN` |
+| Kannada | ಕನ್ನಡ | `kn-IN` |
+| Malayalam | മലയാളം | `ml-IN` |
 | Marathi | मराठी | `mr-IN` |
+| Odia | ଓଡ଼ିଆ | `od-IN` |
+| Punjabi | ਪੰਜਾਬੀ | `pa-IN` |
 | Tamil | தமிழ் | `ta-IN` |
 | Telugu | తెలుగు | `te-IN` |
+| Assamese | অসমীয়া | `as-IN` |
+| Urdu | اردو | `ur-IN` |
+| Nepali | नेपाली | `ne-IN` |
+| Konkani | कोंकणी | `kok-IN` |
+| Kashmiri | कश्मीरी | `ks-IN` |
+| Sindhi | सिन्धी | `sd-IN` |
+| Sanskrit | संस्कृतम् | `sa-IN` |
+| Santali | संताली | `sat-IN` |
+| Manipuri | মৈতৈলোন্ | `mni-IN` |
+| Bodo | बड़ो | `brx-IN` |
+| Maithili | मैथिली | `mai-IN` |
+| Dogri | डोगरी | `doi-IN` |
 
 Choose the language when you create a set, or set your default in **Settings**.
 
-Live Sarvam speech checks so far cover English and Hindi. Bengali, Marathi, Tamil and Telugu are selectable and passed to Sarvam, but have not yet been checked end to end.
+The language list follows Sarvam's supported-language reference. Saaras speech-to-text supports all 23 listed languages; Bulbul text-to-speech currently supports English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The remaining languages can be used for text, speech-to-text and document processing, but are not currently available for read-aloud audio.
 
 ## What you can do
 
