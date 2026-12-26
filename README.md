@@ -1,146 +1,80 @@
-# Abhyas
+# Abhyas (अभ्यास): answer in your own words, in your own language
 
-Abhyas is a study application for Indian government exam aspirants and college students. It supports quiz practice, Q&A practice, mistakes, voice input, photo input, model answers, feedback audio, and viva mode.
+Abhyas is a study practice app for Indian government exam aspirants and college students. Most practice apps only check multiple-choice answers. Abhyas also grades **written, spoken and handwritten answers** against key points, and shows what you covered and what you missed.
 
-The main branch supports English, Hindi, Bengali, Marathi, Tamil and Telugu content. The user interface remains English.
+Built with five Sarvam AI products for the Sarvam Year-End Hackathon.
 
-## Features
+- **Live demo:** https://abhyas-ftm7.onrender.com/
+- **Demo video:**
 
-- Create quiz and Q&A sets from a topic, text, PDF, JSON, or manual questions.
-- Play quizzes with shuffled questions, answer checks, explanations, saved sessions, results, and review.
-- Practice Q&A answers with typed, voice, or photo input.
-- Review covered points, missing points, feedback, model answers, and feedback audio.
-- Practice mistakes with a resumable session.
-- Use viva mode with one follow-up question for a missing point.
-- Load English and Hindi sample sets without an AI request.
-- View dashboard statistics, weak subjects, and recent activity.
+## Indian languages
 
-## Requirements
+Questions, answers and feedback can be in any of these, plus English. The menus and buttons are in English.
 
-- Node.js 22.
-- npm 11 for lockfile work.
-- Docker Desktop with Compose.
-- A MongoDB service for local tests or local development.
+| Language | Script | Code |
+|---|---|---|
+| Hindi | हिंदी | `hi-IN` |
+| Bengali | বাংলা | `bn-IN` |
+| Marathi | मराठी | `mr-IN` |
+| Tamil | தமிழ் | `ta-IN` |
+| Telugu | తెలుగు | `te-IN` |
 
-## Local development
+Choose the language when you create a set, or set your default in **Settings**.
 
-1. Copy `.env.example` to `.env`.
-2. Set `JWT_SECRET` to a random value with at least 32 characters.
-3. Start MongoDB.
+Live Sarvam speech checks so far cover English and Hindi. Bengali, Marathi, Tamil and Telugu are selectable and passed to Sarvam, but have not yet been checked end to end.
 
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d mongo
-   ```
+## What you can do
 
-4. Install the dependencies.
+1. **Create** quizzes and Q&A sets from a topic, your notes, a PDF, JSON or by hand.
+2. **Practise** quizzes with explanations, saved sessions and review.
+3. **Answer** questions by typing, speaking or photographing your handwriting.
+4. **Get a score** with covered points, missing points, feedback and a model answer.
+5. **Listen** to feedback, or take a **viva** with a follow-up on what you missed.
+6. **Revisit mistakes** and track weak subjects.
 
-   ```bash
-   npm ci
-   ```
+## Sarvam AI products used
 
-5. Start the server and the client.
+| Product | Model | What it does here | Code |
+|---|---|---|---|
+| Chat LLM | `sarvam-105b` | Writes questions, key points and feedback | `server/src/providers/llm/sarvam.js` |
+| Prism | `sarvam-prism` | Decides which key points an answer covers | `server/src/providers/decision/prism.js` |
+| Saaras | `saaras:v4` | Turns spoken answers into text | `server/src/providers/stt/sarvam.js` |
+| Document AI | Parse | Reads handwriting photos and scanned PDFs | `server/src/providers/ocr/sarvam.js` |
+| Bulbul | `bulbul:v4-flash` | Reads questions and feedback aloud | `server/src/providers/tts/sarvam.js` |
 
-   ```bash
-   npm run dev
-   ```
+## Try it in two minutes
 
-6. Open `http://localhost:5173`.
+1. Register a new account.
+2. Open **Settings** and load the sample sets.
+3. Play the Hindi sample quiz.
+4. Open a sample Q&A set, answer one question and submit it.
+5. Read the covered and missing points, then open the model answer.
 
-The default providers use fixed mock responses. You can use the application without a Sarvam key.
+## Quick start (Docker)
 
-## Tests
+To try Abhyas without installing anything, open the [live demo](https://abhyas-ftm7.onrender.com/). It runs on a free server, so the first visit can take about a minute.
 
-The server tests use a disposable MongoDB database for each test file. Start MongoDB before you run the suite.
-
-```bash
-npm test
-```
-
-The suite currently covers 10 server test files with 50 tests and 4 client test files with 34 tests.
-
-Run the PDF upload test alone.
+To run it yourself, you need Git and Docker with Compose.
 
 ```bash
-cd server
-npx vitest run tests/api/pdf.test.js
+git clone https://github.com/GhanshyamSharma122/Abhyas.git
+cd Abhyas
+cp .env.example .env
 ```
 
-Build the client.
+Open `.env` and set `JWT_SECRET` to a random string of at least 32 characters. Then run:
 
 ```bash
-npm run build -w client
+docker compose up --build
 ```
 
-Build the Docker image.
+Open http://localhost:8000.
 
-```bash
-docker compose build
-```
+The app starts in **mock mode**: AI replies are fixed examples, so no API key is needed. To use real AI, follow the next section.
 
-## Live demo with Docker
+## Use real Sarvam AI
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.mock.yml up --build -d
-```
-
-Open `http://localhost:8000`.
-
-Check the service before sharing the link:
-
-```bash
-curl http://localhost:8000/api/v1/health
-```
-
-The response must contain `"status":"ok"` and `"db":"up"`. The compose override keeps every provider on `mock` and clears `SARVAM_API_KEY`, so it is safe for a host that has no Sarvam key.
-
-Put HTTPS in front of port 8000 before you share the application on the public internet. Set `COOKIE_SECURE=true` only after the public URL uses HTTPS.
-
-## Free public demo with Render and Atlas
-
-Use Render Free for the Docker web service and MongoDB Atlas M0 for MongoDB. Render Free includes a public `onrender.com` URL and managed TLS. Render stops a free service after 15 minutes without traffic, so the first request after an idle period can take about one minute. Atlas M0 is free for small proof-of-concept applications.
-
-Create the database first.
-
-1. Create a MongoDB Atlas project.
-2. Create an M0 free cluster.
-3. Create a database user with a strong password.
-4. Add the required network access rule.
-5. Copy the Atlas connection string.
-
-Create the web service next.
-
-1. Open Render and select **New > Blueprint**.
-2. Connect the GitHub repository `GhanshyamSharma122/Abhyas`.
-3. Select the `main` branch.
-4. Let Render read `render.yaml`.
-5. Set `MONGO_URI` to the Atlas connection string.
-6. Set `CORS_ORIGIN` to the HTTPS URL that Render gives the service, without a trailing slash.
-7. Deploy the service.
-8. Open `https://YOUR-SERVICE.onrender.com/api/v1/health`.
-9. Confirm that the response contains `"status":"ok"` and `"db":"up"`.
-10. Open the service root URL and register a fresh account.
-
-The Render blueprint uses mock providers and an empty Sarvam key. This configuration does not spend Sarvam credits and does not place a key on the host. Ask for approval before changing the provider variables or adding `SARVAM_API_KEY` in Render.
-
-Use these official guides:
-
-- Render free services: <https://render.com/docs/free>
-- Render Docker services: <https://render.com/docs/docker>
-- Render environment variables: <https://render.com/docs/configure-environment-variables>
-- Render health checks: <https://render.com/docs/health-checks>
-- Atlas free cluster: <https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/>
-
-To stop the demo without removing persistent data:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.mock.yml down
-```
-
-Warning: Do not run `docker compose down -v` against a demo that contains data. That command deletes the MongoDB and application volumes.
-
-## Sarvam providers
-
-Set the provider variables in `.env` when you want live Sarvam calls during local work.
+Set these in `.env`, then restart the app:
 
 ```dotenv
 LLM_PROVIDER=sarvam
@@ -151,65 +85,57 @@ TTS_PROVIDER=sarvam
 SARVAM_API_KEY=your-key
 ```
 
-Never commit `.env` or an API key. Ask for approval before you place a key on a deployment host.
+Never commit `.env` or an API key.
 
-## Sarvam products used
+## Local development
 
-- LLM (`sarvam-105b`) for question generation and feedback
-- Prism (`sarvam-prism`) for answer grading decisions
-- Saaras (`saaras:v4`) for speech to text
-- Document AI for photo and PDF OCR
-- Bulbul (`bulbul:v4-flash`) for text to speech
+You need Node.js 22 and Docker (for MongoDB).
 
-Sarvam coverage changes by product. The current official documentation lists 23 languages for Saaras v4 and Sarvam Vision, 11 languages for Bulbul v4 Flash, and 10 Indian languages plus English for Sarvam 105B. Review the official language table before you add another language.
+```bash
+cp .env.example .env        # then set JWT_SECRET
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d mongo
+npm ci
+npm run dev
+```
 
-- Supported languages: <https://docs.sarvam.ai/api/getting-started/supported-languages>
-- Model coverage: <https://docs.sarvam.ai/api/getting-started/models>
+Open http://localhost:5173.
 
-## Environment
+## Tests
 
-The required variables are `MONGO_URI` and `JWT_SECRET`.
+With MongoDB running:
 
-The provider variables select `mock`, `sarvam`, or `prism` where the application supports that value. `SARVAM_API_KEY` is required when a Sarvam provider runs.
+```bash
+npm test                    # server and client tests
+npm run build -w client     # production build
+```
+
+## Tech stack
+
+React, TypeScript, Vite and Tailwind CSS on the front end. Node.js, Express and MongoDB on the back end. Docker for deployment.
+
+```text
+Browser (React) → Express API → MongoDB
+                       ↓
+     Sarvam: 105B · Prism · Saaras · Document AI · Bulbul
+```
+
+Long tasks, such as question generation and photo reading, run as background jobs.
+
+## Deploy
+
+`render.yaml` deploys the Docker image to Render, with MongoDB Atlas as the database.
+
+1. Create a free Atlas cluster and copy its connection string.
+2. In Render, choose **New > Blueprint** and select this repository.
+3. Set `MONGO_URI` to the connection string and `CORS_ORIGIN` to the service URL, without a trailing slash.
+4. Check `/api/v1/health` for `"status":"ok"` and `"db":"up"`.
+
+The blueprint uses mock providers. For real AI, change the provider variables and add `SARVAM_API_KEY` in Render's settings. A free Render service sleeps when idle, so the first visit can take about a minute.
 
 ## Limits
 
-- Daily AI limit per user (`USER_DAILY_AI_LIMIT`, default 200)
-- Upload sizes: PDF 10 MB, image 5 MB, audio 2 MB
+- 200 AI actions per user per day by default (`USER_DAILY_AI_LIMIT`)
+- Uploads: PDF 10 MB, image 5 MB, audio 2 MB
+- Voice input needs `localhost` or HTTPS
 
-## Demo checklist
-
-1. Start the mock compose stack.
-2. Open the health URL.
-3. Confirm that the database is up.
-4. Register a fresh account.
-5. Load the sample sets from Settings.
-6. Play the English sample quiz.
-7. Play the Hindi sample quiz.
-8. Practice a Q&A answer with typed input.
-9. Open the model answer after grading.
-10. Open Mistakes and start a practice session.
-11. Refresh the page during the practice session.
-12. Open the Viva screen from a Q&A set.
-
-Test the mobile layout with a phone or a browser device emulator. Test voice input over HTTPS because browsers restrict microphone access on insecure public origins.
-
-## Troubleshooting
-
-If the client build fails inside Alpine, use the repository Dockerfile. The Dockerfile installs the Rollup, Lightning CSS, and Tailwind musl binaries that cross-platform `npm ci` can omit.
-
-If the health endpoint returns a database error, inspect the service state.
-
-```bash
-docker compose ps
-docker compose logs app
-docker compose logs mongo
-```
-
-If a browser redirects to login after a 401 response, sign in again. The client clears cached protected data and preserves the original path.
-
-If a live Sarvam request fails, check the key, the provider setting, the account balance, and the current Sarvam API status. The mock providers remain available for local development and demos.
-
-## Public release
-
-The public-release BYOK design remains documentation-only on this branch. Do not deploy it until Sarvam confirms that the encrypted per-user key design complies with its terms. The public release must not use an owner API key.
+AI-generated questions and grades can be wrong. Verify important facts.
