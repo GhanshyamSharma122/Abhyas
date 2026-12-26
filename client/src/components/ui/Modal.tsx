@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { en } from '../../i18n/en';
 import { cx } from '../../lib/format';
+import { XIcon } from './Icon';
 
 export type ModalProps = {
   open: boolean;
@@ -59,12 +60,12 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', cla
         onCloseRef.current();
       }}
       className={cx(
-        'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-card border border-line bg-surface p-0 text-text shadow-xl backdrop:bg-black/50',
+        'dialog-shadow m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-card border border-line bg-surface p-0 text-text backdrop:bg-black/50',
         sizes[size],
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
         <h2 id={titleId} className="text-lg font-semibold text-text">
           {title}
         </h2>
@@ -72,12 +73,12 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', cla
           type="button"
           onClick={() => onCloseRef.current()}
           aria-label={en.common.close}
-          className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-lg text-muted hover:bg-bg hover:text-text"
+          className="-mr-2 inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-text"
         >
-          <span aria-hidden="true">✕</span>
+          <XIcon className="h-5 w-5" />
         </button>
       </div>
-      <div className="max-h-[60vh] overflow-y-auto px-5 py-4">{children}</div>
+      <div className="max-h-[65vh] overflow-y-auto px-5 py-4">{children}</div>
       {footer ? (
         <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4">{footer}</div>
       ) : null}

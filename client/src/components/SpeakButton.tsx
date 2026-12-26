@@ -5,6 +5,7 @@ import { toSpeechText } from '../lib/format';
 import type { Language } from '../types';
 import { Button } from './ui/Button';
 import type { ButtonVariant } from './ui/Button';
+import { PlayIcon, SpeakerIcon, StopIcon } from './ui/Icon';
 
 export type SpeakButtonProps = {
   text: string;
@@ -18,9 +19,8 @@ export type SpeakButtonProps = {
 };
 
 /**
- * Reads text aloud through POST /speech (plan §25.2). States: idle, loading,
- * playing ("Stop"), ready ("Tap to play" after a blocked autoplay), error
- * (toast and back to idle).
+ * Reads text aloud through POST /speech (plan §25.2). Always shows icon + text
+ * label for idle, loading, playing ("Stop"), and ready ("Tap to play").
  */
 export function SpeakButton({
   text,
@@ -41,27 +41,30 @@ export function SpeakButton({
   if (state === 'loading') {
     return (
       <Button variant={variant} loading className={className}>
-        {idleLabel}
+        <span>{idleLabel}</span>
       </Button>
     );
   }
   if (state === 'playing') {
     return (
       <Button variant={variant} onClick={stop} className={className}>
-        {en.grade.stop}
+        <StopIcon className="h-4 w-4 text-danger" />
+        <span>{en.grade.stop}</span>
       </Button>
     );
   }
   if (state === 'ready') {
     return (
       <Button variant={variant} onClick={replay} className={className}>
-        {en.grade.tapToPlay}
+        <PlayIcon className="h-4 w-4 text-primary" />
+        <span>{en.grade.tapToPlay}</span>
       </Button>
     );
   }
   return (
     <Button variant={variant} onClick={() => play(speech, language)} className={className}>
-      {idleLabel}
+      <SpeakerIcon className="h-5 w-5" />
+      <span>{idleLabel}</span>
     </Button>
   );
 }

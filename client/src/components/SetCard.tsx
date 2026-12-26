@@ -3,7 +3,7 @@ import { en } from '../i18n/en';
 import { formatDate } from '../lib/format';
 import type { SetSummary } from '../types';
 import { Badge } from './ui/Badge';
-import { Card } from './ui/Card';
+import { ArrowRightIcon } from './ui/Icon';
 
 export type SetCardProps = {
   item: SetSummary;
@@ -11,19 +11,39 @@ export type SetCardProps = {
   to: string;
 };
 
+/**
+ * Ruled library row for quizzes and Q&A sets. Designed to live inside a single
+ * subject sheet divided by hairline rules rather than repeated heavy boxes.
+ */
 export function SetCard({ item, to }: SetCardProps) {
-  const meta = [item.subject, item.level].filter(Boolean).join(' · ');
   return (
-    <Link to={to} className="group block h-full rounded-card">
-      <Card className="flex h-full flex-col gap-2 transition-colors group-hover:border-primary">
-        <h3 className="text-base font-semibold text-text">{item.title}</h3>
-        {meta ? <p className="text-sm text-muted">{meta}</p> : null}
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-muted">
-          <Badge tone="primary">{en.setCard.questions(item.questionCount)}</Badge>
-          <span>{en.languages[item.language]}</span>
+    <Link
+      to={to}
+      className="group flex min-h-16 flex-col justify-between gap-3 px-4 py-4 transition-colors hover:bg-surface-2/70 sm:flex-row sm:items-center sm:px-5"
+    >
+      <div className="min-w-0 flex-1">
+        <h3
+          lang={item.language}
+          className="text-base font-semibold leading-snug text-text group-hover:text-primary"
+        >
+          {item.title}
+        </h3>
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted">
+          <Badge tone="primary" className="tabular-nums">
+            {en.setCard.questions(item.questionCount)}
+          </Badge>
+          <span lang={item.language} className="font-medium text-text">
+            {en.languages[item.language]}
+          </span>
+          {item.level ? <span>{item.level}</span> : null}
           <span>{en.setCard.updated(formatDate(item.updatedAt))}</span>
         </div>
-      </Card>
+      </div>
+
+      <span className="inline-flex shrink-0 items-center gap-1.5 text-base font-semibold text-primary">
+        <span>{en.common.open}</span>
+        <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+      </span>
     </Link>
   );
 }

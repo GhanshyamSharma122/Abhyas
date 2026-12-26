@@ -44,7 +44,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, idBase, 
     <div
       role="tablist"
       aria-label={label}
-      className={cx('flex flex-wrap gap-1 rounded-control border border-line bg-surface p-1', className)}
+      className={cx('flex flex-wrap gap-1 rounded-control border border-line bg-surface-2 p-1', className)}
     >
       {items.map((item, index) => {
         const selected = item.value === value;
@@ -63,8 +63,10 @@ export function Tabs<T extends string>({ items, value, onChange, label, idBase, 
             onClick={() => onChange(item.value)}
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cx(
-              'min-h-11 flex-1 rounded-[10px] px-3 py-2 text-sm font-semibold transition-colors',
-              selected ? 'bg-primary text-on-primary' : 'text-muted hover:text-text',
+              'min-h-12 flex-1 cursor-pointer rounded-[9px] border px-3.5 py-2 text-base font-semibold transition-colors',
+              selected
+                ? 'border-line bg-surface text-primary shadow-sm'
+                : 'border-transparent text-muted hover:text-text',
             )}
           >
             {item.label}

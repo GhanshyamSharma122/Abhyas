@@ -12,13 +12,14 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control px-4 py-2.5 text-center text-base font-semibold leading-snug transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-on-primary hover:brightness-110',
-  secondary: 'border border-line bg-surface text-text hover:bg-bg',
-  ghost: 'bg-transparent text-text hover:bg-line/60',
-  danger: 'bg-danger text-on-primary hover:brightness-110',
+  primary:
+    'bg-primary text-on-primary shadow-sm hover:bg-primary-hover disabled:border disabled:border-line disabled:bg-surface-2 disabled:text-muted disabled:opacity-100 disabled:shadow-none',
+  secondary: 'border border-line-strong bg-surface text-text hover:bg-surface-2',
+  ghost: 'bg-transparent text-text hover:bg-surface-2',
+  danger: 'bg-danger text-on-primary shadow-sm hover:brightness-95',
 };
 
 export function Button({
@@ -30,13 +31,19 @@ export function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
+  const isBusyPrimary = loading && variant === 'primary';
   return (
     <button
       type={type}
       {...rest}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cx(base, variants[variant], className)}
+      className={cx(
+        base,
+        variants[variant],
+        isBusyPrimary && 'disabled:border-transparent disabled:bg-primary disabled:text-on-primary disabled:opacity-90',
+        className,
+      )}
     >
       {loading ? <Spinner className="h-4 w-4" /> : null}
       {children}

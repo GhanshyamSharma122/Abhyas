@@ -20,9 +20,12 @@ export function Progress({ value, max = 100, label, className }: ProgressProps) 
       aria-valuemin={0}
       aria-valuemax={safeMax}
       aria-valuenow={clamped}
-      className={cx('h-2.5 w-full overflow-hidden rounded-full bg-line', className)}
+      className={cx('h-2.5 w-full overflow-hidden rounded-full bg-surface-2', className)}
     >
-      <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+      <div
+        className="h-full rounded-full bg-primary transition-[width] duration-200"
+        style={{ width: `${percent}%` }}
+      />
     </div>
   );
 }

@@ -16,7 +16,7 @@ export type JobProgressProps = {
   onBack: () => void;
 };
 
-/** Polls a generation job and shows "Creating questions…" with its progress. */
+/** Polls a generation job and shows clear generating progress. */
 export function JobProgress({ jobId, onDone, onBack }: JobProgressProps) {
   const query = useGenerationJob(jobId);
   const job = query.data;
@@ -70,12 +70,17 @@ export function JobProgress({ jobId, onDone, onBack }: JobProgressProps) {
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col items-center gap-4 rounded-card border border-line bg-surface px-6 py-10 text-center"
+      className="flex flex-col items-center gap-4 rounded-card border border-accent/35 bg-accent-soft px-6 py-10 text-center"
     >
-      <Spinner className="h-8 w-8 text-primary" />
-      <h2 className="text-lg font-semibold text-text">{en.newSet.creatingQuestions}</h2>
-      <Progress value={progress} label={en.newSet.creatingQuestions} className="max-w-sm" />
-      <p className="text-sm text-muted">{progress}%</p>
+      <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface text-accent">
+        <Spinner className="h-6 w-6" />
+      </div>
+      <div className="space-y-1">
+        <h2 className="text-lg font-semibold text-text">{en.newSet.creatingQuestions}</h2>
+        <p className="max-w-md text-sm text-muted">{en.newSet.creatingQuestionsHint}</p>
+      </div>
+      <Progress value={progress} label={en.newSet.creatingQuestions} className="max-w-sm bg-surface" />
+      <p className="text-base font-semibold text-text tabular-nums">{progress}%</p>
     </div>
   );
 }

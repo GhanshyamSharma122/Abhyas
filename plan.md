@@ -754,35 +754,45 @@ Ignore `score: null`. Show one decimal. No data shows "—".
 
 ## 18. Frontend design system
 
-`index.css` starts with `@import "tailwindcss";` then defines tokens; dark values apply under `prefers-color-scheme: dark`.
+Updated 2026-12-26 for the **Warm Study Folio** redesign (see `DECISIONS.md`). `index.css` starts with `@import "tailwindcss";` then defines tokens; dark values apply under `prefers-color-scheme: dark`.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg` | `#f7f8f4` | `#101512` |
-| `--surface` | `#ffffff` | `#18201c` |
-| `--text` | `#17221d` | `#eef3ef` |
-| `--muted` | `#5e6a63` | `#a4b0a9` |
-| `--line` | `#dde3d8` | `#2b352f` |
-| `--primary` | `#1f5c47` | `#7fd1ae` |
-| `--on-primary` | `#ffffff` | `#0d1b14` |
-| `--accent` | `#c9f27b` | `#c9f27b` |
-| `--success` | `#2e7d32` | `#81c784` |
-| `--danger` | `#b3261e` | `#f2b8b5` |
+| `--bg` | `#f5f3ee` | `#121619` |
+| `--surface` | `#ffffff` | `#1b2125` |
+| `--surface-2` | `#ece9e0` | `#232b30` |
+| `--text` | `#182026` | `#f1f0ec` |
+| `--muted` | `#525b63` | `#a9b1b7` |
+| `--line` | `#d8d3c8` | `#323c42` |
+| `--line-strong` | `#858075` | `#6c7880` |
+| `--primary` | `#0e5a5e` | `#6cd3d0` |
+| `--primary-hover` | `#0a4649` | `#8be0dd` |
+| `--on-primary` | `#ffffff` | `#0c2122` |
+| `--primary-soft` | `#e3f0f0` | `#163234` |
+| `--accent` | `#92400e` | `#f5b942` |
+| `--accent-soft` | `#fef3c7` | `#332612` |
+| `--success` | `#166534` | `#7dd89b` |
+| `--success-soft` | `#e6f4ea` | `#142e1e` |
+| `--danger` | `#b42318` | `#f8a09a` |
+| `--danger-soft` | `#feebe9` | `#351918` |
 
-- Font: `system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif`; base 16px, line height 1.6.
-- Radius: controls 12px, cards 16px. Spacing on a 4px scale. Content max width 960px.
-- Targets ≥ 44px. Focus ring 3px `--primary`. Text contrast ≥ 4.5:1.
-- Breakpoint: below 640px use one column and a bottom tab bar (Home, Create, Mistakes, Settings); above it a top bar. "Create" opens a `Modal` with "New quiz" (`/quizzes/new`) and "New Q&A set" (`/qna/new`).
+- Font: `system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", sans-serif`; base 16px, line height 1.65 (headings 1.4), `tabular-nums` for scores/timers/counts.
+- Radius: controls 12px, cards 16px. Spacing on a 4px scale. Content max width 960px (focused practice sheets 720px).
+- Targets ≥ 48px (`min-h-12`). Focus ring 3px `--primary` with 2px offset. Text contrast ≥ 4.5:1 (all pairs verified ≥ 5.7:1); control borders ≥ 3:1 (`--line-strong`). Respects `prefers-reduced-motion`.
+- Icons: inline SVG (`components/ui/Icon.tsx`, 1.85px stroke) paired with text labels; no raw emoji icons.
+- Breakpoint: below 640px use one column and a bottom tab bar with icons + text labels (Home, Create, Mistakes, Settings); above it a top bar (Create hides on `/` to keep one main action on Home). "Create" opens a `Modal` with "New quiz" (`/quizzes/new`) and "New Q&A set" (`/qna/new`).
 
 | Component | Contract |
 |---|---|
-| `Button` | variants `primary`, `secondary`, `ghost`, `danger`; `loading` shows spinner and disables |
-| `Input`, `Textarea`, `Select` | label, hint, error; error linked with `aria-describedby` |
-| `Modal`, `ConfirmDialog` | native `<dialog>`; Esc closes; focus returns |
-| `Toast` | bottom, 4 s, `aria-live="polite"` |
-| `Tabs` | ARIA tablist with arrow keys |
+| `Button` | variants `primary`, `secondary`, `ghost`, `danger`; `min-h-12`, `16px`; `loading` shows spinner and disables |
+| `Input`, `Textarea`, `Select` | `min-h-12`, `16px`, `--line-strong` border; label, hint, error linked with `aria-describedby` |
+| `Modal`, `ConfirmDialog` | native `<dialog>`; Esc closes; focus returns; SVG close icon |
+| `Toast` | bottom above mobile tab bar, 4 s, `aria-live="polite"` |
+| `Tabs` | ARIA tablist with arrow keys, segmented `--surface-2` track |
 | `Progress` | `role="progressbar"` |
-| `EmptyState`, `ErrorState` | title, text, action |
+| `StatusBanner` | full-bordered tinted banner (`primary`, `accent`, `success`, `danger`, `neutral`) with icon/spinner/pulseDot + title + optional text/action |
+| `Skeleton` | quiet tonal loading block honoring reduced motion |
+| `EmptyState`, `ErrorState` | icon, title, actionable text, action |
 
 ## 19. Screens
 
@@ -792,12 +802,12 @@ All UI strings live in `i18n/en.ts`. Every data screen has loading (spinner), em
 |---|---|
 | `/register` | Heading "Create your account". Name, Email, Password (hint "At least 8 characters"), button "Sign up", link "Already have an account? Log in". Success → `/` |
 | `/login` | "Welcome back". Email, Password, "Log in", link "Create an account" |
-| `/` | "Hi, {name}". Four stat cards: Streak, Open mistakes, Quiz average, Q&A average. Buttons "New quiz", "New Q&A set", "Practise mistakes". Tabs "Quizzes" / "Q&A sets", search box, cards grouped by subject. Weak subjects and recent activity below. Empty: "Nothing here yet" / "Create your first set from a topic, text or PDF." Button "Try sample sets" (§25.3) |
+| `/` | First visit (0 sets): "Welcome, {name}", Starter Sheet with primary "Load sample sets" button and secondary create links (no empty stat zeroes). Returning: "Hi, {name}", single primary "Create a set" button, unified ruled Study Summary Band (Streak, Open mistakes with inline Practise link, Quiz average, Q&A average), Tabs "Quizzes" / "Q&A sets", search box with Clear search, subject-grouped ruled `SetCard` rows. Weak subjects (bars + `%`) and recent activity (type badges + scores) below |
 | `/quizzes/new`, `/qna/new` | Title, Subject, Level, Language, then tabs "Topic" (default), "Text", "PDF", "JSON", "Manual". Count input for the first three, with the hint "Short sources may give fewer questions." on Text and PDF. Button "Create". 202 shows `JobProgress` "Creating questions…"; done → set page. Inputs stay filled after an error |
 | `/quizzes/:id` | Title, subject, count. "Start quiz", "Show answers" toggle, "Edit", "Add harder questions", "Delete" (confirm "Delete this set? This cannot be undone."). Topic sets show "AI generated, verify important facts." |
 | `/quizzes/:id/play` | "Question i of n", progress, four options, "Previous", "Check answer", "Next", "Pause". After check: correct green with ✓, wrong choice red with ✕, explanation, choice locked. Last question "Finish" → posts attempt → "Quiz complete!", "Score: X/Y", percentage, review list, "Retry" |
 | `/qna/:id` | Question list with benchmark answers collapsed, key points, "Practise", "Viva", "Edit", "Add more", "Delete", "History" |
-| `/qna/:id/practice` | Question, `SpeakButton`, textarea "Type your answer here…", "🎤 Speak", "📷 Photo", "Submit answer" (→ "Grading…"). Result: "{score} / 10" or "— / 10", "Covered", "Missing", feedback, "Try again", "Next". End: "Average score: {avg} / 10 across {n} answer(s)." Result also has "Listen to feedback" and "Show model answer" (§25.1–26.2) |
+| `/qna/:id/practice` | Slim header ("Question i of n", subject/language, `SpeakButton` "Read question", progress bar). Focused desk sheet: question (`lang`), "Your answer" with factual input-mode badge (`Typed` / `Added from voice` / `Added from photo`), textarea, "Record voice" and "Add photo" (inline SVG icons + clear recording/transcribing/OCR/review banners), primary "Check my answer" (→ "Grading your answer…"). Result: tabular "{score} / 10" or "— / 10" + factual covered/missed count badges, full-bordered "Covered points" and "Missed points" bands, feedback, "Listen to feedback", collapsible "Show model answer" (+ AI note for topic sets), "Try again", "Next question" / "See summary". End: "Average score: {avg} / 10 across {n} graded answer(s)." |
 | `/viva/:setId` (P1) | "Start viva" → reads question → record → transcript editable → submit → if missing points, read one follow-up for the highest-weight miss → record → show covered or not, feedback → "Next question" → summary (model answer and listening as in §25) |
 | `/mistakes` | Cards with question, "missed N×", "Last missed: {date}", "Remove". "Start practising": shuffled session, check, correct marks mastered, wrong increments. Resume prompt "Resume your previous practice session?". Empty "No mistakes to practise 🎉". End "You answered X of Y correctly." |
 | `/settings` | Name, default language, grading mode, "Read questions aloud" toggle, Save, "Log out" (clears local sessions). Button "Load sample sets". Privacy text: "Your answers, audio and photos are sent to AI services to transcribe and grade them. Audio and photos are not stored by this app. Sarvam may retain document-processing data for a limited period." |

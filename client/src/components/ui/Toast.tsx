@@ -38,13 +38,13 @@ export function ToastHost() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4 sm:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-4 sm:bottom-6"
     >
       {list.map((item) => (
         <div
           key={item.id}
           role="status"
-          className="pointer-events-auto max-w-md rounded-control border border-line bg-text px-4 py-2.5 text-sm text-bg shadow-lg"
+          className="dialog-shadow pointer-events-auto max-w-md rounded-control border border-line bg-text px-4 py-3 text-base font-medium text-bg"
         >
           {item.message}
         </div>

@@ -1,31 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f7f8f4;
+  --bg: #f5f3ee;
   --surface: #ffffff;
-  --text: #17221d;
-  --muted: #5e6a63;
-  --line: #dde3d8;
-  --primary: #1f5c47;
+  --surface-2: #ece9e0;
+  --text: #182026;
+  --muted: #525b63;
+  --line: #d8d3c8;
+  --line-strong: #858075;
+  --primary: #0e5a5e;
+  --primary-hover: #0a4649;
   --on-primary: #ffffff;
-  --accent: #c9f27b;
-  --success: #2e7d32;
-  --danger: #b3261e;
+  --primary-soft: #e3f0f0;
+  --accent: #92400e;
+  --accent-soft: #fef3c7;
+  --success: #166534;
+  --success-soft: #e6f4ea;
+  --danger: #b42318;
+  --danger-soft: #feebe9;
+  --shadow-sheet: 0 1px 2px rgba(24, 32, 38, 0.05), 0 4px 14px -6px rgba(24, 32, 38, 0.08);
+  --shadow-dialog: 0 20px 50px -16px rgba(24, 32, 38, 0.28);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101512;
-    --surface: #18201c;
-    --text: #eef3ef;
-    --muted: #a4b0a9;
-    --line: #2b352f;
-    --primary: #7fd1ae;
-    --on-primary: #0d1b14;
-    --accent: #c9f27b;
-    --success: #81c784;
-    --danger: #f2b8b5;
+    --bg: #121619;
+    --surface: #1b2125;
+    --surface-2: #232b30;
+    --text: #f1f0ec;
+    --muted: #a9b1b7;
+    --line: #323c42;
+    --line-strong: #6c7880;
+    --primary: #6cd3d0;
+    --primary-hover: #8be0dd;
+    --on-primary: #0c2122;
+    --primary-soft: #163234;
+    --accent: #f5b942;
+    --accent-soft: #332612;
+    --success: #7dd89b;
+    --success-soft: #142e1e;
+    --danger: #f8a09a;
+    --danger-soft: #351918;
+    --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+    --shadow-dialog: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
     color-scheme: dark;
   }
 }
@@ -33,15 +51,24 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
-  --font-sans: system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --color-danger-soft: var(--danger-soft);
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", sans-serif;
   --radius-control: 12px;
   --radius-card: 16px;
 }
@@ -50,15 +77,36 @@
   html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
-    font-family: system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+    caret-color: var(--primary);
+    scrollbar-color: var(--line-strong) transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -68,6 +116,28 @@
 
   ::placeholder {
     color: var(--muted);
-    opacity: 0.85;
+    opacity: 0.9;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+.sheet-shadow {
+  box-shadow: var(--shadow-sheet);
+}
+
+.dialog-shadow {
+  box-shadow: var(--shadow-dialog);
 }
