@@ -16,6 +16,7 @@ import { ErrorState } from '../components/ui/ErrorState';
 import {
   AlertCircleIcon,
   ArrowRightIcon,
+  CheckCircleIcon,
   FileTextIcon,
   FlameIcon,
   ListChecksIcon,
@@ -435,7 +436,10 @@ export function Dashboard() {
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-text">{en.dashboard.weakSubjects}</h2>
           {stats.weakSubjects.length === 0 ? (
-            <p className="text-base text-muted">{en.dashboard.weakSubjectsEmpty}</p>
+            <div className="flex flex-1 items-center gap-3 rounded-card border border-line bg-surface px-4 py-5 text-base text-muted">
+              <CheckCircleIcon className="h-5 w-5 shrink-0 text-success" />
+              <p>{en.dashboard.weakSubjectsEmpty}</p>
+            </div>
           ) : (
             <ul className="overflow-hidden rounded-card border border-line bg-surface divide-y divide-line">
               {stats.weakSubjects.map((item) => {
