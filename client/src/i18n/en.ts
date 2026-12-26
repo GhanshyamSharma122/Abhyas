@@ -12,7 +12,8 @@ export const en = {
     'mr-IN': 'मराठी',
     'ta-IN': 'தமிழ்',
     'te-IN': 'తెలుగు',
-  } as Record<'en-IN' | 'hi-IN' | 'bn-IN' | 'mr-IN' | 'ta-IN' | 'te-IN', string>,
+    'ne-IN': 'नेपाली',
+  } as Record<'en-IN' | 'hi-IN' | 'bn-IN' | 'mr-IN' | 'ta-IN' | 'te-IN' | 'ne-IN', string>,
   common: {
     loading: 'Loading…',
     errorTitle: 'Something went wrong.',

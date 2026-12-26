@@ -9,6 +9,7 @@ export function languageName(lang) {
     'mr-IN': 'Marathi (Devanagari script; keep common technical terms in English)',
     'ta-IN': 'Tamil (Tamil script; keep common technical terms in English)',
     'te-IN': 'Telugu (Telugu script; keep common technical terms in English)',
+    'ne-IN': 'Nepali (Devanagari script; keep common technical terms in English)',
   };
   return names[lang] ?? names['en-IN'];
 }

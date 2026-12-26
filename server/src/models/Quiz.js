@@ -15,7 +15,7 @@ export function commonSetFields() {
     title: { type: String, required: true, trim: true, maxlength: 120 },
     subject: { type: String, required: true, trim: true, maxlength: 60 },
     level: { type: String, trim: true, maxlength: 60, default: 'college' },
-    language: { type: String, enum: ['en-IN', 'hi-IN'], required: true },
+    language: { type: String, enum: ['en-IN', 'hi-IN', 'bn-IN', 'mr-IN', 'ta-IN', 'te-IN', 'ne-IN'], required: true },
     sourceType: { type: String, enum: ['manual', 'json', 'text', 'pdf', 'topic'], required: true },
     sourceText: { type: String, default: '', maxlength: 100000 },
     lastJob: { type: lastJobSchema, default: undefined },
