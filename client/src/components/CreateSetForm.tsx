@@ -390,7 +390,7 @@ export function CreateSetForm({ kind, defaultLanguage }: CreateSetFormProps) {
     panel = (
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={pdfInputId} className="text-sm font-medium text-text">
+          <label htmlFor={pdfInputId} className="text-sm font-semibold text-text">
             {en.newSet.pdfLabel}
           </label>
           <input
@@ -401,8 +401,8 @@ export function CreateSetForm({ kind, defaultLanguage }: CreateSetFormProps) {
             aria-invalid={errors.pdf ? true : undefined}
             aria-describedby={errors.pdf ? `${pdfInputId}-error` : undefined}
             className={cx(
-              'min-h-11 w-full rounded-control border bg-surface px-3 py-2 text-base text-text file:mr-3 file:min-h-9 file:rounded-control file:border-0 file:bg-bg file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-text',
-              errors.pdf ? 'border-danger' : 'border-line',
+              'min-h-12 w-full rounded-control border bg-surface px-3.5 py-2.5 text-base text-text file:mr-3 file:min-h-9 file:rounded-control file:border file:border-line-strong file:bg-surface-2 file:px-3 file:py-1 file:text-sm file:font-semibold file:text-text',
+              errors.pdf ? 'border-danger bg-danger-soft/30' : 'border-line-strong',
             )}
           />
           <p className="text-sm text-muted">{en.newSet.pdfHint}</p>

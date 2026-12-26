@@ -4,14 +4,16 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { ApiError, errorText, fieldErrors } from '../api/http';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { BrandMark } from '../components/ui/Icon';
 import { Input } from '../components/ui/Input';
 import { Spinner } from '../components/ui/Spinner';
+import { StatusBanner } from '../components/ui/StatusBanner';
 import { useAuth, useRegister } from '../hooks/useAuth';
 import { en } from '../i18n/en';
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'password', string>>;
 
-/** Plan §19: /register — heading "Create your account", Name, Email, Password, "Sign up". */
+/** /register — Warm Study Folio registration sheet. */
 export function Register() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -78,8 +80,12 @@ export function Register() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-bg px-4 py-10 text-text">
       <div className="w-full max-w-md">
-        <p className="mb-4 text-center text-2xl font-bold text-primary">{en.app.name}</p>
-        <Card className="flex flex-col gap-5">
+        <div className="mb-6 flex flex-col items-center gap-2 text-center">
+          <BrandMark className="h-10 w-10" />
+          <p className="text-2xl font-bold tracking-tight text-text">{en.app.name}</p>
+          <p className="text-sm text-muted">{en.app.tagline}</p>
+        </div>
+        <Card className="flex flex-col gap-5 p-6 sm:p-7">
           <h1 className="text-2xl font-bold text-text">{en.auth.registerTitle}</h1>
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <Input
@@ -111,17 +117,13 @@ export function Register() {
               onChange={(event) => setPassword(event.target.value)}
               error={errors.password}
             />
-            {formError ? (
-              <p role="alert" className="text-sm text-danger">
-                {formError}
-              </p>
-            ) : null}
-            <Button type="submit" loading={register.isPending} className="w-full">
+            {formError ? <StatusBanner tone="danger" title={formError} /> : null}
+            <Button type="submit" loading={register.isPending} className="mt-1 w-full">
               {en.auth.signUp}
             </Button>
           </form>
-          <p className="text-center text-sm">
-            <Link to="/login" className="rounded-control font-medium text-primary underline-offset-2 hover:underline">
+          <p className="border-t border-line pt-4 text-center text-base">
+            <Link to="/login" className="inline-flex min-h-12 items-center font-semibold text-primary hover:underline">
               {en.auth.haveAccount}
             </Link>
           </p>

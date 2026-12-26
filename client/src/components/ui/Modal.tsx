@@ -72,10 +72,10 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', cla
         <button
           type="button"
           onClick={() => onCloseRef.current()}
-          aria-label={en.common.close}
-          className="-mr-2 inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted transition-colors hover:bg-surface-2 hover:text-text"
+          className="-mr-2 inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control px-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-text"
         >
-          <XIcon className="h-5 w-5" />
+          <XIcon className="h-4 w-4" />
+          <span>{en.common.close}</span>
         </button>
       </div>
       <div className="max-h-[65vh] overflow-y-auto px-5 py-4">{children}</div>

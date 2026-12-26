@@ -6,8 +6,10 @@ import { errorText, fieldErrors } from '../api/http';
 import { loadSamples } from '../api/samples';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { BookOpenIcon, InfoIcon, LogOutIcon } from '../components/ui/Icon';
 import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
+import { StatusBanner } from '../components/ui/StatusBanner';
 import { toast } from '../components/ui/Toast';
 import { useAuth, useLogout, useUpdateMe } from '../hooks/useAuth';
 import { en } from '../i18n/en';
@@ -19,7 +21,7 @@ const GRADING_MODES: readonly { value: GradingMode; label: string }[] = [
   { value: 'strict', label: en.settings.modeStrict },
 ];
 
-/** Plan §19: /settings — preferences form, Log out, Load sample sets and the privacy text. */
+/** /settings — preferences form, sample loader, privacy disclosure, and Log out. */
 export function Settings() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -81,11 +83,11 @@ export function Settings() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold text-text">{en.settings.title}</h1>
+    <div className="mx-auto flex max-w-2xl flex-col gap-6">
+      <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">{en.settings.title}</h1>
 
       <Card>
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
           <h2 className="text-lg font-semibold text-text">{en.settings.profileSection}</h2>
           <Input
             label={en.settings.name}
@@ -95,7 +97,6 @@ export function Settings() {
             onChange={(event) => setName(event.target.value)}
             error={nameError}
             maxLength={80}
-            containerClassName="sm:max-w-md"
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <Select
@@ -105,10 +106,10 @@ export function Settings() {
             >
               <option value="en-IN">{en.languages['en-IN']}</option>
               <option value="hi-IN">{en.languages['hi-IN']}</option>
-            <option value="bn-IN">{en.languages['bn-IN']}</option>
-            <option value="mr-IN">{en.languages['mr-IN']}</option>
-            <option value="ta-IN">{en.languages['ta-IN']}</option>
-            <option value="te-IN">{en.languages['te-IN']}</option>
+              <option value="bn-IN">{en.languages['bn-IN']}</option>
+              <option value="mr-IN">{en.languages['mr-IN']}</option>
+              <option value="ta-IN">{en.languages['ta-IN']}</option>
+              <option value="te-IN">{en.languages['te-IN']}</option>
             </Select>
             <Select
               label={en.settings.gradingMode}
@@ -122,23 +123,19 @@ export function Settings() {
               ))}
             </Select>
           </div>
-          <label className="flex min-h-11 items-center gap-3 text-base text-text">
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-control border border-line bg-surface-2/60 px-4 py-2.5 text-base text-text">
             <input
               type="checkbox"
               checked={autoRead}
               onChange={(event) => setAutoRead(event.target.checked)}
               className="h-5 w-5 accent-primary"
             />
-            {en.settings.autoRead}
+            <span>{en.settings.autoRead}</span>
           </label>
-          {formError ? (
-            <p role="alert" className="text-sm text-danger">
-              {formError}
-            </p>
-          ) : null}
+          {formError ? <StatusBanner tone="danger" title={formError} /> : null}
           <div>
-            <Button type="submit" loading={updateMe.isPending}>
-              {en.settings.save}
+            <Button type="submit" loading={updateMe.isPending} className="w-full sm:w-auto">
+              {updateMe.isPending ? en.common.saving : en.settings.save}
             </Button>
           </div>
         </form>
@@ -147,25 +144,34 @@ export function Settings() {
       <Card className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-text">{en.settings.samplesSection}</h2>
         <div>
-          <Button variant="secondary" loading={samples.isPending} onClick={() => samples.mutate()}>
-            {en.settings.loadSamples}
+          <Button
+            variant="secondary"
+            loading={samples.isPending}
+            onClick={() => samples.mutate()}
+            className="w-full sm:w-auto"
+          >
+            {!samples.isPending ? <BookOpenIcon className="h-5 w-5 text-primary" /> : null}
+            <span>{en.settings.loadSamples}</span>
           </Button>
         </div>
-        {samplesError ? (
-          <p role="alert" className="text-sm text-danger">
-            {samplesError}
-          </p>
-        ) : null}
+        {samplesError ? <StatusBanner tone="danger" title={samplesError} /> : null}
       </Card>
 
-      <Card className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold text-text">{en.settings.privacyTitle}</h2>
-        <p className="text-sm text-muted">{en.settings.privacy}</p>
-      </Card>
+      <StatusBanner
+        tone="neutral"
+        title={en.settings.privacyTitle}
+        text={en.settings.privacy}
+        action={undefined}
+      />
 
-      <div>
+      <div className="flex items-center justify-between border-t border-line pt-4">
+        <span className="inline-flex items-center gap-2 text-sm text-muted">
+          <InfoIcon className="h-4 w-4" />
+          <span>{user?.email}</span>
+        </span>
         <Button variant="danger" loading={logout.isPending} onClick={handleLogout}>
-          {en.settings.logout}
+          <LogOutIcon className="h-5 w-5" />
+          <span>{en.settings.logout}</span>
         </Button>
       </div>
     </div>

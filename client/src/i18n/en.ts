@@ -217,6 +217,7 @@ export const en = {
     correctAnswer: 'Correct answer',
     notAnswered: 'Not answered',
     retry: 'Retry',
+    backToQuiz: 'Back to quiz',
     noQuestions: 'This quiz has no questions.',
     progressLabel: 'Quiz progress',
   },
