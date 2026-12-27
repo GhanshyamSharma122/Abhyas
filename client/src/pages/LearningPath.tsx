@@ -11,6 +11,7 @@ import {
 } from '../api/paths';
 import { PhotoInput } from '../components/PhotoInput';
 import { SpeakButton } from '../components/SpeakButton';
+import { TranslateBlock } from '../components/TranslateBlock';
 import { VoiceInput } from '../components/VoiceInput';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -274,6 +275,11 @@ export function LearningPathPage() {
             </p>
           </div>
 
+          <TranslateBlock
+            text={`${activeStep.lesson}\n\n${en.learn.exampleHeading}: ${activeStep.example}`}
+            sourceLanguage={path.language}
+          />
+
           <p className="flex items-start gap-1.5 text-sm text-muted">
             <InfoIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{en.learn.aiNotice}</span>
@@ -484,6 +490,7 @@ export function LearningPathPage() {
                       language={path.language}
                       label={en.grade.listenToFeedback}
                     />
+                    <TranslateBlock text={explainResult.feedback} sourceLanguage={path.language} />
                   </div>
                 ) : null}
 

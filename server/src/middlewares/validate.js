@@ -153,6 +153,12 @@ export const speechSchema = Joi.object({
   language: lang.required(),
 });
 
+export const translateSchema = Joi.object({
+  text: Joi.string().trim().min(1).max(2000).required(),
+  sourceLanguage: lang.required(),
+  targetLanguage: lang.required(),
+});
+
 export const listQuerySchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(50).default(20),

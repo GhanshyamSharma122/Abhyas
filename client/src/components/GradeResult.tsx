@@ -3,6 +3,7 @@ import { en } from '../i18n/en';
 import { cx } from '../lib/format';
 import type { Language } from '../types';
 import { SpeakButton } from './SpeakButton';
+import { TranslateBlock } from './TranslateBlock';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import {
@@ -118,6 +119,7 @@ export function GradeResult({ result, question, language, aiGenerated, canReveal
               />
             </div>
           ) : null}
+          <TranslateBlock text={result.feedback} sourceLanguage={language} />
         </section>
       ) : canListen ? (
         <div>

@@ -21,6 +21,8 @@ import { createMockOcr } from './ocr/mock.js';
 import { createSarvamOcr } from './ocr/sarvam.js';
 import { createMockTts } from './tts/mock.js';
 import { createSarvamTts } from './tts/sarvam.js';
+import { createMockTranslate } from './translate/mock.js';
+import { createSarvamTranslate } from './translate/sarvam.js';
 
 function wrap(name, task, impl, { interactiveDefault = false, interactiveTimeoutMs = LLM_INTERACTIVE_TIMEOUT_MS, jobTimeoutMs = LLM_TIMEOUT_MS } = {}) {
   return async (input = {}) => {
@@ -60,6 +62,7 @@ const decisionRaw =
 const sttRaw = env.STT_PROVIDER === 'sarvam' ? createSarvamStt() : createMockStt();
 const ocrRaw = env.OCR_PROVIDER === 'sarvam' ? createSarvamOcr() : createMockOcr();
 const ttsRaw = env.TTS_PROVIDER === 'sarvam' ? createSarvamTts() : createMockTts();
+const translateRaw = env.TRANSLATE_PROVIDER === 'sarvam' ? createSarvamTranslate() : createMockTranslate();
 
 export const providers = {
   llm: {
@@ -88,6 +91,12 @@ export const providers = {
   tts: {
     name: env.TTS_PROVIDER,
     speak: wrap(env.TTS_PROVIDER, 'tts', ttsRaw.speak),
+  },
+  translate: {
+    name: env.TRANSLATE_PROVIDER,
+    translate: wrap(env.TRANSLATE_PROVIDER, 'translate', translateRaw.translate, {
+      interactiveDefault: true,
+    }),
   },
 };
 

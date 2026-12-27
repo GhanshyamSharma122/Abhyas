@@ -23,6 +23,7 @@ const schema = Joi.object({
   STT_PROVIDER: Joi.string().valid('sarvam', 'mock').default('mock'),
   OCR_PROVIDER: Joi.string().valid('sarvam', 'mock').default('mock'),
   TTS_PROVIDER: Joi.string().valid('sarvam', 'mock').default('mock'),
+  TRANSLATE_PROVIDER: Joi.string().valid('sarvam', 'mock').default('mock'),
   SARVAM_API_KEY: Joi.string().allow('').default(''),
   SARVAM_BASE_URL: Joi.string().uri().default('https://api.sarvam.ai'),
   SARVAM_LLM_MODEL: Joi.string().default('sarvam-105b'),
@@ -40,7 +41,7 @@ if (error) {
   process.exit(1);
 }
 
-const usesSarvam = ['LLM_PROVIDER', 'DECISION_PROVIDER', 'STT_PROVIDER', 'OCR_PROVIDER', 'TTS_PROVIDER'].some(
+const usesSarvam = ['LLM_PROVIDER', 'DECISION_PROVIDER', 'STT_PROVIDER', 'OCR_PROVIDER', 'TTS_PROVIDER', 'TRANSLATE_PROVIDER'].some(
   (key) => value[key] === 'sarvam' || value[key] === 'prism',
 );
 

@@ -6,7 +6,7 @@ const usageLogSchema = new mongoose.Schema(
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     day: { type: String, required: true },
     provider: { type: String, required: true },
-    task: { type: String, enum: ['llm', 'decision', 'stt', 'ocr', 'tts', 'generate', 'grade'], required: true },
+    task: { type: String, enum: ['llm', 'decision', 'stt', 'ocr', 'tts', 'translate', 'generate', 'grade'], required: true },
     units: { type: Number, default: 0 },
     estimatedCost: { type: Number, default: 0 },
     counted: { type: Boolean, default: false },

@@ -22,3 +22,11 @@ export function getOcrJob(id: string): Promise<OcrJob> {
 export function fetchSpeech(input: { text: string; language: Language }, signal?: AbortSignal): Promise<Blob> {
   return requestBlob('/speech', { method: 'POST', body: input, signal });
 }
+
+export function translateText(input: {
+  text: string;
+  sourceLanguage: Language;
+  targetLanguage: Language;
+}): Promise<{ text: string; sourceLanguage: Language; targetLanguage: Language }> {
+  return request('/translate', { method: 'POST', body: input });
+}
