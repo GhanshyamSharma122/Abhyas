@@ -91,6 +91,7 @@ describe('Socratic tutor skill files', () => {
     expect(system).toContain('never emit ASCII bars');
     expect(system).toContain('one question mark');
     expect(system).toContain('2 separate successful checks');
+    expect(system).toContain('lowest-level stored subskills');
   });
 
   it('puts saved state, recent turns and the answer in labelled data blocks', () => {
