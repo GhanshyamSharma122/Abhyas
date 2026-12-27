@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { en } from '../i18n/en';
 import { cx } from '../lib/format';
 import { Button } from './ui/Button';
@@ -38,8 +38,6 @@ function tabLinkClass({ isActive }: { isActive: boolean }): string {
  */
 export function AppShell() {
   const [createOpen, setCreateOpen] = useState(false);
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
   const closeCreate = () => setCreateOpen(false);
 
   return (
@@ -70,17 +68,15 @@ export function AppShell() {
               <SettingsIcon className="h-5 w-5" />
               <span>{en.common.settings}</span>
             </NavLink>
-            {!isHome ? (
-              <Button
-                className="ml-2"
-                onClick={() => setCreateOpen(true)}
-                aria-haspopup="dialog"
-                aria-expanded={createOpen}
-              >
-                <PlusIcon className="h-5 w-5" />
-                <span>{en.common.create}</span>
-              </Button>
-            ) : null}
+            <Button
+              className="ml-2"
+              onClick={() => setCreateOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={createOpen}
+            >
+              <PlusIcon className="h-5 w-5" />
+              <span>{en.common.create}</span>
+            </Button>
           </nav>
         </div>
       </header>

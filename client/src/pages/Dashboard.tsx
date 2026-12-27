@@ -22,12 +22,10 @@ import {
   FileTextIcon,
   FlameIcon,
   ListChecksIcon,
-  PlusIcon,
   SearchIcon,
   XIcon,
 } from '../components/ui/Icon';
 import { Input } from '../components/ui/Input';
-import { Modal } from '../components/ui/Modal';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Tabs } from '../components/ui/Tabs';
 import type { TabItem } from '../components/ui/Tabs';
@@ -203,8 +201,9 @@ function LibraryPanel({
  * Home (/):
  * - First visit (no sets): warm welcome + single prominent Starter Sheet offering
  *   sample sets in one tap, without empty stat zeroes.
- * - Returning user: study summary at the top, primary explain action underneath,
- *   searchable subject ledger, weak subjects bar list, and recent activity.
+ * - Returning user: study summary first, then the searchable subject ledger,
+ *   weak subjects bar list, and recent activity. Creating a set lives in the
+ *   app header/bottom bar.
  */
 export function Dashboard() {
   const { user } = useAuth();
@@ -213,7 +212,6 @@ export function Dashboard() {
   const [tab, setTab] = useState<LibraryTab>('quizzes');
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [createOpen, setCreateOpen] = useState(false);
   const [explainStarting, setExplainStarting] = useState(false);
 
   useEffect(() => {
@@ -424,41 +422,6 @@ export function Dashboard() {
         </div>
       </section>
 
-      {/* One-sentence promise and one primary action */}
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <p className="text-sm font-semibold text-primary">{en.dashboard.hi(user?.name ?? '')}</p>
-          <h1 className="max-w-[48ch] text-2xl font-bold tracking-tight text-text sm:text-3xl">
-            {en.app.tagline}
-          </h1>
-        </div>
-        <div className="flex flex-col gap-2.5">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start">
-            <Button
-              loading={explainStarting}
-              onClick={() => {
-                void startExplainFlow();
-              }}
-              className="w-full sm:w-auto sm:px-6"
-            >
-              <span>{explainStarting ? en.dashboard.explainCtaOpening : en.dashboard.explainCta}</span>
-              {!explainStarting ? <ArrowRightIcon className="h-5 w-5" /> : null}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setCreateOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={createOpen}
-              className="w-full sm:w-auto"
-            >
-              <PlusIcon className="h-5 w-5" />
-              <span>{en.dashboard.createSet}</span>
-            </Button>
-          </div>
-          <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{en.dashboard.explainCtaHint}</p>
-        </div>
-      </section>
-
       {/* Today's 5 minutes spaced review */}
       <TodaysFiveMinutesCard />
 
@@ -576,43 +539,6 @@ export function Dashboard() {
           )}
         </section>
       </div>
-
-      <Modal open={createOpen} onClose={() => setCreateOpen(false)} title={en.nav.createTitle}>
-        <div className="overflow-hidden rounded-card border border-line bg-surface divide-y divide-line">
-          <Link
-            to="/quizzes/new"
-            onClick={() => setCreateOpen(false)}
-            className="flex min-h-16 items-center justify-between gap-4 px-4 py-4 text-text transition-colors hover:bg-surface-2"
-          >
-            <span className="flex min-w-0 items-start gap-3">
-              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-primary-soft text-primary">
-                <ListChecksIcon className="h-5 w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-base font-semibold text-text">{en.nav.newQuiz}</span>
-                <span className="block text-sm text-muted">{en.nav.newQuizHint}</span>
-              </span>
-            </span>
-            <ArrowRightIcon className="h-5 w-5 shrink-0 text-muted" />
-          </Link>
-          <Link
-            to="/qna/new"
-            onClick={() => setCreateOpen(false)}
-            className="flex min-h-16 items-center justify-between gap-4 px-4 py-4 text-text transition-colors hover:bg-surface-2"
-          >
-            <span className="flex min-w-0 items-start gap-3">
-              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-accent-soft text-accent">
-                <FileTextIcon className="h-5 w-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-base font-semibold text-text">{en.nav.newQnaSet}</span>
-                <span className="block text-sm text-muted">{en.nav.newQnaSetHint}</span>
-              </span>
-            </span>
-            <ArrowRightIcon className="h-5 w-5 shrink-0 text-muted" />
-          </Link>
-        </div>
-      </Modal>
     </div>
   );
 }
