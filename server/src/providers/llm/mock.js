@@ -7,11 +7,132 @@ const FIXTURES = path.resolve(__dirname, '../../../fixtures');
 const quiz = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'quiz.json'), 'utf8'));
 const qna = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'qna.json'), 'utf8'));
 
+const TUTOR_SKILLS_EN = ['Core ideas', 'Key vocabulary', 'Applied examples', 'Common mistakes'];
+const TUTOR_SKILLS_HI = ['मुख्य विचार', 'मुख्य शब्द', 'उदाहरण', 'सामान्य गलतियाँ'];
+
+function mockTutorReply(prompt) {
+  const stateMatch = prompt.match(/<STATE>\s*([\s\S]*?)\s*<\/STATE>/);
+  let state = {};
+  try {
+    state = stateMatch ? JSON.parse(stateMatch[1]) : {};
+  } catch {
+    state = {};
+  }
+  const topic = String(state.topic ?? 'this topic')
+    .replace(/[?？؟]/g, '')
+    .trim() || 'this topic';
+  const hi = state.language === 'hi-IN';
+  const isStart = prompt.includes('Start the tutoring session now');
+  const commandMatch = prompt.match(/<COMMAND>([^<]+)<\/COMMAND>/);
+  const answerMatch = prompt.match(/<ANSWER>\s*([\s\S]*?)\s*<\/ANSWER>/);
+  const answer = answerMatch ? answerMatch[1] : '';
+  const storedSkills = Array.isArray(state.skills) && state.skills.length
+    ? state.skills
+    : (hi ? TUTOR_SKILLS_HI : TUTOR_SKILLS_EN).map((name) => ({ name, level: 0 }));
+
+  if (isStart) {
+    const names = hi ? TUTOR_SKILLS_HI : TUTOR_SKILLS_EN;
+    const message = hi
+      ? `चलिए एक छोटे निदान से शुरू करें। ${topic} के बारे में आप पहले से क्या जानते हैं?`
+      : `Let's start with a quick diagnostic. What is one thing you already know about ${topic}?`;
+    return {
+      message,
+      phase: 'diagnostic',
+      skills: names.map((name) => ({ name, level: 0 })),
+      focus: names[0],
+    };
+  }
+
+  if (commandMatch) {
+    const command = commandMatch[1].trim();
+    const focus = storedSkills.some((s) => s.name === state.focus) ? state.focus : storedSkills[0].name;
+    const phase = state.phase === 'complete' ? 'learning' : state.phase || 'diagnostic';
+    let message;
+    if (command === 'harder') {
+      message = hi
+        ? `थोड़ा कठिन: ${topic} को किसी नई स्थिति में कैसे लागू करेंगे?`
+        : `Here is a harder question: how would you apply ${topic} in an unfamiliar case?`;
+    } else if (command === 'easier') {
+      message = hi
+        ? `आइए आसान करें: ${topic} का एक बुनियादी विचार क्या है?`
+        : `Let's make it simpler: can you name one basic idea about ${topic}?`;
+    } else {
+      message = hi
+        ? `संक्षेप में, ${topic} का मुख्य विचार एक स्पष्ट उदाहरण से जुड़ता है। अब आप इसे एक वाक्य में कैसे समझाएंगे?`
+        : `In short, ${topic} works by connecting its core idea to a clear example. Now, how would you explain it in one sentence?`;
+    }
+    return {
+      message,
+      phase,
+      skills: storedSkills.map((s) => ({ name: s.name, level: s.level })),
+      focus,
+    };
+  }
+
+  const wrong = /wrong|idk|don't know|पता नहीं|गलत/i.test(answer);
+  const currentPhase = state.phase || 'diagnostic';
+  const diagnosticNext = Number(state.diagnosticAnswers ?? 0) + (currentPhase === 'diagnostic' ? 1 : 0);
+  const finalNext = Number(state.finalTestAnswers ?? 0) + (currentPhase === 'final_test' ? 1 : 0);
+  const allAtTarget = storedSkills.every((s) => s.level >= 4);
+
+  let phase = currentPhase;
+  if (currentPhase === 'diagnostic') {
+    phase = diagnosticNext >= 3 ? 'learning' : 'diagnostic';
+  } else if (currentPhase === 'learning') {
+    phase = allAtTarget ? 'final_test' : 'learning';
+  } else if (currentPhase === 'final_test') {
+    phase = finalNext >= 2 ? 'complete' : 'final_test';
+  }
+
+  const skills = storedSkills.map((s) => ({
+    name: s.name,
+    level: wrong ? Math.max(0, s.level - 1) : Math.min(4, s.level + 1),
+  }));
+
+  let message;
+  if (phase === 'complete') {
+    const weakest = storedSkills.reduce((a, b) => (a.level <= b.level ? a : b), storedSkills[0]);
+    message = hi
+      ? `बहुत बढ़िया, आपने अंतिम परीक्षा उत्तीर्ण कर ली। अभी मजबूत करने योग्य क्षेत्र: ${weakest.name}।`
+      : `Well done, you passed the final test. Weak areas to review: ${weakest.name}.`;
+  } else if (phase === 'diagnostic') {
+    message = wrong
+      ? hi
+        ? `अभी सही नहीं। ${topic} के बारे में एक और बुनियादी बात क्या है?`
+        : `Not quite yet. What is another basic idea about ${topic}?`
+      : hi
+        ? `धन्यवाद। ${topic} के बारे में और क्या जानते हैं?`
+        : `Thanks. What else do you know about ${topic}?`;
+  } else if (phase === 'learning') {
+    message = wrong
+      ? hi
+        ? `ठीक नहीं। इस विचार को और स्पष्ट करने के लिए आप क्या कहेंगे?`
+        : `Not quite. What would make that idea clearer?`
+      : hi
+        ? `अच्छा। ${topic} में यह क्यों सही है?`
+        : `Good. Why is that true in ${topic}?`;
+  } else {
+    message = wrong
+      ? hi
+        ? `अंतिम परीक्षा: ${topic} में किस विचार को दोहराना चाहिए?`
+        : `Final test: which idea in ${topic} needs another look?`
+      : hi
+        ? `अंतिम परीक्षा: ${topic} को एक शुरुआती विद्यार्थी को कैसे समझाएंगे?`
+        : `Final test: how would you explain ${topic} to a beginner?`;
+  }
+
+  const focus = storedSkills.some((s) => s.name === state.focus) ? state.focus : storedSkills[0].name;
+  return { message, phase, skills, focus };
+}
+
 export function createMockLlm() {
   return {
     async generate({ prompt }) {
       const text = String(prompt ?? '');
       const usage = { prompt_tokens: 0, completion_tokens: 0 };
+      if (text.includes('<STATE>') && text.includes('</STATE>')) {
+        return { text: JSON.stringify(mockTutorReply(text)), usage };
+      }
       if (text.includes('structured learning path of 5 to 7 steps')) {
         const topicMatch = text.match(/^Topic:\s*(.+)$/m);
         const topicLine = topicMatch ? topicMatch[1] : '';
