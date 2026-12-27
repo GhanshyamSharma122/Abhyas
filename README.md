@@ -104,7 +104,7 @@ The UI exposes 23 Indian language codes, but **only the following have been live
 
 Configured but **not** verified end to end: `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`, `ks-IN`, `sd-IN`, `sa-IN`, `sat-IN`, `mni-IN`, `brx-IN`, `mai-IN`, `doi-IN`.
 
-Additional local live checks (real Sarvam providers): full Socratic tutor sessions for the Calvin cycle in English (25 turns) and Hindi (33 turns), reaching diagnostic → learning → final test → complete with weak-areas summaries and no question marks in the final message. The tutor UI was checked at 390px and 360px phone widths (no horizontal overflow, exact `(i)` copy, saved state/resume dialog) and a session survived a page refresh.
+Additional local live checks (real Sarvam providers): full Socratic tutor sessions for the Calvin cycle in English (25 turns) and Hindi (33 turns), reaching diagnostic → learning → final test → complete with weak-areas summaries and no question marks in the final message. A final-prompt smoke session (Photosynthesis, start + 4 answers) also reached learning with one question per turn. The tutor UI was checked at 390px and 360px phone widths (no horizontal overflow, exact `(i)` copy, saved state/resume dialog) and a session survived a page refresh.
 
 ---
 
