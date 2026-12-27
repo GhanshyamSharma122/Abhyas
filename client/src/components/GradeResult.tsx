@@ -54,7 +54,9 @@ export function GradeResult({ result, question, language, aiGenerated, canReveal
           </p>
           {result.score === null ? (
             <p className="text-sm text-muted">{en.grade.ungradedNote}</p>
-          ) : null}
+          ) : (
+            <p className="text-sm text-muted">{en.grade.checkedBy}</p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="success" className="tabular-nums">

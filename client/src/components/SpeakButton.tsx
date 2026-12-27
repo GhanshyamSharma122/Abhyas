@@ -45,7 +45,7 @@ export function SpeakButton({
   if (state === 'loading') {
     return (
       <Button variant={variant} loading className={className}>
-        <span>{idleLabel}</span>
+        <span>{en.grade.readingAloud}</span>
       </Button>
     );
   }

@@ -93,7 +93,7 @@ export function TranslateBlock({ text, sourceLanguage }: TranslateBlockProps) {
           {mutation.data ? (
             <div className="flex flex-col gap-2.5 border-t border-line pt-3">
               <p className="text-sm font-semibold text-muted">
-                {en.translate.heading(en.languages[mutation.data.targetLanguage])}
+                {en.translate.heading(en.languages[mutation.data.targetLanguage])} · {en.translate.byline}
               </p>
               <p
                 lang={mutation.data.targetLanguage}

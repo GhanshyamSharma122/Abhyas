@@ -254,6 +254,10 @@ export function Viva() {
           </form>
         ) : null}
 
+        {submit.isPending || gradeFollow.isPending ? (
+          <StatusBanner tone="primary" loading title={en.viva.grading} />
+        ) : null}
+
         {err ? <StatusBanner tone="danger" title={errorText(err)} /> : null}
       </Card>
 

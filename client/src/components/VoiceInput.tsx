@@ -42,6 +42,7 @@ export function VoiceInput({ language, onTranscript, className }: VoiceInputProp
               <span>{en.voice.stop}</span>
             </Button>
           }
+          text={en.voice.recordingHint}
         />
       ) : (
         <Button variant="secondary" onClick={recorder.start} className="w-full sm:w-auto">

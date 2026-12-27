@@ -445,6 +445,9 @@ export function LearningPathPage() {
                       : en.learn.retryTitle(explainResult.score)
                   }
                 />
+                {explainResult.score !== null ? (
+                  <p className="text-sm text-muted">{en.grade.checkedBy}</p>
+                ) : null}
 
                 {explainResult.covered.length > 0 ? (
                   <section className="rounded-control border border-success/30 bg-success-soft p-4">
