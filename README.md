@@ -2,10 +2,10 @@
 
 Abhyas is a study practice app for Indian government exam aspirants and college students. Most practice apps only check multiple-choice answers. Abhyas also grades **written, spoken and handwritten answers** against key points, and shows what you covered and what you missed.
 
-Built with five Sarvam AI products for the Sarvam Year-End Hackathon.
+Built with six Sarvam AI products for the Sarvam Year-End Hackathon.
 
 - **Live demo:** https://abhyas-ftm7.onrender.com/
-- **Demo video:**
+- **Demo video:** `demo/abhyas-demo.mp4`
 
 ## Indian languages
 
@@ -39,26 +39,30 @@ Questions, answers and feedback can be in any of these, plus English. The menus 
 
 Choose the language when you create a set, or set your default in **Settings**.
 
-The language list follows Sarvam's supported-language reference. Saaras speech-to-text supports all 23 listed languages; Bulbul text-to-speech currently supports English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The remaining languages can be used for text, speech-to-text and document processing, but are not currently available for read-aloud audio.
+The language list follows Sarvam's supported-language reference. Saaras speech-to-text and Sarvam Translate (`sarvam-translate:v1`) support all 23 listed languages (including Nepali). Bulbul v4 Flash (`bulbul:v4-flash`) read-aloud supports 11 languages: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu — the Listen button is automatically hidden for unsupported languages such as Nepali.
 
 ## What you can do
 
-1. **Create** quizzes and Q&A sets from a topic, your notes, a PDF, JSON or by hand.
-2. **Practise** quizzes with explanations, saved sessions and review.
-3. **Answer** questions by typing, speaking or photographing your handwriting.
-4. **Get a score** with covered points, missing points, feedback and a model answer.
-5. **Listen** to feedback, or take a **viva** with a follow-up on what you missed.
-6. **Revisit mistakes** and track weak subjects.
+1. **Learn Anything:** enter a topic or goal, level (`New`, `Some knowledge`, `Advanced`) and language to create a saved 5 to 7 step learning path. Each step generates only when opened, with a short lesson (<200 words), one example, Listen button (where supported), 3 quick-check questions, and "Explain it back" by voice, text or photo graded with Prism (6/10 completes the step). Alphabet and early-reader goals switch to listen-and-tap questions only.
+2. **Read in another language:** translate lessons and grading feedback inline using Sarvam Translate (`sarvam-translate:v1`, up to 2,000 characters per request).
+3. **Today's 5 minutes:** a Home card showing up to 3 due mistakes or missed points (spaced review after 1, 3 and 7 days), your next learning-path step and your daily streak.
+4. **Create** quizzes and Q&A sets from a topic, your notes, a PDF, JSON or by hand.
+5. **Practise** quizzes with explanations, saved sessions and review.
+6. **Answer** questions by typing, speaking or photographing your handwriting.
+7. **Get a score** with covered points, missing points, feedback and a model answer.
+8. **Listen** to feedback, or take a **viva** with a follow-up on what you missed.
+9. **Revisit mistakes** and track weak subjects.
 
 ## Sarvam AI products used
 
 | Product | Model | What it does here | Code |
 |---|---|---|---|
-| Chat LLM | `sarvam-105b` | Writes questions, key points and feedback | `server/src/providers/llm/sarvam.js` |
-| Prism | `sarvam-prism` | Decides which key points an answer covers | `server/src/providers/decision/prism.js` |
+| Chat LLM | `sarvam-105b` | Writes questions, learning paths, lessons, key points and feedback | `server/src/providers/llm/sarvam.js` |
+| Prism | `sarvam-prism` | Decides which key points an answer or explanation covers | `server/src/providers/decision/prism.js` |
 | Saaras | `saaras:v4` | Turns spoken answers into text | `server/src/providers/stt/sarvam.js` |
 | Document AI | Parse | Reads handwriting photos and scanned PDFs | `server/src/providers/ocr/sarvam.js` |
-| Bulbul | `bulbul:v4-flash` | Reads questions and feedback aloud | `server/src/providers/tts/sarvam.js` |
+| Bulbul | `bulbul:v4-flash` | Reads questions, lessons and feedback aloud (11 languages) | `server/src/providers/tts/sarvam.js` |
+| Sarvam Translate | `sarvam-translate:v1` | Translates lessons and feedback across all 23 languages | `server/src/providers/translate/sarvam.js` |
 
 ## Try it in two minutes
 
@@ -100,6 +104,7 @@ DECISION_PROVIDER=prism
 STT_PROVIDER=sarvam
 OCR_PROVIDER=sarvam
 TTS_PROVIDER=sarvam
+TRANSLATE_PROVIDER=sarvam
 SARVAM_API_KEY=your-key
 ```
 
@@ -134,7 +139,7 @@ React, TypeScript, Vite and Tailwind CSS on the front end. Node.js, Express and 
 ```text
 Browser (React) → Express API → MongoDB
                        ↓
-     Sarvam: 105B · Prism · Saaras · Document AI · Bulbul
+     Sarvam: 105B · Prism · Saaras · Document AI · Bulbul · Translate
 ```
 
 Long tasks, such as question generation and photo reading, run as background jobs.
