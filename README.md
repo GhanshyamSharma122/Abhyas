@@ -1,153 +1,143 @@
-# Abhyas (अभ्यास) — Learn anything & answer in your own words, in your own language
+# Abhyas (अभ्यास) — explain any topic in your own words and see what you missed
 
-**Abhyas** is a multilingual study and practice web app built for Indian learners, government exam aspirants, and college students. Unlike apps that only grade multiple-choice clicks, Abhyas builds step-by-step learning paths and grades **typed, spoken, and handwritten answers** against key points—showing exactly what you covered, what you missed, and letting you listen to or translate explanations across **23 languages**.
+**Abhyas** is a multilingual study app for Indian learners. It grades **typed, spoken, and handwritten answers** against the key points a good answer needs, then shows exactly what you covered, what you missed, and what to review next.
 
-Built for the **Sarvam Year-End Hackathon** using **six real Sarvam AI products**.
+Built for the **Sarvam Year-End Hackathon** with **six real Sarvam AI products**.
 
 - **Live demo:** https://abhyas-ftm7.onrender.com/
-- **Demo video:** `demo/abhyas-demo.mp4`
+- **Demo video:** [`demo/abhyas-demo.mp4`](demo/abhyas-demo.mp4)
+- **90-second demo script:** [`demo/DEMO_SCRIPT.md`](demo/DEMO_SCRIPT.md)
 - **Repository:** https://github.com/GhanshyamSharma122/Abhyas
 
-> **Live demo providers:** The deployed site runs the real Sarvam AI pipeline. The API key is stored as a Render secret (`sync: false` in `render.yaml`) and is never committed. Local Docker starts in **mock mode** by default from `.env.example`.
+> The deployed site runs the real Sarvam AI pipeline. `SARVAM_API_KEY` is a Render secret (`sync: false` in `render.yaml`) and is never committed. Local Docker starts in **mock mode** by default from `.env.example`.
+
+---
+
+## The problem
+
+Most study apps test recognition: pick A, B, C, or D. Exams and classrooms ask students to **write an answer in their own words**, often in a mix of Hindi and English, or by speaking and handwriting. Students who can recognise a topic still lose marks because they cannot recall the key points, structure an answer, or notice what they left out. Getting useful feedback on a written answer usually means waiting for a teacher.
+
+### Who has this problem
+
+- **Government exam aspirants** in India writing descriptive answers in English, Hindi, or a mix.
+- **College and school students** revising from notes and PDFs who need to check their own understanding.
+- **First-generation and regional-language learners** who think in one language, write in another, and learn better by speaking or photographing a handwritten page.
+
+## What is different
+
+- **Open-ended answers, not just MCQs.** Write, speak, or photograph your answer; Abhyas grades what you actually said against weighted key points.
+- **Sarvam Prism, not an invented LLM score.** Each key point is graded with a calibrated probability and a contradiction check, then converted by transparent server-side thresholds.
+- **Designed for Indian study habits.** Code-mixed voice answers (`saaras:v4`), handwritten notebook photos (Document AI), 11 verified read-aloud voices (Bulbul), and inline translation (Sarvam Translate).
+- **A study loop, not a one-off quiz.** Learn Anything builds a 5–7 step path with lessons and "Explain it back"; missed points become spaced-review items in **Today's 5 minutes**; Viva asks a focused follow-up on the highest-weight missed point.
+
+---
+
+## Screenshots
+
+All screenshots were captured on the live site with real Sarvam providers on 27 December 2026.
+
+<p align="center">
+  <img src="docs/screenshots/02-home-390.png" width="260" alt="Home first screen with one-sentence promise and primary explain-back action" />
+  <img src="docs/screenshots/05-hindi-listening-390.png" width="260" alt="Hindi question while Sarvam is listening to a spoken answer" />
+  <img src="docs/screenshots/04-graded-english-390.png" width="260" alt="Graded English answer showing score, covered points and missed points" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/07-learn-path-390.png" width="260" alt="Generated 6-step learning path in Hindi" />
+  <img src="docs/screenshots/09-translate-390.png" width="260" alt="Lesson translated to English with Sarvam Translate" />
+  <img src="docs/screenshots/10-explain-back-graded-390.png" width="260" alt="Explain-it-back step graded by Sarvam Prism with covered and missed points" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/01-login-390.png" width="260" alt="Login screen with one-sentence product description" />
+  <img src="docs/screenshots/06-hindi-graded-390.png" width="260" alt="Hindi answer graded by Sarvam Prism with missed points" />
+  <img src="docs/screenshots/11-home-desktop-1280.png" width="600" alt="Home screen on desktop" />
+</p>
 
 ---
 
 ## Sarvam AI products used (6 products)
 
-Every AI capability in Abhyas is routed through a dedicated Sarvam provider module (`server/src/providers/`) with retries, timeouts, usage logging, safe error handling, and a matching deterministic mock provider for tests and offline demos.
+Every AI capability goes through a dedicated provider module in `server/src/providers/`, with retries, timeouts, usage logging, safe errors, and a deterministic mock provider for tests and offline demos.
 
-| # | Sarvam Product | Model | Endpoint / SDK Call | Where it is used in Abhyas | Provider Code |
-|---|---|---|---|---|---|
-| 1 | **Sarvam Chat LLM** | `sarvam-105b` | `POST /v2/chat/completions` (`reasoning_effort: 'low'`) | Generates quizzes, Q&A sets, 5–7 step learning paths, bite-sized `< 200`-word lessons, key points, encouraging feedback, and viva follow-up questions | [`server/src/providers/llm/sarvam.js`](server/src/providers/llm/sarvam.js) |
-| 2 | **Sarvam Prism** | `sarvam-prism` | `POST /v2/systemone` (`type: "noul"`) | Grades open-ended answers, "Explain it back" responses, and viva follow-ups against key points with calibrated probability scores and contradiction detection | [`server/src/providers/decision/prism.js`](server/src/providers/decision/prism.js) |
-| 3 | **Saaras (STT)** | `saaras:v4` | `client.speechToText.transcribe({ model: 'saaras:v4', mode: 'codemix' })` | Turns spoken answers (including code-mixed speech like Hinglish, Tanglish, Benglish) into editable text | [`server/src/providers/stt/sarvam.js`](server/src/providers/stt/sarvam.js) |
-| 4 | **Document AI (OCR)** | Parse (`md` output) | `client.docAi.parse` → `getStatus` → `getResults` | Reads handwritten answer photos (`content_type: 'handwritten'`) and scanned PDFs (`content_type: 'printed'`) via a background job loop | [`server/src/providers/ocr/sarvam.js`](server/src/providers/ocr/sarvam.js) |
-| 5 | **Bulbul (TTS)** | `bulbul:v4-flash` | `client.textToSpeech.convert({ model: 'bulbul:v4-flash', output_audio_codec: 'wav' })` | Reads questions, lessons, listen-and-tap prompts, and feedback aloud across **11 verified Indian languages + English**, with SHA-256 disk caching | [`server/src/providers/tts/sarvam.js`](server/src/providers/tts/sarvam.js) |
-| 6 | **Sarvam Translate** | `sarvam-translate:v1` | `client.text.translate({ model: 'sarvam-translate:v1', mode: 'formal' })` | Powers inline **"Read in another language"** on lessons and grading feedback across **all 23 languages** (including Nepali) | [`server/src/providers/translate/sarvam.js`](server/src/providers/translate/sarvam.js) |
+| # | Sarvam Product | Model / Endpoint | Where it is used in Abhyas | Provider code |
+|---|---|---|---|---|
+| 1 | **Sarvam Chat LLM** | `sarvam-105b` · `POST /v2/chat/completions` | Quizzes, Q&A sets, 5–7 step learning paths, short lessons, key points, feedback, and viva follow-up questions | [`server/src/providers/llm/sarvam.js`](server/src/providers/llm/sarvam.js) |
+| 2 | **Sarvam Prism** | `sarvam-prism` · `POST /v2/systemone` (`type: "noul"`) | Grades open-ended answers, "Explain it back", and viva follow-ups against weighted key points, with contradiction detection | [`server/src/providers/decision/prism.js`](server/src/providers/decision/prism.js) |
+| 3 | **Saaras (STT)** | `saaras:v4` · `speechToText.transcribe` (`mode: 'codemix'`) | Turns spoken answers, including mixed-language speech, into editable text | [`server/src/providers/stt/sarvam.js`](server/src/providers/stt/sarvam.js) |
+| 4 | **Document AI (OCR)** | `docAi.parse` → `getStatus` → `getResults` (`md` output) | Reads handwritten answer photos (`content_type: 'handwritten'`) and scanned PDFs (`content_type: 'printed'`) in a background job | [`server/src/providers/ocr/sarvam.js`](server/src/providers/ocr/sarvam.js) |
+| 5 | **Bulbul (TTS)** | `bulbul:v4-flash` · `textToSpeech.convert` (`wav`) | Reads questions, lessons, listen-and-tap prompts, and feedback aloud; cached on disk by SHA-256 | [`server/src/providers/tts/sarvam.js`](server/src/providers/tts/sarvam.js) |
+| 6 | **Sarvam Translate** | `sarvam-translate:v1` · `text.translate` (`mode: 'formal'`) | Powers inline **"Read in another language"** on lessons and grading feedback | [`server/src/providers/translate/sarvam.js`](server/src/providers/translate/sarvam.js) |
 
-### Engineering highlights per Sarvam product
+### Implementation notes
 
-- **`sarvam-105b` (Chat LLM):** Live testing showed hidden reasoning tokens count toward `max_tokens` even with `reasoning_effort: 'low'`. The provider enforces a minimum budget of `4096` tokens (retrying once at `8192` if truncated) and strips stray `<ANSWER>...</ANSWER>` wrappers on plain-text feedback.
-- **`sarvam-prism` (Semantic Grading):** Instead of asking an LLM to invent a score, Abhyas sends one structured `noul` question per weighted key point plus a `contradiction` check to `/v2/systemone`. Pure server-side math converts those probabilities using **Lenient** (`0.50 / 0.20`), **Balanced** (`0.70 / 0.30`), or **Strict** (`0.85 / 0.50`) thresholds, applies a `-2` contradiction penalty above `0.70`, and clamps to `0–10`.
-- **`saaras:v4` (Speech-to-Text):** Browser audio is recorded in standalone 25-second segments, resampled client-side to `16 kHz` mono 16-bit PCM WAV, and uploaded sequentially in `codemix` mode so learners can naturally mix regional languages with English technical terms. Failed segments stay queued for retry so nothing is lost.
-- **Document AI (Handwriting & Scanned PDF OCR):** Images are cropped in the browser, converted to JPEG, validated by magic bytes, and processed in a dedicated OCR worker loop (separate from question generation so a long quiz never blocks a photo answer). PDFs extract text locally first and fall back to Document AI OCR only for scanned PDFs up to 10 pages. Temp files are deleted immediately after processing.
-- **`bulbul:v4-flash` (Text-to-Speech):** All 11 supported languages are mapped to live-tested `bulbul:v4-flash` persona voices (note: Odia `od-IN` uses the `_or_` persona tag). Responses are cached under `data/tts/<sha256>.wav` so replays cost zero daily quota and zero extra Sarvam credits. For unsupported languages such as Nepali (`ne-IN`), `/api/v1/speech` returns `422` and the **Listen** button hides automatically.
-- **`sarvam-translate:v1` (Translate):** Formal-mode translation up to `2,000` characters per call across all 23 scheduled languages + English. Same-language requests skip the API and daily limit; translated text also gets its own **Listen** button when Bulbul supports the target language.
+- **Chat LLM:** `sarvam-105b` reasoning tokens count toward `max_tokens`. The provider requests at least `4096` tokens, retries once at `8192` if output is cut off with `finish_reason: "length"`, and strips stray `<ANSWER>...</ANSWER>` wrappers from plain-text feedback. Interactive requests allow up to 45 seconds because live step generation can take ~19 seconds.
+- **Prism:** One structured `noul` question per weighted key point plus a contradiction check. Server-side math converts probabilities with **Lenient** (`0.50 / 0.20`), **Balanced** (`0.70 / 0.30`), or **Strict** (`0.85 / 0.50`) thresholds, applies a `-2` contradiction penalty above `0.70`, and clamps the result to `0–10`.
+- **Saaras STT:** Browser audio is recorded in 25-second segments, resampled to 16 kHz mono 16-bit PCM WAV, and uploaded sequentially in `codemix` mode. Failed segments stay queued for retry.
+- **Document AI:** Photos are cropped in the browser, converted to JPEG, validated by magic bytes, and processed in a separate OCR worker loop so long quiz generation never blocks a photo answer. Temp files are deleted after processing. PDFs extract text locally first and fall back to OCR for scanned PDFs up to 10 pages.
+- **Bulbul TTS:** Dedicated `bulbul:v4-flash` voices are mapped per language and cached under `data/tts/<sha256>.wav`. Unsupported languages hide the **Listen** button.
+- **Sarvam Translate:** Formal-mode translation up to 2,000 characters per call. Same-language requests skip the API; translated output gets its own **Listen** button when Bulbul supports that language.
 
-### Real-provider verification status
+---
 
-| Product | Live test status | Notes |
+## Tested languages (only what was verified)
+
+The UI exposes 23 Indian language codes, but **only the following have been live-tested**. Everything else is wired to the same providers but should be treated as unverified.
+
+### End-to-end live browser checks
+
+| Language | What was tested on the live site |
+|---|---|
+| **English (`en-IN`)** | Register, primary explain-back action, sample Q&A, photo answer OCR, typed answer grading with covered/missed points and feedback, TTS read-aloud, learning-path creation, step open, explain-back grading, translation to Hindi |
+| **Hindi (`hi-IN`)** | Sample Q&A in Hindi, spoken answer via microphone, handwritten-style Hindi photo OCR, Prism grading and feedback, learning-path creation, lesson step, explain-back grading, translation to English |
+
+### Provider-level checks
+
+| Sarvam product | Languages verified | Notes |
 |---|---|---|
-| `sarvam-prism` | Passed (2026-12-25) | Answered key-point and contradiction probabilities on `/v2/systemone` |
-| `saaras:v4` | Passed (2026-12-25) | Transcribed English and Hindi WAV samples |
-| Document AI OCR | Passed (2026-12-25) | Parsed a rendered PNG in ~11 s (real handwritten photo sweep still open) |
-| `bulbul:v4-flash` | Passed (2026-12-27) | All 11 supported languages returned valid WAV audio (102–127 KB each); `ne-IN` returned unsupported, `as-IN` returned beta-access required |
-| `sarvam-translate:v1` | Passed (2026-12-27) | Verified `en-IN` → `hi-IN`, `ne-IN`, and `bn-IN` |
-| `sarvam-105b` | Partial (2026-12-25) | Q&A batch of 5 passed; quiz batch of 10 failed twice with safe `AI_UNAVAILABLE` (budget increased for retries, needs follow-up live recheck) |
+| **Sarvam Chat LLM** (`sarvam-105b`) | English, Hindi | Q&A generation, path creation, step lesson, explain-back feedback |
+| **Sarvam Prism** (`sarvam-prism`) | English, Hindi | Partial-credit answers, full-credit answers, missed points |
+| **Saaras STT** (`saaras:v4`) | English, Hindi | WAV samples and live browser recording; transcripts inserted into the answer box |
+| **Document AI OCR** | English, Hindi | Generated handwritten-style JPEG photos; English printed image |
+| **Bulbul TTS** (`bulbul:v4-flash`) | English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu | All 11 returned valid WAV audio. Assamese (`as-IN`) requires beta access; Nepali (`ne-IN`) is unsupported and hides **Listen**. |
+| **Sarvam Translate** (`sarvam-translate:v1`) | English → Hindi, Nepali, Bengali | Only these directions/pairs were called successfully. Other target languages are untested. |
+
+Configured but **not** verified end to end: `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`, `ks-IN`, `sd-IN`, `sa-IN`, `sat-IN`, `mni-IN`, `brx-IN`, `mai-IN`, `doi-IN`.
 
 ---
 
-## Architecture
+## Features
 
-```text
-Browser (React 19 + TypeScript + Tailwind v4)
-   │  same-origin REST + HttpOnly JWT cookie
-   ▼
-Express 5 API (rate limits · Joi strict validation · origin check · Helmet CSP)
-   ├── MongoDB 8 (Users · Quizzes · QnASets · Attempts · Mistakes · LearningPaths · ReviewItems · Jobs · UsageLogs)
-   ├── Worker Loop A: Generation jobs (text / topic / PDF → batched MCQs & Q&A)
-   ├── Worker Loop B: OCR jobs (handwritten photos & scanned PDFs)
-   └── Sarvam AI Provider Layer (sarvam/prism + deterministic mock)
-          ├── Chat LLM        (sarvam-105b)          → paths, lessons, questions, feedback, viva
-          ├── Prism           (sarvam-prism)         → key-point grading & contradiction check
-          ├── Saaras          (saaras:v4)            → code-mixed speech-to-text
-          ├── Document AI     (parse / poll / md)    → handwriting & scanned PDF OCR
-          ├── Bulbul          (bulbul:v4-flash)      → 11-language read-aloud + WAV cache
-          └── Translate       (sarvam-translate:v1)  → 23-language inline translation
-```
-
----
-
-## Key features
-
-1. **Learn Anything (Adaptive Paths)**
-   - From Home: enter **"What do you want to learn?"**, pick your level (**New**, **Some knowledge**, **Advanced**) and language.
-   - Creates a saved **5 to 7 step** learning path. Each step generates lazily **only when opened** (re-opening is cached with zero extra AI cost).
-   - Standard steps include a `< 200`-word lesson with one example, a **Listen** button (when supported), **3 quick-check MCQs**, and **"Explain it back"** by voice, text, or photo graded with **Prism**.
-   - Shows covered and missed points. A score of **6/10 or higher** completes the step; otherwise **"Try again"**.
-   - **Alphabet / early-reader mode:** automatically switches to **listen-and-tap** questions only (`>= 2/3` completes).
-   - Every lesson displays **"AI generated, check important facts."** Fast-changing topics (news, elections, tax, versions, prices, etc.) also display an out-of-date notice.
-
-2. **Read in another language (Sarvam Translate)**
-   - Inline **"Read in another language"** control on lessons and grading feedback.
-   - Translates into any of the 23 supported languages via `sarvam-translate:v1` (up to 2,000 characters), with a **Listen** button on the translated output where Bulbul supports that language.
-
-3. **Today's 5 minutes (Spaced Review)**
-   - Home card displaying up to **3 due mistakes or missed points**, your **next unfinished learning-path step**, and your **daily streak**.
-   - Uses a **1, 3, and 7 day** review schedule (remembered advances to 3d → 7d → mastered; forgotten resets to 1d).
-   - Missed points from Q&A grading and Learn Anything explain-it-back are queued automatically without slowing down or breaking grading.
-
-4. **Quizzes & Q&A sets**
-   - Create from a **Topic**, pasted **Text**, **PDF**, **JSON**, or **Manual** entry.
-   - Batched background generation with progress polling, deduplication, Fisher–Yates option shuffling, edit mode, and "Add harder questions / Add more".
-   - Resume saved quiz and mistake sessions from `localStorage`.
-
-5. **Written, spoken, and handwritten answer practice + Viva**
-   - Type your answer, record voice segments (`saaras:v4`), or crop and upload a handwriting photo (Document AI).
-   - Receive a `0–10` Prism score, covered points, missing points, encouraging feedback, **Listen to feedback**, and a collapsible model answer.
-   - **Viva mode:** reads the question aloud, grades your answer, asks one targeted follow-up on the highest-weight missed point, and grades the follow-up.
-
-6. **Mistakes, Weak subjects & One-tap Sample sets**
-   - Wrong quiz answers are tracked automatically by normalized question hash; answering right marks them mastered.
-   - Dashboard shows streak, open mistakes, quiz average, Q&A average, weak subjects (subjects with `>= 3` attempts below 60%), and recent activity.
-   - Load 4 built-in English and Hindi sample sets in one tap (no AI credits required).
-
----
-
-## Supported languages (23 languages)
-
-The UI menus and buttons are in English. Study content, paths, lessons, answers, feedback, and translations support all **23 Sarvam languages** (`en-IN` + all 22 scheduled Indian languages):
-
-| Language | Script | Code | Text / LLM / STT / Translate | Bulbul v4 Flash Read-Aloud | Verified Default Voice |
-|---|---|---|---|---|---|
-| English (India) | English | `en-IN` | Yes | Yes | `shubh_enhi_ads` (env override; `aparna_en_edtech` also verified) |
-| Hindi | हिंदी | `hi-IN` | Yes | Yes | `aparna_hi_customer` |
-| Bengali | বাংলা | `bn-IN` | Yes | Yes | `roopa_bn_conversational` |
-| Gujarati | ગુજરાતી | `gu-IN` | Yes | Yes | `pooja_gu_conversational` |
-| Kannada | ಕನ್ನಡ | `kn-IN` | Yes | Yes | `chaitra_kn_narration` |
-| Malayalam | മലയാളം | `ml-IN` | Yes | Yes | `anagha_ml_companion` |
-| Marathi | मराठी | `mr-IN` | Yes | Yes | `ritu_mr_narration` |
-| Odia | ଓଡ଼ିଆ | `od-IN` | Yes | Yes | `jyotirmayee_or_edtech` |
-| Punjabi | ਪੰਜਾਬੀ | `pa-IN` | Yes | Yes | `harpreet_pa_narration` |
-| Tamil | தமிழ் | `ta-IN` | Yes | Yes | `gokul_ta_narration` |
-| Telugu | తెలుగు | `te-IN` | Yes | Yes | `kavitha_te_narration` |
-| Assamese | অসমীয়া | `as-IN` | Yes | No (beta access required) | Listen hidden |
-| Nepali | नेपाली | `ne-IN` | Yes | No (not in `bulbul:v4-flash`) | Listen hidden |
-| Urdu | اردو | `ur-IN` | Yes | No | Listen hidden |
-| Konkani | कोंकणी | `kok-IN` | Yes | No | Listen hidden |
-| Kashmiri | कश्मीरी | `ks-IN` | Yes | No | Listen hidden |
-| Sindhi | सिन्धी | `sd-IN` | Yes | No | Listen hidden |
-| Sanskrit | संस्कृतम् | `sa-IN` | Yes | No | Listen hidden |
-| Santali | संताली | `sat-IN` | Yes | No | Listen hidden |
-| Manipuri | মৈতৈলোন্ | `mni-IN` | Yes | No | Listen hidden |
-| Bodo | बड़ो | `brx-IN` | Yes | No | Listen hidden |
-| Maithili | मैथिली | `mai-IN` | Yes | No | Listen hidden |
-| Dogri | डोगरी | `doi-IN` | Yes | No | Listen hidden |
+1. **Explain it in your own words** — Home's primary action opens a ready question; answer by typing, recording voice, or adding a handwriting photo, then see a 0–10 Prism score, covered points, missed points, feedback, and a model answer.
+2. **Learn Anything** — Enter a topic, level, and language to get a saved 5–7 step path. Each step opens lazily and is cached: a short lesson, **Listen**, quick-check MCQs, and **Explain it back**. A 6/10 or higher completes the step. Every lesson shows "AI generated, check important facts."
+3. **Today's 5 minutes** — Home card with up to 3 due mistakes or missed points, the next unfinished path step, and the daily streak. Review intervals move 1 → 3 → 7 days on success and reset to 1 day on failure.
+4. **Quizzes & Q&A sets** — Create from a topic, pasted text, PDF, JSON, or manual entry; background generation, edit mode, resume saved sessions, and four built-in English/Hindi sample sets.
+5. **Viva** — Reads the question aloud, grades your answer, asks one targeted follow-up on the highest-weight missed point, and grades the follow-up.
+6. **Read in another language** — Inline Sarvam Translate on lessons and feedback, with **Listen** on supported target languages.
+7. **Mistakes & weak subjects** — Quiz mistakes are tracked by normalized question hash; stats show streak, open mistakes, quiz/Q&A averages, weak subjects, and recent activity.
 
 ---
 
 ## Try it in two minutes
 
-1. Open the [live demo](https://abhyas-ftm7.onrender.com/) (first wake-up on the free tier can take ~1 minute).
+1. Open the [live demo](https://abhyas-ftm7.onrender.com/) (first wake-up on Render's free tier can take ~1 minute).
 2. Register a new account.
-3. Click **Load sample sets** to add ready-made English and Hindi quizzes and Q&A sets.
-4. Try **What do you want to learn?** to generate a 5-step path, open Step 1, take the quick check, and submit an explanation.
-5. Open **Read in another language** on a lesson or feedback block.
-6. Check **Today's 5 minutes** on Home to review due mistakes or missed points and jump into your next path step.
+3. On Home, click **Explain it in your own words and see what you missed**. If your library is empty, Abhyas loads the English and Hindi sample sets and opens a Q&A question in your language.
+4. Type, record a voice answer, or upload a handwriting photo; click **Check my answer**.
+5. Try **What do you want to learn?** to create a real 5–7 step path, open a step, and submit **Explain it back**.
+6. Use **Read in another language** on a lesson or feedback block.
+7. Check **Today's 5 minutes** on Home to review missed points and continue your path.
 
 ---
 
-## Quick start (Docker)
+## Demo video and 90-second script
+
+- **Video:** [`demo/abhyas-demo.mp4`](demo/abhyas-demo.mp4)
+- **Shot-by-shot narration script:** [`demo/DEMO_SCRIPT.md`](demo/DEMO_SCRIPT.md) — one student, one problem, Hindi voice answer, handwritten answer, missed points, and next-day review in 90 seconds.
+
+---
+
+## Run locally (Docker)
 
 ```bash
 git clone https://github.com/GhanshyamSharma122/Abhyas.git
@@ -161,9 +151,9 @@ Set `JWT_SECRET` in `.env` to a random string of at least 32 characters, then ru
 docker compose up --build
 ```
 
-Open http://localhost:8000 (starts in **mock mode** with fixed sample AI outputs).
+Open http://localhost:8000. Local Docker starts in **mock mode** by default with deterministic sample AI outputs.
 
-### Enable all 6 real Sarvam AI products
+### Enable all 6 real Sarvam products locally
 
 Update `.env` and restart:
 
@@ -178,6 +168,15 @@ SARVAM_API_KEY=your-sarvam-api-key
 ```
 
 Never commit `.env` or any API key.
+
+---
+
+## Deploy on Render + MongoDB Atlas
+
+1. Create a free Atlas M0 cluster and copy its connection string.
+2. In Render, choose **New > Blueprint** and select this repository. `render.yaml` sets all six providers to the real Sarvam stack (`sarvam` / `prism`) and marks `SARVAM_API_KEY` as a secret (`sync: false`).
+3. Set `MONGO_URI` and `CORS_ORIGIN` (service URL, no trailing slash), and paste `SARVAM_API_KEY` in the Render dashboard.
+4. Verify `/api/v1/health` returns `{"success":true,"data":{"status":"ok","db":"up"}}`.
 
 ---
 
@@ -199,7 +198,7 @@ Never commit `.env` or any API key.
 | `OCR_PROVIDER` | `mock` | `mock` or `sarvam` |
 | `TTS_PROVIDER` | `mock` | `mock` or `sarvam` |
 | `TRANSLATE_PROVIDER` | `mock` | `mock` or `sarvam` |
-| `SARVAM_API_KEY` | empty | Required if any provider is `sarvam` or `prism` |
+| `SARVAM_API_KEY` | empty | Required when any provider is `sarvam` or `prism` |
 | `SARVAM_BASE_URL` | `https://api.sarvam.ai` | Sarvam API base URL |
 | `SARVAM_LLM_MODEL` | `sarvam-105b` | Chat completion model ID |
 | `SARVAM_TTS_SPEAKER_HI` | `aparna_hi_customer` | Hindi Bulbul v4 Flash voice override |
@@ -221,14 +220,16 @@ npm run dev                 # on Windows, run server and client scripts in two t
 
 Open http://localhost:5173.
 
-## Tests and build
+### Tests and build
 
 ```bash
-npm test -w server -- tests/unit   # unit tests (no MongoDB required; 10 files / 40 tests)
+npm test -w server -- tests/unit   # unit tests (no MongoDB; 10 files / 42 tests)
 npm test -w server                 # full server suite including API tests (needs MongoDB)
 npm test -w client                 # client unit tests (4 files / 35 tests)
 npm run build -w client            # TypeScript check + Vite production build
 ```
+
+---
 
 ## API overview (`/api/v1`)
 
@@ -240,16 +241,7 @@ npm run build -w client            # TypeScript check + Vite production build
 - **Media & Translate:** `POST /transcriptions`, `POST /ocr-jobs`, `GET /ocr-jobs/:id`, `POST /speech`, `POST /translate`
 - **Jobs & Health:** `GET /generation-jobs/:id`, `GET /health`
 
-## Deploy (Render + MongoDB Atlas)
-
-`render.yaml` deploys the Docker image to Render with MongoDB Atlas as the database:
-
-1. Create a free Atlas M0 cluster and copy its connection string.
-2. In Render, choose **New > Blueprint** and select this repository.
-3. Set `MONGO_URI` and `CORS_ORIGIN` (service URL, no trailing slash).
-4. Verify `/api/v1/health` returns `{"success":true,"data":{"status":"ok","db":"up"}}`.
-
-To run with live Sarvam AI on Render, set the six `*_PROVIDER` variables (`sarvam` / `prism`) and add `SARVAM_API_KEY`.
+---
 
 ## Security, privacy & limits
 
