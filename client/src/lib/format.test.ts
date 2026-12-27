@@ -8,6 +8,7 @@ import {
   formatOneDecimal,
   formatPercent,
   formatScoreOutOfTen,
+  isTtsSupported,
   newDraftKey,
   optionLetter,
   parseKeywords,
@@ -80,5 +81,21 @@ describe('format helpers', () => {
   it('newDraftKey returns unique keys', () => {
     const keys = new Set(Array.from({ length: 50 }, newDraftKey));
     expect(keys.size).toBe(50);
+  });
+
+  it('checks Bulbul v4 Flash read-aloud language support', () => {
+    expect(isTtsSupported('en-IN')).toBe(true);
+    expect(isTtsSupported('hi-IN')).toBe(true);
+    expect(isTtsSupported('bn-IN')).toBe(true);
+    expect(isTtsSupported('gu-IN')).toBe(true);
+    expect(isTtsSupported('kn-IN')).toBe(true);
+    expect(isTtsSupported('ml-IN')).toBe(true);
+    expect(isTtsSupported('mr-IN')).toBe(true);
+    expect(isTtsSupported('od-IN')).toBe(true);
+    expect(isTtsSupported('pa-IN')).toBe(true);
+    expect(isTtsSupported('ta-IN')).toBe(true);
+    expect(isTtsSupported('te-IN')).toBe(true);
+    expect(isTtsSupported('ne-IN')).toBe(false);
+    expect(isTtsSupported('as-IN')).toBe(false);
   });
 });

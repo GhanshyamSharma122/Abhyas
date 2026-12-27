@@ -56,6 +56,25 @@ export function formatScoreOutOfTen(value: number | null): string {
   return value === null ? '—' : `${formatOneDecimal(value)} / 10`;
 }
 
+/** Languages supported by Sarvam Bulbul v4 Flash read-aloud. */
+export const TTS_SUPPORTED_LANGUAGES = new Set<string>([
+  'en-IN',
+  'hi-IN',
+  'bn-IN',
+  'gu-IN',
+  'kn-IN',
+  'ml-IN',
+  'mr-IN',
+  'od-IN',
+  'pa-IN',
+  'ta-IN',
+  'te-IN',
+]);
+
+export function isTtsSupported(language: string): boolean {
+  return TTS_SUPPORTED_LANGUAGES.has(language);
+}
+
 /**
  * Speech text for feedback (plan §25.2): at most `max` characters, cut at the
  * last sentence end when possible.

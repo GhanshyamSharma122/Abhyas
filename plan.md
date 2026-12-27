@@ -1422,6 +1422,26 @@ Sarvam’s current official language documentation says Saaras v4 speech-to-text
 
 The scoring priorities are: core flow, HTTPS deployment, Bengali/Marathi/Tamil/Telugu, other P0, P1, README and demo. Do not claim phone, live-provider, deployment, calibration, terms, or submission work without a completed check and its evidence.
 
+## 26.2 Addendum: December 27 sprint (Learn Anything, TTS fix, Translate, Today's 5 Minutes)
+
+Note: the 23 Sarvam languages (`en-IN`, `hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`, `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`, `ks-IN`, `sd-IN`, `sa-IN`, `sat-IN`, `mni-IN`, `brx-IN`, `mai-IN`, `doi-IN`) are already added; do not redo them.
+
+Execute in this order, one unit at a time (test, update `progress.md`, commit and push; never push code that fails to build). If time is short before the December 30 hackathon deadline, drop item 4 before breaking anything that already works.
+
+1. **Read-aloud fix (TTS):** Check Sarvam's docs and set a correct `bulbul:v4-flash` voice for each supported language. Hide Listen for languages Bulbul does not support (including Nepali `ne-IN`). Test with real calls.
+2. **Learn Anything:**
+   - Home: "What do you want to learn?", level (`New`, `Some knowledge`, `Advanced`), language.
+   - Create a saved path of 5 to 7 steps. Generate each step only when opened.
+   - Each step: a lesson under 200 words with one example and a Listen button; 3 multiple-choice questions; then "Explain it back" by voice, text or photo, graded with the existing Prism grading.
+   - Show missed points. A score of 6/10 completes the step, else "Try again".
+   - For alphabet or early-reader goals, use listen-and-tap questions only.
+   - Label lessons "AI generated, check important facts". For fast-changing topics, say the information may be out of date.
+3. **Translate:** Add "Read in another language" to lessons and feedback using Sarvam Translate (`sarvam-translate:v1`). Check current docs for model, limits and SDK call.
+4. **Today's 5 Minutes:** A Home card with up to 3 due mistakes or missed points and the next path step. Review after 1, 3 and 7 days. Keep the streak.
+5. **Finish:** Update the README with only what works. Check the live site.
+
+Rules: reuse existing services and design; no new libraries without asking; every user sees only their own data; apply the daily AI limit; add mock responses and tests for new features.
+
 ## 27. Checklist
 
 ### Before kickoff: no product code

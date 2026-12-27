@@ -7,11 +7,11 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 ## Current state
 
 - Branch: `main`
-- Working on: ship-readiness for a live demo today; frontend screens PAGE-01–24 are complete. The repository now has a Render/Atlas free-deployment blueprint and a mock-provider demo path.
-- Last verified: 2026-12-25 `npm test` passed with server 11 files/52 tests and client 4 files/34 tests; `npm run build -w client`, `docker compose build`, compose health and persistence checks passed
-- Blockers: the public URL still needs the owner's MongoDB Atlas and Render accounts/values; phone HTTPS checks and calibration answers need external input. Public-release/BYOK work is deferred by the user.
+- Working on: December 27 sprint — TTS voice fix, Learn Anything, Sarvam Translate, Today's 5 Minutes, README & live check. New languages (23 Sarvam languages) are already added.
+- Last verified: 2026-12-26 client build and tests passed (4 files/34 tests); server unit tests passed (6 files/28 tests); checking current test suite and Docker MongoDB now.
+- Blockers: none yet; hackathon ends December 30 (drop Today's 5 Minutes first if short on time).
 - Live Sarvam smoke test (2026-12-25): Prism, OCR, STT and TTS passed; a real Q&A batch of 5 passed, while quiz batch size 10 failed twice with `AI_UNAVAILABLE` and needs provider-side follow-up. The public demo remains mock-provider based and does not need a Sarvam key.
-- Next step: deploy `render.yaml` to Render with an Atlas M0 `MONGO_URI`, set `CORS_ORIGIN` to the Render URL, verify the health endpoint, then run a fresh-account HTTPS demo. Keep Sarvam off the host unless explicitly approved.
+- Next step: LEARN-01 — LearningPath model, validation, prompts, mock provider responses, API routes and tests.
 
 ## Units
 
@@ -201,6 +201,15 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] PAGE-23 Not found page
 - [x] PAGE-24 Loading, error and 401 handling on all data screens
 
+### December 27 sprint (§26.2)
+- [x] TTS-01 Bulbul v4 Flash voice map per supported language, hide Listen for Nepali & unsupported TTS languages, live call check
+- [ ] LEARN-01 LearningPath model, validation, mock/LLM prompts, API routes (create path, list/get, open/generate step on demand, quiz submit, explain-it-back Prism grade, delete)
+- [ ] LEARN-02 Home "What do you want to learn?" composer + saved paths list + LearningPath page + listen-and-tap mode for alphabet/early-reader goals + AI/out-of-date notices
+- [ ] TRANS-01 Sarvam Translate provider (mock + sarvam-translate:v1), API route, daily limit, unit/API tests
+- [ ] TRANS-02 "Read in another language" UI on lessons and feedback
+- [ ] TODAY-01 Spaced review fields/endpoints (1, 3, 7 days) + Home "Today's 5 Minutes" card (up to 3 due mistakes/missed points + next path step + streak)
+- [ ] FIN-01 Update README with only what works and verify live site
+
 ### Public release only (§24)
 - [ ] PUB-01 Written answer from Sarvam on terms (§24.2)
 - [ ] PUB-02 public-release branch
@@ -317,3 +326,4 @@ Append at the bottom, one row per unit.
 | 2026-12-25 | OpenCode agent | PAGE-03–09, 21, 22 | Built Dashboard (greeting, four stat cards, create/mistakes/sample actions, Quizzes/Q&A sets tabs, debounced server search, subject-grouped SetCards, empty/no-results states, weak subjects, recent activity), NewSet (both kinds via CreateSetForm) and Settings (preferences form, Save toast, Log out, Load sample sets, privacy text); added protected routes inside AppShell | client/src/pages/{Dashboard,NewSet,Settings}.tsx, client/src/routes.tsx | `npx -y npm@11 run build -w client` passed (tsc + vite build) | FE-01 (pages): Dashboard, New set, Settings |
 | 2026-12-26 | Antigravity | REDESIGN-01 | Built Warm Study Folio tokens (`index.css`, `index.html`), inline SVG `Icon.tsx` + `BrandMark`, `StatusBanner`, `Skeleton`, upgraded all shared UI primitives (`48px` targets, `16px` text, `--line-strong` `≥3:1` borders, reduced motion, no raw emojis), redesigned `AppShell`, `SetCard`, `SpeakButton`, `VoiceInput`, `PhotoInput`, `GradeResult`, `JobProgress`, Home (`Dashboard.tsx`), and Answer-and-Result (`QnaPractice.tsx`, fixing duplicate last-question label). Updated `en.ts`, `DECISIONS.md`, `plan.md` §18–19, and `PRODUCT.md`. | client/index.html, client/src/index.css, client/src/i18n/en.ts, client/src/components/ui/*, client/src/components/{AppShell,SetCard,SpeakButton,VoiceInput,PhotoInput,GradeResult,JobProgress}.tsx, client/src/pages/{Dashboard,QnaPractice}.tsx, DECISIONS.md, plan.md, PRODUCT.md, progress.md | `npm run build -w client` passed; `npm test -w client` 4 files/34 tests passed; verified 10 screenshots at 360px/1280px light & dark with 0px overflow | REDESIGN-01: Warm Study Folio system, Home and Q&A practice screens |
 | 2026-12-26 | Antigravity | REDESIGN-02 | Applied Warm Study Folio across `Login`, `Register`, `NotFound`, `NewSet`, `CreateSetForm`, `QuizDetail`, `QuizPlay`, `QnaDetail` (collapsed benchmark answers + History badges), `Mistakes` (list-first flow, Resume/Discard banner, working Back button, wrong-choice feedback), `Viva` (fixed `userAnswer: answer.trim()` follow-up payload bug, cleared follow-up draft, secondary Next while ungraded), `Settings`, and `Modal` (visible Close label). Added `!text-danger` fix on ghost Delete/Remove actions. Verified every route in headless Chrome (320px/360px/1280px, 0 errors, 0 overflow). | client/src/pages/{Login,Register,NotFound,NewSet,QuizDetail,QuizPlay,QnaDetail,Mistakes,Viva,Settings}.tsx, client/src/components/{CreateSetForm,ui/Icon,ui/Modal}.tsx, client/src/i18n/en.ts, DECISIONS.md, progress.md | `npm run build -w client` passed; client tests 4 files/34 tests passed; server unit tests 6 files/28 tests passed; server API tests need running Docker MongoDB; headless Chrome walkthrough passed all routes with 0 errors and 0 overflow | REDESIGN-02: full-app Warm Study Folio redesign, fixes, and browser walkthrough |
+| 2026-12-27 | Antigravity | TTS-01 | Mapped all 11 Bulbul v4 Flash supported languages (`en-IN`, `hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`) to verified live voices (Odia uses `_or_`); rejected unsupported codes (`ne-IN`, `as-IN`, etc.) with 422 on `/speech` and hid `SpeakButton` on the client. Added unit tests. | server/src/services/tts.service.js, server/tests/unit/tts.test.js, client/src/lib/{format,format.test}.ts, client/src/components/SpeakButton.tsx, plan.md, DECISIONS.md, progress.md | Live Bulbul v4 Flash test passed for all 11 languages (102–127 KB WAV); `ne-IN` unsupported, `as-IN` beta-gated; unit tests and client build pass | TTS-01: map Bulbul v4 Flash voices and hide Listen for unsupported languages |

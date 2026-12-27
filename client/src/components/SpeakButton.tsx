@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useAudio } from '../hooks/useAudio';
 import { en } from '../i18n/en';
-import { toSpeechText } from '../lib/format';
+import { isTtsSupported, toSpeechText } from '../lib/format';
 import type { Language } from '../types';
 import { Button } from './ui/Button';
 import type { ButtonVariant } from './ui/Button';
@@ -21,6 +21,7 @@ export type SpeakButtonProps = {
 /**
  * Reads text aloud through POST /speech (plan §25.2). Always shows icon + text
  * label for idle, loading, playing ("Stop"), and ready ("Tap to play").
+ * Hidden when the language is not supported by Bulbul v4 Flash (e.g. Nepali).
  */
 export function SpeakButton({
   text,
@@ -31,12 +32,15 @@ export function SpeakButton({
   className,
 }: SpeakButtonProps) {
   const { state, play, replay, stop } = useAudio();
+  const supported = isTtsSupported(language);
   const speech = toSpeechText(text);
   const idleLabel = label ?? en.grade.listenToFeedback;
 
   useEffect(() => {
-    if (autoPlay) play(speech, language);
-  }, [autoPlay, speech, language, play]);
+    if (autoPlay && supported) play(speech, language);
+  }, [autoPlay, supported, speech, language, play]);
+
+  if (!supported) return null;
 
   if (state === 'loading') {
     return (
