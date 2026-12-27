@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Dashboard } from './pages/Dashboard';
+import { Learn } from './pages/Learn';
 import { Login } from './pages/Login';
 import { NewSet } from './pages/NewSet';
 import { NotFound } from './pages/NotFound';
@@ -32,6 +33,7 @@ export function AppRoutes() {
         }
       >
         <Route path="/" element={<Dashboard />} />
+        <Route path="/learn" element={<Learn />} />
         <Route path="/quizzes/new" element={<NewSet kind="quiz" />} />
         <Route path="/qna/new" element={<NewSet kind="qna" />} />
         <Route path="/quizzes/:id" element={<QuizDetail />} />

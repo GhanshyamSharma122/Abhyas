@@ -8,7 +8,6 @@ import { listQuizzes } from '../api/quizzes';
 import { loadSamples } from '../api/samples';
 import { getStats } from '../api/stats';
 import { SetCard } from '../components/SetCard';
-import { LearnAnythingCard } from '../components/LearnAnythingCard';
 import { TodaysFiveMinutesCard } from '../components/TodaysFiveMinutesCard';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -18,6 +17,7 @@ import { ErrorState } from '../components/ui/ErrorState';
 import {
   AlertCircleIcon,
   ArrowRightIcon,
+  BookOpenIcon,
   CheckCircleIcon,
   FileTextIcon,
   FlameIcon,
@@ -203,8 +203,8 @@ function LibraryPanel({
  * Home (/):
  * - First visit (no sets): warm welcome + single prominent Starter Sheet offering
  *   sample sets in one tap, without empty stat zeroes.
- * - Returning user: greeting + one clear primary action, unified ruled summary
- *   strip, searchable subject ledger, weak subjects bar list, and recent activity.
+ * - Returning user: study summary at the top, primary explain action underneath,
+ *   searchable subject ledger, weak subjects bar list, and recent activity.
  */
 export function Dashboard() {
   const { user } = useAuth();
@@ -336,7 +336,20 @@ export function Dashboard() {
           </div>
         </Card>
 
-        <LearnAnythingCard />
+        <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0">
+            <h2 className="text-base font-bold text-text">{en.learn.cardTitle}</h2>
+            <p className="text-sm leading-relaxed text-muted">{en.learn.cardHint}</p>
+          </div>
+          <Button
+            variant="secondary"
+            onClick={() => navigate('/learn')}
+            className="w-full shrink-0 sm:w-auto"
+          >
+            <BookOpenIcon className="h-5 w-5 text-primary" />
+            <span>{en.learn.openLearn}</span>
+          </Button>
+        </Card>
 
         <Card className="flex flex-col gap-3 p-5 sm:p-6">
           <div className="flex flex-col gap-0.5">
@@ -360,46 +373,6 @@ export function Dashboard() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* One-sentence promise and one primary action */}
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <p className="text-sm font-semibold text-primary">{en.dashboard.hi(user?.name ?? '')}</p>
-          <h1 className="max-w-[48ch] text-2xl font-bold tracking-tight text-text sm:text-3xl">
-            {en.app.tagline}
-          </h1>
-        </div>
-        <div className="flex flex-col gap-2.5">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start">
-            <Button
-              loading={explainStarting}
-              onClick={() => {
-                void startExplainFlow();
-              }}
-              className="w-full sm:w-auto sm:px-6"
-            >
-              <span>{explainStarting ? en.dashboard.explainCtaOpening : en.dashboard.explainCta}</span>
-              {!explainStarting ? <ArrowRightIcon className="h-5 w-5" /> : null}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setCreateOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={createOpen}
-              className="w-full sm:w-auto"
-            >
-              <PlusIcon className="h-5 w-5" />
-              <span>{en.dashboard.createSet}</span>
-            </Button>
-          </div>
-          <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{en.dashboard.explainCtaHint}</p>
-        </div>
-      </section>
-
-      <LearnAnythingCard />
-
-      {/* Today's 5 minutes spaced review */}
-      <TodaysFiveMinutesCard />
-
       {/* Unified ruled Study Summary Band (replaces 4 identical stat boxes) */}
       <section
         aria-label="Study summary"
@@ -450,6 +423,44 @@ export function Dashboard() {
           </div>
         </div>
       </section>
+
+      {/* One-sentence promise and one primary action */}
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <p className="text-sm font-semibold text-primary">{en.dashboard.hi(user?.name ?? '')}</p>
+          <h1 className="max-w-[48ch] text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {en.app.tagline}
+          </h1>
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start">
+            <Button
+              loading={explainStarting}
+              onClick={() => {
+                void startExplainFlow();
+              }}
+              className="w-full sm:w-auto sm:px-6"
+            >
+              <span>{explainStarting ? en.dashboard.explainCtaOpening : en.dashboard.explainCta}</span>
+              {!explainStarting ? <ArrowRightIcon className="h-5 w-5" /> : null}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => setCreateOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={createOpen}
+              className="w-full sm:w-auto"
+            >
+              <PlusIcon className="h-5 w-5" />
+              <span>{en.dashboard.createSet}</span>
+            </Button>
+          </div>
+          <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{en.dashboard.explainCtaHint}</p>
+        </div>
+      </section>
+
+      {/* Today's 5 minutes spaced review */}
+      <TodaysFiveMinutesCard />
 
       {/* Library section */}
       <section className="flex flex-col gap-5">

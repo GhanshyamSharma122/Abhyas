@@ -53,6 +53,7 @@ export const en = {
     count: 'Count',
     generate: 'Generate',
     home: 'Home',
+    learn: 'Learn',
     mistakes: 'Mistakes',
     settings: 'Settings',
     optional: 'Optional',
@@ -388,6 +389,7 @@ export const en = {
   learn: {
     cardTitle: 'What do you want to learn?',
     cardHint: 'Create a saved 5 to 7 step learning path tailored to your level and language.',
+    openLearn: 'Learn anything',
     topicLabel: 'Topic or goal',
     topicPlaceholder: 'e.g. Fractions, Indian Constitution, Hindi alphabet…',
     levelLabel: 'Your level',

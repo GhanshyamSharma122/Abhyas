@@ -6,6 +6,7 @@ import { Button } from './ui/Button';
 import {
   AlertCircleIcon,
   ArrowRightIcon,
+  BookOpenIcon,
   BrandMark,
   FileTextIcon,
   HomeIcon,
@@ -33,7 +34,7 @@ function tabLinkClass({ isActive }: { isActive: boolean }): string {
 
 /**
  * App frame: clean top bar from 640px up, bottom tab bar below 640px with
- * icon + text label on every item (Home, Create, Mistakes, Settings).
+ * icon + text label on every item (Home, Learn, Create, Mistakes, Settings).
  */
 export function AppShell() {
   const [createOpen, setCreateOpen] = useState(false);
@@ -56,6 +57,10 @@ export function AppShell() {
             <NavLink to="/" end className={desktopLinkClass}>
               <HomeIcon className="h-5 w-5" />
               <span>{en.common.home}</span>
+            </NavLink>
+            <NavLink to="/learn" className={desktopLinkClass}>
+              <BookOpenIcon className="h-5 w-5" />
+              <span>{en.common.learn}</span>
             </NavLink>
             <NavLink to="/mistakes" className={desktopLinkClass}>
               <AlertCircleIcon className="h-5 w-5" />
@@ -88,10 +93,14 @@ export function AppShell() {
         aria-label={en.nav.mainLabel}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] sm:hidden"
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           <NavLink to="/" end className={tabLinkClass}>
             <HomeIcon className="h-5 w-5" />
             <span>{en.common.home}</span>
+          </NavLink>
+          <NavLink to="/learn" className={tabLinkClass}>
+            <BookOpenIcon className="h-5 w-5" />
+            <span>{en.common.learn}</span>
           </NavLink>
           <button
             type="button"
