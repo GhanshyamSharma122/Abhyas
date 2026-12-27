@@ -191,6 +191,25 @@ export const todayReviewSchema = Joi.object({
   remembered: Joi.boolean().required(),
 });
 
+export const createTutorSchema = Joi.object({
+  topic: Joi.string().trim().min(2).max(200).required(),
+  level: Joi.string().valid('new', 'some', 'advanced').default('new'),
+  language: lang.required(),
+});
+
+export const tutorAnswerSchema = Joi.object({
+  answer: Joi.string().trim().min(1).max(5000).required(),
+  inputMode: Joi.string().valid('typed', 'voice', 'photo').required(),
+});
+
+export const tutorCommandSchema = Joi.object({
+  command: Joi.string().valid('harder', 'easier', 'just_tell_me').required(),
+});
+
+export const tutorResumeSchema = Joi.object({
+  state: Joi.string().trim().min(2).max(20000).required(),
+});
+
 export const validate = { id, lang };
 
 export function validateItem(schema, item) {

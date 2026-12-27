@@ -9,6 +9,7 @@ import statsRoutes from './stats.routes.js';
 import sampleRoutes from './sample.routes.js';
 import learningPathRoutes from './learningPath.routes.js';
 import todayRoutes from './today.routes.js';
+import tutorRoutes from './tutor.routes.js';
 import { requireAuth } from '../middlewares/auth.js';
 import { dbIsUp } from '../config/db.js';
 import { respond } from '../utils/respond.js';
@@ -33,5 +34,6 @@ router.use('/stats', requireAuth, statsRoutes);
 router.use('/samples', requireAuth, sampleRoutes);
 router.use('/paths', requireAuth, learningPathRoutes);
 router.use('/today', requireAuth, todayRoutes);
+router.use('/tutor', requireAuth, tutorRoutes);
 
 export default router;
