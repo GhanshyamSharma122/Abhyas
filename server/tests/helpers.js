@@ -9,6 +9,7 @@ import { QuizAttempt } from '../src/models/QuizAttempt.js';
 import { QnAAttempt } from '../src/models/QnAAttempt.js';
 import { Mistake } from '../src/models/Mistake.js';
 import { Job } from '../src/models/Job.js';
+import { TutorSession } from '../src/models/TutorSession.js';
 
 export const API = '/api/v1';
 
@@ -35,6 +36,7 @@ export async function startDb() {
     QnAAttempt.init(),
     Mistake.init(),
     Job.init(),
+    TutorSession.init(),
   ]);
 }
 

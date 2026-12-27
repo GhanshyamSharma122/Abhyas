@@ -12,6 +12,7 @@ process.env.DECISION_PROVIDER = 'mock';
 process.env.STT_PROVIDER = 'mock';
 process.env.OCR_PROVIDER = 'mock';
 process.env.TTS_PROVIDER = 'mock';
+process.env.TRANSLATE_PROVIDER = 'mock';
 process.env.SARVAM_API_KEY = '';
 process.env.SARVAM_BASE_URL = 'https://api.sarvam.ai';
 process.env.SARVAM_LLM_MODEL = 'sarvam-105b';
