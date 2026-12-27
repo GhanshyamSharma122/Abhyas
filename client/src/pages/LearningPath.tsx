@@ -187,7 +187,7 @@ export function LearningPathPage() {
           <ArrowLeftIcon className="h-4 w-4" />
           <span>{en.learn.backToPath}</span>
         </Button>
-        <StatusBanner tone="primary" loading title={en.learn.stepLoading} text={activeStep.title} />
+        <StatusBanner tone="primary" loading title={en.learn.stepLoading} text={`${activeStep.title} · ${en.learn.stepLoadingHint}`} />
         <Skeleton className="h-56 w-full rounded-card" />
       </div>
     );
@@ -540,7 +540,7 @@ export function LearningPathPage() {
                 </div>
 
                 {explainMutation.isPending ? (
-                  <StatusBanner tone="primary" loading title={en.learn.explainGrading} />
+                  <StatusBanner tone="primary" loading title={en.learn.explainGrading} text={en.learn.explainGradingHint} />
                 ) : null}
                 {explainMutation.isError ? (
                   <StatusBanner tone="danger" title={errorText(explainMutation.error)} text={en.errors.answerSafe} />

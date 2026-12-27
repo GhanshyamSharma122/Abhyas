@@ -65,6 +65,30 @@ describe('sarvam LLM provider (live findings from 2026-12-25)', () => {
     expect(JSON.parse(fetchMock.mock.calls[1][1].body).temperature).toBe(0.5);
   });
 
+  it('retries at 8192 when a non-empty answer was cut off mid-JSON (finish_reason length)', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(completion({ content: '{"lesson":"cut off', finishReason: 'length' })))
+      .mockResolvedValueOnce(jsonResponse(completion({ content: '{"lesson":"complete"}' })));
+    vi.stubGlobal('fetch', fetchMock);
+    const out = await createSarvamLlm().generate({ system: 's', prompt: 'p', maxTokens: 2500, temperature: 0.5, timeoutMs: 5000 });
+    expect(out.text).toBe('{"lesson":"complete"}');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).max_tokens).toBe(4096);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).max_tokens).toBe(8192);
+  });
+
+  it('keeps the first non-empty answer if the retry returns nothing', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(completion({ content: 'partial answer', finishReason: 'length' })))
+      .mockResolvedValueOnce(jsonResponse(completion({ content: null, finishReason: 'length' })));
+    vi.stubGlobal('fetch', fetchMock);
+    const out = await createSarvamLlm().generate({ system: 's', prompt: 'p', maxTokens: 2500, temperature: 0.5, timeoutMs: 5000 });
+    expect(out.text).toBe('partial answer');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('does not retry an empty answer that was not cut off by length', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(completion({ content: '' })));
     vi.stubGlobal('fetch', fetchMock);

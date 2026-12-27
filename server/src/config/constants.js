@@ -10,7 +10,10 @@ export const AUDIO_MAX_BYTES = 2 * 1024 * 1024;
 export const JSON_MAX_BYTES = 1024 * 1024;
 export const TTS_MAX_CHARS = 1000;
 export const LLM_TIMEOUT_MS = 120_000;
-export const LLM_INTERACTIVE_TIMEOUT_MS = 20_000;
+// Live sarvam-105b lesson generation takes ~19 s for one step, so an interactive
+// request is given enough room to finish on its first attempt instead of failing
+// near the 20 s boundary and forcing a slow retry.
+export const LLM_INTERACTIVE_TIMEOUT_MS = 45_000;
 export const DECISION_TIMEOUT_MS = 20_000;
 export const MAX_RETRIES = 2;
 export const INTERACTIVE_MAX_RETRIES = 1;

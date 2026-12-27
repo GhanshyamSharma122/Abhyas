@@ -8,7 +8,7 @@ Built for the **Sarvam Year-End Hackathon** using **six real Sarvam AI products*
 - **Demo video:** `demo/abhyas-demo.mp4`
 - **Repository:** https://github.com/GhanshyamSharma122/Abhyas
 
-> **Note on the live demo:** The free Render deployment runs in **mock mode** by default (`*_PROVIDER=mock`) so visitors can test every flow without exhausting shared API credits. Switching the six provider environment variables to `sarvam` / `prism` and adding `SARVAM_API_KEY` enables the real Sarvam AI pipeline below.
+> **Live demo providers:** The deployed site runs the real Sarvam AI pipeline. The API key is stored as a Render secret (`sync: false` in `render.yaml`) and is never committed. Local Docker starts in **mock mode** by default from `.env.example`.
 
 ---
 

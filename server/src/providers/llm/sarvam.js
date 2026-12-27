@@ -71,13 +71,18 @@ export function createSarvamLlm() {
       const budget = Math.max(requested, MIN_TOKEN_BUDGET);
       const first = await requestCompletion({ system, prompt, maxTokens: budget, temperature, timeoutMs });
       const firstText = stripAnswerLabel(first.text);
-      if (firstText) return { text: firstText, usage: first.usage };
 
+      // A cut-off answer ("length") can be a half-written JSON object even when it is non-empty.
+      // Retry once with a larger budget before returning anything truncated.
       if (first.finishReason === 'length' && budget < RETRY_MAX_TOKENS) {
         const second = await requestCompletion({ system, prompt, maxTokens: RETRY_MAX_TOKENS, temperature, timeoutMs });
         const secondText = stripAnswerLabel(second.text);
         if (secondText) return { text: secondText, usage: second.usage };
+        if (firstText) return { text: firstText, usage: first.usage };
+        throw emptyError();
       }
+
+      if (firstText) return { text: firstText, usage: first.usage };
       throw emptyError();
     },
   };

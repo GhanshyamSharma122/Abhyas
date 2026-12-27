@@ -77,7 +77,7 @@ export function StatusBanner({
         className,
       )}
     >
-      <div className="flex min-w-0 flex-1 items-start gap-3">
+      <div className="flex min-w-0 flex-1 basis-60 items-start gap-3">
         <span className={cx('mt-0.5 inline-flex shrink-0 items-center justify-center', palette.icon)}>
           {loading ? (
             <Spinner className="h-5 w-5" />
@@ -88,7 +88,7 @@ export function StatusBanner({
           )}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-base font-semibold leading-snug text-text">{title}</p>
+          <p className="break-words text-base font-semibold leading-snug text-text">{title}</p>
           {text ? <p className="mt-0.5 text-sm leading-relaxed text-muted">{text}</p> : null}
         </div>
       </div>
