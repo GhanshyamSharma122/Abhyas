@@ -339,6 +339,60 @@ export type PathExplainResult = {
   step: PathStep;
 };
 
+export type TutorPhase = 'diagnostic' | 'learning' | 'final_test' | 'complete';
+
+export type TutorSkill = {
+  name: string;
+  level: number;
+  checks?: number;
+  unprompted?: number;
+};
+
+export type TutorTurn = {
+  role: 'tutor' | 'student';
+  content: string;
+  command: string;
+  phase: TutorPhase | '';
+  createdAt: string;
+};
+
+export type TutorLevelUp = { name: string; from: number; to: number };
+
+export type TutorSessionSummary = {
+  id: string;
+  topic: string;
+  level: PathLevel;
+  language: Language;
+  phase: TutorPhase;
+  focus: string;
+  skillCount: number;
+  overallPercent: number;
+  completed: boolean;
+  updatedAt: string;
+};
+
+export type TutorSession = {
+  id: string;
+  topic: string;
+  level: PathLevel;
+  language: Language;
+  phase: TutorPhase;
+  skills: TutorSkill[];
+  focus: string;
+  currentQuestion: string;
+  diagnosticAnswers: number;
+  finalTestAnswers: number;
+  pendingPrompted: boolean;
+  turns: TutorTurn[];
+  overallPercent: number;
+  completed: boolean;
+  levelUps: TutorLevelUp[];
+  weakAreas: { name: string; level: number }[];
+  state: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
 // Local draft shapes used by the manual editor (CreateSetForm manual tab and Edit mode).
 export type QuizQuestionDraft = {
   key: string;
