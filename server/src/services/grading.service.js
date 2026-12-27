@@ -76,7 +76,7 @@ async function deriveAndSavePoints({ userId, set, question }) {
   return points;
 }
 
-async function llmFeedback({ userId, language, level, question, covered, missing, contradiction, userAnswer }) {
+export async function llmFeedback({ userId, language, level, question, covered, missing, contradiction, userAnswer }) {
   try {
     const { text } = await providers.llm.generate({
       system: SYSTEM,

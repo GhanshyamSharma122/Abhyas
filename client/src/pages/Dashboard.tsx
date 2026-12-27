@@ -8,6 +8,7 @@ import { listQuizzes } from '../api/quizzes';
 import { loadSamples } from '../api/samples';
 import { getStats } from '../api/stats';
 import { SetCard } from '../components/SetCard';
+import { LearnAnythingCard } from '../components/LearnAnythingCard';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -311,6 +312,8 @@ export function Dashboard() {
             </div>
           </div>
         </Card>
+
+        <LearnAnythingCard />
       </div>
     );
   }
@@ -380,6 +383,8 @@ export function Dashboard() {
       </section>
 
       {/* Library section */}
+      <LearnAnythingCard />
+
       <section className="flex flex-col gap-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <Tabs

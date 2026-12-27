@@ -13,6 +13,7 @@ import { Mistakes } from './pages/Mistakes';
 import { Viva } from './pages/Viva';
 import { Register } from './pages/Register';
 import { Settings } from './pages/Settings';
+import { LearningPathPage } from './pages/LearningPath';
 
 /**
  * App routes (plan §19). Public auth screens are outside the shell; every
@@ -40,6 +41,7 @@ export function AppRoutes() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/mistakes" element={<Mistakes />} />
         <Route path="/viva/:id" element={<Viva />} />
+        <Route path="/paths/:id" element={<LearningPathPage />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>

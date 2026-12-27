@@ -255,6 +255,90 @@ export type OcrJob = {
   error: JobError;
 };
 
+export type PathLevel = 'new' | 'some' | 'advanced';
+export type PathMode = 'standard' | 'listen_tap';
+
+export type PathSummary = {
+  id: string;
+  topic: string;
+  level: PathLevel;
+  language: Language;
+  mode: PathMode;
+  fastChanging: boolean;
+  stepCount: number;
+  completedCount: number;
+  nextStepIndex: number | null;
+  nextStepTitle: string | null;
+  updatedAt: string;
+};
+
+export type PathMcq = {
+  id?: string;
+  question: string;
+  spokenText?: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+};
+
+export type PathStep = {
+  id?: string;
+  index: number;
+  title: string;
+  goal: string;
+  mode: PathMode;
+  generated: boolean;
+  lesson: string;
+  example: string;
+  mcqs: PathMcq[];
+  explainPrompt: string;
+  benchmarkAnswer: string;
+  keyPoints: { id?: string; text: string; weight: number }[];
+  completed: boolean;
+  completedAt: string | null;
+  lastQuizScore: number | null;
+  lastScore: number | null;
+  lastCovered: string[];
+  lastMissed: string[];
+  lastFeedback: string;
+};
+
+export type LearningPath = {
+  id: string;
+  topic: string;
+  level: PathLevel;
+  language: Language;
+  mode: PathMode;
+  fastChanging: boolean;
+  steps: PathStep[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type PathQuizResult = {
+  score: number;
+  total: number;
+  results: {
+    selectedIndex: number;
+    correctIndex: number;
+    isCorrect: boolean;
+    explanation: string;
+  }[];
+  completed: boolean;
+  passed: boolean;
+  step: PathStep;
+};
+
+export type PathExplainResult = {
+  score: number | null;
+  covered: string[];
+  missing: string[];
+  feedback: string;
+  completed: boolean;
+  passed: boolean;
+  step: PathStep;
+};
+
 // Local draft shapes used by the manual editor (CreateSetForm manual tab and Edit mode).
 export type QuizQuestionDraft = {
   key: string;

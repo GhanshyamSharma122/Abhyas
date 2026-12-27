@@ -164,6 +164,21 @@ export const multipartLanguageSchema = Joi.object({
   language: lang.required(),
 });
 
+export const createPathSchema = Joi.object({
+  topic: Joi.string().trim().min(2).max(200).required(),
+  level: Joi.string().valid('new', 'some', 'advanced').default('new'),
+  language: lang.required(),
+});
+
+export const stepQuizSchema = Joi.object({
+  answers: Joi.array().items(Joi.number().integer().min(0).max(3).required()).length(3).required(),
+});
+
+export const stepExplainSchema = Joi.object({
+  userAnswer: Joi.string().allow('').max(5000).required(),
+  inputMode: Joi.string().valid('typed', 'voice', 'photo').required(),
+});
+
 export const validate = { id, lang };
 
 export function validateItem(schema, item) {
