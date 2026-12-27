@@ -214,6 +214,7 @@ export function Dashboard() {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
+  const [explainStarting, setExplainStarting] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedSearch(search), SEARCH_DEBOUNCE_MS);
@@ -255,6 +256,32 @@ export function Dashboard() {
     },
   });
 
+  async function startExplainFlow() {
+    if (explainStarting) return;
+    setExplainStarting(true);
+    try {
+      let sets = (await listQnaSets({ page: 1, limit: 50 })).data;
+      if (sets.length === 0) {
+        await loadSamples();
+        void qc.invalidateQueries({ queryKey: ['quizzes'] });
+        void qc.invalidateQueries({ queryKey: ['qnaSets'] });
+        void qc.invalidateQueries({ queryKey: ['stats'] });
+        sets = (await listQnaSets({ page: 1, limit: 50 })).data;
+      }
+      const preferredLanguage = user?.settings?.language;
+      const target = sets.find((item) => item.language === preferredLanguage) ?? sets[0];
+      if (!target) {
+        toast(en.errors.generic);
+        return;
+      }
+      navigate(`/qna/${target.id}/practice`);
+    } catch (err) {
+      toast(errorText(err));
+    } finally {
+      setExplainStarting(false);
+    }
+  }
+
   if (statsQuery.isPending) {
     return <DashboardSkeleton />;
   }
@@ -273,64 +300,102 @@ export function Dashboard() {
   if (libraryEmpty) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-6 pt-2 sm:pt-6">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-bold tracking-tight text-text">
-            {en.dashboard.welcome(user?.name ?? '')}
-          </h1>
-          <p className="max-w-[60ch] text-base leading-relaxed text-muted">
-            {en.dashboard.welcomeSubtitle}
-          </p>
-        </div>
+        <header className="flex flex-col gap-2">
+          <p className="text-sm font-semibold text-primary">{en.dashboard.welcome(user?.name ?? '')}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">{en.app.tagline}</h1>
+        </header>
 
-        <Card className="flex flex-col gap-5 p-6 sm:p-8">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-bold text-text">{en.dashboard.starterTitle}</h2>
-            <p className="max-w-[60ch] text-base leading-relaxed text-muted">
-              {en.dashboard.starterText}
-            </p>
+        <Card className="flex flex-col gap-4 border-primary/40 p-5 sm:p-6">
+          <div className="flex flex-col gap-2.5">
+            <Button
+              loading={explainStarting}
+              onClick={() => {
+                void startExplainFlow();
+              }}
+              className="w-full sm:w-auto sm:self-start sm:px-6"
+            >
+              <span>{explainStarting ? en.dashboard.explainCtaOpening : en.dashboard.explainCta}</span>
+              {!explainStarting ? <ArrowRightIcon className="h-5 w-5" /> : null}
+            </Button>
+            <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{en.dashboard.explainCtaHint}</p>
           </div>
 
-          <Button
-            loading={samples.isPending}
-            onClick={() => samples.mutate()}
-            className="w-full sm:w-auto sm:self-start sm:px-6"
-          >
-            <span>{en.dashboard.trySampleSets}</span>
-            <ArrowRightIcon className="h-5 w-5" />
-          </Button>
-
-          <div className="border-t border-line pt-5">
-            <p className="mb-3 text-sm font-medium text-muted">{en.dashboard.starterOrCreate}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button variant="secondary" onClick={() => navigate('/quizzes/new')}>
-                <ListChecksIcon className="h-5 w-5 text-primary" />
-                <span>{en.dashboard.newQuiz}</span>
-              </Button>
-              <Button variant="secondary" onClick={() => navigate('/qna/new')}>
-                <FileTextIcon className="h-5 w-5 text-accent" />
-                <span>{en.dashboard.newQnaSet}</span>
-              </Button>
+          <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-text">{en.dashboard.samplesTitle}</p>
+              <p className="text-sm leading-relaxed text-muted">{en.dashboard.samplesText}</p>
             </div>
+            <Button
+              variant="secondary"
+              loading={samples.isPending}
+              onClick={() => samples.mutate()}
+              className="w-full shrink-0 sm:w-auto"
+            >
+              <span>{en.dashboard.trySampleSets}</span>
+            </Button>
           </div>
         </Card>
 
         <LearnAnythingCard />
+
+        <Card className="flex flex-col gap-3 p-5 sm:p-6">
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-base font-bold text-text">{en.dashboard.makeOwnTitle}</h2>
+            <p className="text-sm text-muted">{en.dashboard.makeOwnText}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="secondary" onClick={() => navigate('/quizzes/new')}>
+              <ListChecksIcon className="h-5 w-5 text-primary" />
+              <span>{en.dashboard.newQuiz}</span>
+            </Button>
+            <Button variant="secondary" onClick={() => navigate('/qna/new')}>
+              <FileTextIcon className="h-5 w-5 text-accent" />
+              <span>{en.dashboard.newQnaSet}</span>
+            </Button>
+          </div>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Header row with one clear primary action */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
-          {en.dashboard.hi(user?.name ?? '')}
-        </h1>
-        <Button onClick={() => setCreateOpen(true)} aria-haspopup="dialog" aria-expanded={createOpen}>
-          <PlusIcon className="h-5 w-5" />
-          <span>{en.dashboard.createSet}</span>
-        </Button>
-      </div>
+      {/* One-sentence promise and one primary action */}
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <p className="text-sm font-semibold text-primary">{en.dashboard.hi(user?.name ?? '')}</p>
+          <h1 className="max-w-[48ch] text-2xl font-bold tracking-tight text-text sm:text-3xl">
+            {en.app.tagline}
+          </h1>
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start">
+            <Button
+              loading={explainStarting}
+              onClick={() => {
+                void startExplainFlow();
+              }}
+              className="w-full sm:w-auto sm:px-6"
+            >
+              <span>{explainStarting ? en.dashboard.explainCtaOpening : en.dashboard.explainCta}</span>
+              {!explainStarting ? <ArrowRightIcon className="h-5 w-5" /> : null}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => setCreateOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={createOpen}
+              className="w-full sm:w-auto"
+            >
+              <PlusIcon className="h-5 w-5" />
+              <span>{en.dashboard.createSet}</span>
+            </Button>
+          </div>
+          <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{en.dashboard.explainCtaHint}</p>
+        </div>
+      </section>
+
+      <LearnAnythingCard />
 
       {/* Today's 5 minutes spaced review */}
       <TodaysFiveMinutesCard />
@@ -387,8 +452,6 @@ export function Dashboard() {
       </section>
 
       {/* Library section */}
-      <LearnAnythingCard />
-
       <section className="flex flex-col gap-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <Tabs

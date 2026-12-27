@@ -3,7 +3,7 @@
 export const en = {
   app: {
     name: 'Abhyas',
-    tagline: 'Daily quiz and written answer practice',
+    tagline: 'Explain any topic in your own words — typed, spoken, or photographed — and Abhyas shows exactly what you missed.',
   },
   languages: {
     'en-IN': 'English',
@@ -88,7 +88,13 @@ export const en = {
   dashboard: {
     hi: (name: string) => (name ? `Hi, ${name}` : 'Hi there'),
     welcome: (name: string) => (name ? `Welcome, ${name}` : 'Welcome to Abhyas'),
-    welcomeSubtitle: 'Practise quizzes and written answers in English, Hindi, and other Indian languages.',
+    explainCta: 'Explain it in your own words and see what you missed',
+    explainCtaOpening: 'Opening a sample question…',
+    explainCtaHint: 'Opens a ready question. Answer by typing, speaking, or uploading a photo.',
+    samplesTitle: 'Want to look around first?',
+    samplesText: 'Load ready-made English and Hindi quizzes and Q&A sets, or make your own below.',
+    makeOwnTitle: 'Make your own',
+    makeOwnText: 'Create a set from a topic, notes, or a PDF.',
     starterTitle: 'Start in one tap with sample sets',
     starterText:
       'Load ready-made English and Hindi quizzes and Q&A questions to try typing, voice, and handwriting photo answers right away.',

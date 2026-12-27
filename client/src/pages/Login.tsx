@@ -80,8 +80,8 @@ export function Login() {
       <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <BrandMark className="h-10 w-10" />
-          <p className="text-2xl font-bold tracking-tight text-text">{en.app.name}</p>
-          <p className="text-sm text-muted">{en.app.tagline}</p>
+          <p className="max-w-[44ch] text-2xl font-bold tracking-tight text-text sm:text-3xl">{en.app.name}</p>
+          <p className="max-w-[48ch] text-base leading-relaxed text-muted">{en.app.tagline}</p>
         </div>
         <Card className="flex flex-col gap-5 p-6 sm:p-7">
           <h1 className="text-2xl font-bold text-text">{en.auth.loginTitle}</h1>
