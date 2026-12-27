@@ -8,10 +8,10 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 
 - Branch: `main`
 - Working on: December 27 critique fixes — flow reliability, Render provider config, first screen, visible Sarvam status, UI passes, README and demo script.
-- Last verified: 2026-12-27 server unit tests 10 files/42 tests passed; client tests 4 files/35 tests passed; client production build clean; live English and Hindi Sarvam TTS, STT, OCR, Translate, Prism grading and LLM path creation passed; live Render `/` and `/api/v1/health` returned HTTP 200 (`ok`, `db: up`).
-- Blockers: local Docker daemon is not running, so API integration tests (including `server/tests/api/learningPath.test.js`) should be re-run when Docker MongoDB is started.
+- Last verified: 2026-12-27 server tests 17 files/69 tests passed (with local Docker MongoDB); client tests 4 files/35 tests passed; client production build clean; live English and Hindi Sarvam TTS, STT, OCR, Translate, Prism grading and LLM path creation passed; live Render `/` and `/api/v1/health` returned HTTP 200 (`ok`, `db: up`).
+- Blockers: none known. `server/tests/api/learningPath.test.js` was fixed to use the shared `startDb`/`stopDb`/`registerAgent` helpers and now passes with Docker MongoDB.
 - Live Sarvam smoke test (2026-12-25 / 2026-12-27): real provider browser flows tested for English and Hindi (register, sample sets, Q&A voice + photo transcription into the answer box, Q&A grading, learning-path creation); OCR read generated English and Hindi handwriting images; a learning-path step open is ~19 s with real `sarvam-105b` and failed once on mid-JSON truncation, fixed by retrying cut-off non-empty output at 8192 tokens and raising the interactive timeout to 45 s.
-- Next step: start Docker MongoDB locally to run `npm test -w server` (API tests incl. `learningPath.test.js`), and spot-check the new features on the live Render URL once deployed before the December 30 submission.
+- Next step: re-record the demo video against the new 90-second script and spot-check the new features on the live Render URL once deployed before the December 30 submission.
 
 ## Units
 

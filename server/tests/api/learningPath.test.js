@@ -1,12 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { registerAndAgent, useTestDb } from '../helpers.js';
+import { describe, expect, it, beforeAll, afterAll } from 'vitest';
+import { registerAgent, startDb, stopDb } from '../helpers.js';
 
-useTestDb('learning_paths');
+beforeAll(async () => {
+  await startDb();
+});
+
+afterAll(async () => {
+  await stopDb();
+});
 
 describe('learning paths API', () => {
   it('creates a path, lazily generates a step, grades explain-it-back, and isolates users', async () => {
-    const { agent } = await registerAndAgent({ email: 'path-a@example.com' });
-    const { agent: otherAgent } = await registerAndAgent({ email: 'path-b@example.com' });
+    const { agent } = await registerAgent('path-a@example.com');
+    const { agent: otherAgent } = await registerAgent('path-b@example.com');
 
     const created = await agent.post('/api/v1/paths').send({
       topic: 'Latest AI news 2026',
@@ -72,7 +78,7 @@ describe('learning paths API', () => {
   });
 
   it('uses listen-and-tap completion for alphabet goals', async () => {
-    const { agent } = await registerAndAgent({ email: 'alpha@example.com' });
+    const { agent } = await registerAgent('alpha@example.com');
     const created = await agent.post('/api/v1/paths').send({
       topic: 'English alphabet phonics',
       level: 'new',
