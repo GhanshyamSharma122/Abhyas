@@ -9,6 +9,7 @@ import { loadSamples } from '../api/samples';
 import { getStats } from '../api/stats';
 import { SetCard } from '../components/SetCard';
 import { LearnAnythingCard } from '../components/LearnAnythingCard';
+import { TodaysFiveMinutesCard } from '../components/TodaysFiveMinutesCard';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -330,6 +331,9 @@ export function Dashboard() {
           <span>{en.dashboard.createSet}</span>
         </Button>
       </div>
+
+      {/* Today's 5 minutes spaced review */}
+      <TodaysFiveMinutesCard />
 
       {/* Unified ruled Study Summary Band (replaces 4 identical stat boxes) */}
       <section

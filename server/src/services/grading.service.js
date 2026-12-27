@@ -3,6 +3,7 @@ import { THRESHOLDS, CONTRADICTION_THRESHOLD, CONTRADICTION_PENALTY } from '../c
 import { providers } from '../providers/index.js';
 import { QnAAttempt } from '../models/QnAAttempt.js';
 import { consume } from './usage.service.js';
+import { recordMissedPoints } from './today.service.js';
 import { SYSTEM } from '../prompts/common.js';
 import { buildKeyPointsPrompt } from '../prompts/keyPoints.js';
 import { buildFeedbackPrompt } from '../prompts/feedback.js';
@@ -182,6 +183,20 @@ export async function gradeAnswer({ userId, user, set, question, userAnswer, inp
     probabilities: { points: pointProbs, contradiction },
     feedback,
   });
+
+  if (graded.missing.length > 0) {
+    try {
+      await recordMissedPoints({
+        userId,
+        points: graded.missing,
+        prompt: question.question,
+        sourceLabel: set.title,
+        language: set.language,
+      });
+    } catch {
+      // review tracking must never break grading
+    }
+  }
 
   return {
     attemptId: String(attempt._id),

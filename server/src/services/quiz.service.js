@@ -231,6 +231,8 @@ export async function listSetAttempts(kind, userId, id) {
 
 async function recordMistake({ userId, quizId, question, selectedIndex }) {
   const hash = questionHash(question.question);
+  const now = new Date();
+  const nextReviewAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   await Mistake.updateOne(
     { userId, questionHash: hash },
     {
@@ -242,7 +244,9 @@ async function recordMistake({ userId, quizId, question, selectedIndex }) {
         correctIndex: question.correctIndex,
         selectedIndex,
         mastered: false,
-        lastWrongAt: new Date(),
+        lastWrongAt: now,
+        reviewStage: 0,
+        nextReviewAt,
       },
       $inc: { wrongCount: 1 },
     },

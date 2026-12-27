@@ -3,6 +3,8 @@ import { QnASet } from '../models/QnASet.js';
 import { QuizAttempt } from '../models/QuizAttempt.js';
 import { QnAAttempt } from '../models/QnAAttempt.js';
 import { Mistake } from '../models/Mistake.js';
+import { ReviewItem } from '../models/ReviewItem.js';
+import { LearningPath } from '../models/LearningPath.js';
 import { dayString } from './usage.service.js';
 
 function round1(n) {
@@ -27,7 +29,7 @@ export function computeStreak(daySet, today = dayString()) {
 }
 
 export async function getStats(userId) {
-  const [quizCount, qnaSetCount, openMistakes, quizAttempts, qnaAttempts, quizzes, sets] = await Promise.all([
+  const [quizCount, qnaSetCount, openMistakes, quizAttempts, qnaAttempts, quizzes, sets, reviewedMistakes, reviewedPoints, paths] = await Promise.all([
     Quiz.countDocuments({ ownerId: userId }),
     QnASet.countDocuments({ ownerId: userId }),
     Mistake.countDocuments({ userId, mastered: false }),
@@ -35,6 +37,9 @@ export async function getStats(userId) {
     QnAAttempt.find({ userId }).sort({ createdAt: -1 }),
     Quiz.find({ ownerId: userId }, { title: 1, subject: 1 }),
     QnASet.find({ ownerId: userId }, { title: 1, subject: 1 }),
+    Mistake.find({ userId, lastReviewedAt: { $ne: null } }, { lastReviewedAt: 1 }),
+    ReviewItem.find({ userId, lastReviewedAt: { $ne: null } }, { lastReviewedAt: 1 }),
+    LearningPath.find({ ownerId: userId }, { 'steps.completedAt': 1 }),
   ]);
 
   const quizById = new Map(quizzes.map((q) => [String(q._id), q]));
@@ -42,6 +47,13 @@ export async function getStats(userId) {
 
   const daySet = new Set();
   for (const a of [...quizAttempts, ...qnaAttempts]) daySet.add(dayString(a.createdAt));
+  for (const m of reviewedMistakes) if (m.lastReviewedAt) daySet.add(dayString(m.lastReviewedAt));
+  for (const p of reviewedPoints) if (p.lastReviewedAt) daySet.add(dayString(p.lastReviewedAt));
+  for (const path of paths) {
+    for (const s of path.steps ?? []) {
+      if (s.completedAt) daySet.add(dayString(s.completedAt));
+    }
+  }
   const streakDays = computeStreak(daySet);
 
   const quizPercents = quizAttempts.filter((a) => a.total > 0).map((a) => (a.score / a.total) * 100);

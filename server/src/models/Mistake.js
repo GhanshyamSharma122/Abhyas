@@ -14,6 +14,9 @@ const mistakeSchema = new mongoose.Schema(
     wrongCount: { type: Number, default: 0 },
     mastered: { type: Boolean, default: false },
     lastWrongAt: { type: Date, default: Date.now },
+    reviewStage: { type: Number, default: 0, min: 0, max: 3 },
+    nextReviewAt: { type: Date, default: null },
+    lastReviewedAt: { type: Date, default: null },
   },
   { timestamps: true, versionKey: false },
 );

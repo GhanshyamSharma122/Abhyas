@@ -185,6 +185,12 @@ export const stepExplainSchema = Joi.object({
   inputMode: Joi.string().valid('typed', 'voice', 'photo').required(),
 });
 
+export const todayReviewSchema = Joi.object({
+  id: id.required(),
+  kind: Joi.string().valid('mistake', 'missed_point').required(),
+  remembered: Joi.boolean().required(),
+});
+
 export const validate = { id, lang };
 
 export function validateItem(schema, item) {

@@ -4,6 +4,7 @@ import { LearningPath } from '../models/LearningPath.js';
 import { CONTRADICTION_THRESHOLD } from '../config/constants.js';
 import { providers } from '../providers/index.js';
 import { consume } from './usage.service.js';
+import { recordMissedPoints } from './today.service.js';
 import {
   CONTRADICTION_INSTRUCTIONS,
   gradeFromProbabilities,
@@ -346,6 +347,20 @@ export async function submitStepExplain({ userId, user, id, stepIndex, userAnswe
     step.completedAt = new Date();
   }
   await doc.save();
+
+  if (graded.missing.length > 0) {
+    try {
+      await recordMissedPoints({
+        userId,
+        points: graded.missing,
+        prompt: step.explainPrompt || step.title,
+        sourceLabel: doc.topic,
+        language: doc.language,
+      });
+    } catch {
+      // review tracking must never break grading
+    }
+  }
 
   return {
     score: graded.score,
