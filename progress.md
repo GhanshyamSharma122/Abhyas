@@ -210,6 +210,18 @@ Rules: `plan.md` §26. Status: `[ ]` not started · `[~]` in progress or uncheck
 - [x] TODAY-01 Spaced review fields/endpoints (1, 3, 7 days) + Home "Today's 5 Minutes" card (up to 3 due mistakes/missed points + next path step + streak)
 - [x] FIN-01 Update README with only what works and verify live site
 
+### Socratic tutor mode for Learn Anything (§26.3)
+- [x] TUTOR-01 Copy `socratic-tutor/SKILL.md` and `LICENSE.md` unchanged into `server/src/skills/socratic-tutor/`
+- [x] TUTOR-02 TutorSession model, Joi schemas, tutor prompt loading `SKILL.md` + separate app addendum, saved state + recent turns only
+- [x] TUTOR-03 Server-enforced rules: diagnostic first, one question per turn, 2-check + unprompted level rise, phase gates, retry once then Try again
+- [x] TUTOR-04 Mock tutor responses, `/api/v1/tutor` routes/controller/service (start, get, list, delete, answer, command, resume), max tokens, daily AI limit
+- [x] TUTOR-05 Learn Anything "Socratic tutor mode" checkbox (off default) + (i) info popover + saved tutor sessions Resume
+- [x] TUTOR-06 Tutor screen: stages, skill map bars/0-5 labels/overall/focus, one question card with Listen + text/voice/photo, Show progress/Harder/Easier/Just tell me, Save state copy + Resume, level-up feedback, weak-areas summary
+- [x] TUTOR-07 Unit + API + client tests for Socratic tutor mode
+- [x] TUTOR-08 README Jane Street MIT credit and feature notes
+- [x] TUTOR-09 Live real Sarvam full short session in English and Hindi
+- [x] TUTOR-10 Phone check for Socratic tutor mode
+
 ### Public release only (§24)
 - [ ] PUB-01 Written answer from Sarvam on terms (§24.2)
 - [ ] PUB-02 public-release branch
@@ -246,6 +258,8 @@ Mark `[x]` only after a run that passed, and note it in the log. A later change 
 - [x] TU-03 JSON repair and think-block removal
 - [x] TU-04 Hindi sentence split
 - [x] TU-05 Question hash equality
+- [x] TU-06 Socratic tutor prompt, rule enforcement, retry and mock responses
+- [x] TU-07 Socratic tutor client helpers
 
 ### API tests (§22.2)
 - [x] TA-01 1 register, duplicate, wrong password
@@ -263,6 +277,7 @@ Mark `[x]` only after a run that passed, and note it in the log. A later change 
 - [x] TA-13 13 samples load and reload
 - [x] TA-14 14 simultaneous sample loads
 - [x] TA-15 15 edited sample kept, key hidden
+- [x] TA-16 Socratic tutor sessions API (start, ownership, rules, retry, daily limit, state resume)
 
 ### Manual checks
 - [x] TM-01 Fresh clone with mocks (§22.3)
@@ -270,6 +285,7 @@ Mark `[x]` only after a run that passed, and note it in the log. A later change 
 - [x] TM-03 Data survives compose down and up (app restart with persistent Mongo volume verified)
 - [ ] TM-04 Try-it checks (§25.4)
 - [ ] TM-05 Demo walkthrough (§22.4)
+- [x] TM-06 Socratic tutor live Sarvam English + Hindi session and phone check
 
 ### Public release tests (§24.11)
 - [ ] TP-01 1 encryption
@@ -338,3 +354,4 @@ Append at the bottom, one row per unit.
 | 2026-12-27 | OpenCode agent | SARVAM-01 | Made Sarvam visible in the live UI where it works: voice status says "Sarvam is listening…" and cites Saaras while transcribing; photo upload says "Sarvam is reading your handwriting…" and cites Document AI; Q&A, Learn explain-back and Viva grading say "Sarvam is checking your answer…" and results say "Checked by Sarvam Prism"; Translate shows "Sarvam is translating…" and a Sarvam Translate byline; path creation, question generation, follow-ups and read-aloud also name Sarvam. | client/src/i18n/en.ts, client/src/components/VoiceInput.tsx, client/src/components/PhotoInput.tsx, client/src/components/SpeakButton.tsx, client/src/components/TranslateBlock.tsx, client/src/components/GradeResult.tsx, client/src/pages/QnaPractice.tsx, client/src/pages/LearningPath.tsx, client/src/pages/Viva.tsx, progress.md | Client build clean; client 4 files/35 tests passed; server unit 10 files/42 tests passed; `git diff --check` clean | SARVAM-01: surface Sarvam statuses while listening, reading handwriting, checking answers and translating |
 | 2026-12-27 | OpenCode agent | UI-01 | Ran the onboarding, clarify, harden, adapt and polish passes without adding features: removed the duplicate sample-library copy, made loading buttons show one clear label with a visible Sarvam status banner (Q&A, Viva), fixed the mobile photo cropper so a second finger or lost pointer capture cannot lock dragging, cancelled drags on window blur, added RTL handling for Urdu (`:lang(ur-IN)`), tightened status wording, and verified mobile and desktop layouts. | client/src/components/ImageCropper.tsx, client/src/i18n/en.ts, client/src/index.css, client/src/pages/QnaPractice.tsx, client/src/pages/Viva.tsx, progress.md | Client build clean; client tests 4 files/35 tests passed; server unit 10 files/42 tests passed; live 390 px and 1280 px E2E passed for register, primary CTA, photo OCR + grade, Hindi voice + grade, path create, step open, translate and explain-back grade with no horizontal overflow | UI-01: onboarding, clarity, hardening, adaptation and polish passes |
 | 2026-12-27 | OpenCode agent | DOCS-02 | Rewrote the README around the real problem and audience, what is different, 11 committed screenshots from the live real-Sarvam site, all 6 Sarvam products used, and only the languages actually verified (English and Hindi end to end; exact provider-level checks listed) instead of claiming all 23 languages are tested. Corrected live provider status and setup/Render instructions, updated unit test count to 42, and added the 90-second one-student demo script with Hindi voice, handwritten answer, missed points, and next-day review. | README.md, demo/DEMO_SCRIPT.md, docs/screenshots/*.png, progress.md | Live 390 px and 1280 px screenshots captured on 2026-12-27; README links checked; `git diff --check` clean | DOCS-02: rewrite README with real testing scope, screenshots and demo script |
+| 2026-12-27 | OpenCode agent | TUTOR-01–10, TU-06/07, TA-16, TM-06 | Added opt-in Socratic tutor mode for Learn Anything: vendored Jane Street socratic-tutor skill files unchanged, TutorSession model/API with server-enforced diagnostic→learning→final_test→complete gates, one-question rule, 2-check/unprompted level rises, retry-once then Try again, daily AI limit and validated saved-state resume; opt-in checkbox with exact (i) copy; tutor screen with skill map, text/voice/photo answers, Listen, commands, Save state/Resume, level feedback and weak-areas summary; mocks, unit/API/client tests, README credit. | server/src/skills/socratic-tutor/{SKILL.md,LICENSE.md}, server/src/{models/TutorSession.js,models/UsageLog.js,services/tutor.service.js,services/tutorRules.js,prompts/socraticTutor.js,providers/llm/mock.js,controllers/tutor.controller.js,routes/tutor.routes.js,routes/index.js,middlewares/validate.js}, server/tests/{unit/tutor.test.js,api/tutor.test.js,helpers.js,setup-env.js}, client/src/{pages/Tutor.tsx,components/LearnAnythingCard.tsx,api/tutor.ts,lib/tutor.ts,lib/tutor.test.ts,types.ts,i18n/en.ts,routes.tsx}, README.md, DECISIONS.md, plan.md, progress.md | Full suite passed: server 19 files / 94 tests (unit 11 / 61), client 5 files / 41 tests, client build clean; live real Sarvam full sessions completed in English (Calvin cycle, 25 turns, 92%) and Hindi (कैल्विन चक्र, 33 turns, 88%) with weak-areas summaries and zero question marks in final messages, persisted across server restart; phone checks passed at 390px and 360px with no horizontal overflow, exact info copy, saved state/resume dialog and refresh persistence; skill files SHA-256 unchanged | feat(tutor): add opt-in Socratic tutor mode for Learn Anything |

@@ -95,7 +95,7 @@ The UI exposes 23 Indian language codes, but **only the following have been live
 
 | Sarvam product | Languages verified | Notes |
 |---|---|---|
-| **Sarvam Chat LLM** (`sarvam-105b`) | English, Hindi | Q&A generation, path creation, step lesson, explain-back feedback |
+| **Sarvam Chat LLM** (`sarvam-105b`) | English, Hindi | Q&A generation, path creation, step lesson, explain-back feedback, full Socratic tutor sessions (diagnostic → learning → final test → complete: Calvin cycle, 25 turns English and 33 turns Hindi) |
 | **Sarvam Prism** (`sarvam-prism`) | English, Hindi | Partial-credit answers, full-credit answers, missed points |
 | **Saaras STT** (`saaras:v4`) | English, Hindi | WAV samples and live browser recording; transcripts inserted into the answer box |
 | **Document AI OCR** | English, Hindi | Generated handwritten-style JPEG photos; English printed image |
@@ -104,17 +104,20 @@ The UI exposes 23 Indian language codes, but **only the following have been live
 
 Configured but **not** verified end to end: `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`, `ks-IN`, `sd-IN`, `sa-IN`, `sat-IN`, `mni-IN`, `brx-IN`, `mai-IN`, `doi-IN`.
 
+Additional local live checks (real Sarvam providers): full Socratic tutor sessions for the Calvin cycle in English (25 turns) and Hindi (33 turns), reaching diagnostic → learning → final test → complete with weak-areas summaries and no question marks in the final message. The tutor UI was checked at 390px and 360px phone widths (no horizontal overflow, exact `(i)` copy, saved state/resume dialog) and a session survived a page refresh.
+
 ---
 
 ## Features
 
 1. **Explain it in your own words** — Home's primary action opens a ready question; answer by typing, recording voice, or adding a handwriting photo, then see a 0–10 Prism score, covered points, missed points, feedback, and a model answer.
 2. **Learn Anything** — Enter a topic, level, and language to get a saved 5–7 step path. Each step opens lazily and is cached: a short lesson, **Listen**, quick-check MCQs, and **Explain it back**. A 6/10 or higher completes the step. Every lesson shows "AI generated, check important facts."
-3. **Today's 5 minutes** — Home card with up to 3 due mistakes or missed points, the next unfinished path step, and the daily streak. Review intervals move 1 → 3 → 7 days on success and reset to 1 day on failure.
-4. **Quizzes & Q&A sets** — Create from a topic, pasted text, PDF, JSON, or manual entry; background generation, edit mode, resume saved sessions, and four built-in English/Hindi sample sets.
-5. **Viva** — Reads the question aloud, grades your answer, asks one targeted follow-up on the highest-weight missed point, and grades the follow-up.
-6. **Read in another language** — Inline Sarvam Translate on lessons and feedback, with **Listen** on supported target languages.
-7. **Mistakes & weak subjects** — Quiz mistakes are tracked by normalized question hash; stats show streak, open mistakes, quiz/Q&A averages, weak subjects, and recent activity.
+3. **Socratic tutor mode (optional)** — Off by default on Learn Anything. Tick **Socratic tutor mode** to start a one-question-at-a-time session instead of a lesson path. A diagnostic comes first; the tutor then tracks each subskill from 0 to 5 with an overall percentage and focus, revisits old skills, and moves through **Diagnostic → Learning → Final test**. Levels rise only after two separate checks (at least one unprompted), all subskills must reach 4/5 before the final test, and the session ends with a weak-areas summary. Answer by text, voice, or photo; use **Listen**, **Harder**, **Easier**, **Just tell me**, **Show progress**, **Save state** (copy) and **Resume**. Sessions are saved server-side and survive refresh. Unchecked Learn Anything is unchanged.
+4. **Today's 5 minutes** — Home card with up to 3 due mistakes or missed points, the next unfinished path step, and the daily streak. Review intervals move 1 → 3 → 7 days on success and reset to 1 day on failure.
+5. **Quizzes & Q&A sets** — Create from a topic, pasted text, PDF, JSON, or manual entry; background generation, edit mode, resume saved sessions, and four built-in English/Hindi sample sets.
+6. **Viva** — Reads the question aloud, grades your answer, asks one targeted follow-up on the highest-weight missed point, and grades the follow-up.
+7. **Read in another language** — Inline Sarvam Translate on lessons and feedback, with **Listen** on supported target languages.
+8. **Mistakes & weak subjects** — Quiz mistakes are tracked by normalized question hash; stats show streak, open mistakes, quiz/Q&A averages, weak subjects, and recent activity.
 
 ---
 
@@ -125,8 +128,9 @@ Configured but **not** verified end to end: `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`,
 3. On Home, click **Explain it in your own words and see what you missed**. If your library is empty, Abhyas loads the English and Hindi sample sets and opens a Q&A question in your language.
 4. Type, record a voice answer, or upload a handwriting photo; click **Check my answer**.
 5. Try **What do you want to learn?** to create a real 5–7 step path, open a step, and submit **Explain it back**.
-6. Use **Read in another language** on a lesson or feedback block.
-7. Check **Today's 5 minutes** on Home to review missed points and continue your path.
+6. Still on **Learn Anything**, tick **Socratic tutor mode** (and its **(i)** note) to try one-question tutoring with a skill map, **Harder** / **Easier** / **Just tell me**, **Save state** and **Resume**.
+7. Use **Read in another language** on a lesson or feedback block.
+8. Check **Today's 5 minutes** on Home to review missed points and continue your path.
 
 ---
 
@@ -223,9 +227,9 @@ Open http://localhost:5173.
 ### Tests and build
 
 ```bash
-npm test -w server -- tests/unit   # unit tests (no MongoDB; 10 files / 42 tests)
+npm test -w server -- tests/unit   # unit tests (no MongoDB; 11 files / 61 tests)
 npm test -w server                 # full server suite including API tests (needs MongoDB)
-npm test -w client                 # client unit tests (4 files / 35 tests)
+npm test -w client                 # client unit tests (5 files / 41 tests)
 npm run build -w client            # TypeScript check + Vite production build
 ```
 
@@ -235,6 +239,7 @@ npm run build -w client            # TypeScript check + Vite production build
 
 - **Auth:** `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PATCH /auth/me`
 - **Learn Anything:** `GET /paths`, `POST /paths`, `GET /paths/:id`, `DELETE /paths/:id`, `POST /paths/:id/steps/:index/open`, `POST /paths/:id/steps/:index/quiz`, `POST /paths/:id/steps/:index/explain`
+- **Socratic tutor:** `GET /tutor`, `POST /tutor`, `GET /tutor/:id`, `DELETE /tutor/:id`, `POST /tutor/:id/answer`, `POST /tutor/:id/command`, `POST /tutor/resume`
 - **Quizzes & Q&A:** `GET/POST /quizzes`, `GET/PATCH/DELETE /quizzes/:id`, `POST /quizzes/:id/questions`, `GET/POST /quizzes/:id/attempts`, plus matching `/qna-sets` routes and `POST /qna-sets/:id/follow-up`, `POST /qna-sets/:id/follow-up/grade`
 - **Today's 5 Minutes:** `GET /today`, `POST /today/review`
 - **Mistakes, Stats & Samples:** `GET /mistakes`, `PATCH/DELETE /mistakes/:id`, `GET /stats`, `POST /samples`
@@ -252,3 +257,9 @@ npm run build -w client            # TypeScript check + Vite production build
 - Microphone voice input requires `localhost` or HTTPS.
 
 AI-generated lessons, questions, translations, and grades can be wrong. Verify important facts.
+
+---
+
+## Credits
+
+Socratic tutor mode is based on the **`socratic-tutor`** skill from [Jane Street's `agent_skills`](https://github.com/janestreet/agent_skills), used under the MIT License. The original [`SKILL.md`](server/src/skills/socratic-tutor/SKILL.md) and [`LICENSE.md`](server/src/skills/socratic-tutor/LICENSE.md) (Copyright © 2026 Jane Street Group, LLC) are copied unchanged into `server/src/skills/socratic-tutor/`; the licence text ships with the skill.
