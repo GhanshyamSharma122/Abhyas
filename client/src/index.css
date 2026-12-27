@@ -98,6 +98,12 @@
     color: var(--text);
   }
 
+  :lang(ur-IN) {
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: start;
+  }
+
   h1,
   h2,
   h3 {

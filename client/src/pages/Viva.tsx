@@ -225,7 +225,7 @@ export function Viva() {
               />
               <VoiceInput language={set.language} onTranscript={(text) => append(text, 'voice')} />
               <Button type="submit" loading={gradeFollow.isPending} disabled={!answer.trim()} className="w-full">
-                {gradeFollow.isPending ? en.viva.grading : en.viva.submit}
+                {en.viva.submit}
               </Button>
             </form>
           )
@@ -249,7 +249,7 @@ export function Viva() {
               disabled={!answer.trim()}
               className="w-full"
             >
-              {submit.isPending ? en.viva.grading : en.viva.submit}
+              {en.viva.submit}
             </Button>
           </form>
         ) : null}

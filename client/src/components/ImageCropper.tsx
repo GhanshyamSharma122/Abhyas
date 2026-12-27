@@ -54,8 +54,13 @@ export function ImageCropper({ file, onCancel, onCropped, onError }: ImageCroppe
 
   useEffect(() => {
     aliveRef.current = true;
+    const clearDrag = () => {
+      dragRef.current = null;
+    };
+    window.addEventListener('blur', clearDrag);
     return () => {
       aliveRef.current = false;
+      window.removeEventListener('blur', clearDrag);
     };
   }, []);
 
@@ -128,6 +133,8 @@ export function ImageCropper({ file, onCancel, onCropped, onError }: ImageCroppe
   function handlePointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (busy || !image) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    // Ignore a second finger or pointer landing mid-drag; the first drag keeps its pointer.
+    if (dragRef.current) return;
     const point = pointFromEvent(event);
     dragRef.current = { pointerId: event.pointerId, startX: point.x, startY: point.y };
     try {
@@ -226,6 +233,7 @@ export function ImageCropper({ file, onCancel, onCropped, onError }: ImageCroppe
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
+            onLostPointerCapture={handlePointerEnd}
           />
         ) : (
           <Spinner label={en.common.loading} className="h-8 w-8 text-primary" />

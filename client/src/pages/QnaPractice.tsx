@@ -286,7 +286,7 @@ export function QnaPractice() {
               onClick={() => submit.mutate()}
               className="w-full"
             >
-              <span>{submit.isPending ? en.practice.grading : en.practice.submit}</span>
+              <span>{en.practice.submit}</span>
             </Button>
           </div>
         )}
