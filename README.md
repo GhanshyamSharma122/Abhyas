@@ -82,7 +82,7 @@ Every AI capability goes through a dedicated provider module in `server/src/prov
 
 ## Tested languages (only what was verified)
 
-The UI exposes 23 Indian language codes, but **only the following have been live-tested**. Everything else is wired to the same providers but should be treated as unverified.
+The UI offers English and 22 Indian languages. **Only English and Hindi have been tested from start to finish.** For other languages, only the provider checks listed below have been run.
 
 ### End-to-end live browser checks
 
@@ -100,7 +100,7 @@ The UI exposes 23 Indian language codes, but **only the following have been live
 | **Saaras STT** (`saaras:v4`) | English, Hindi | WAV samples and live browser recording; transcripts inserted into the answer box |
 | **Document AI OCR** | English, Hindi | Generated handwritten-style JPEG photos; English printed image |
 | **Bulbul TTS** (`bulbul:v4-flash`) | English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu | All 11 returned valid WAV audio. Assamese (`as-IN`) requires beta access; Nepali (`ne-IN`) is unsupported and hides **Listen**. |
-| **Sarvam Translate** (`sarvam-translate:v1`) | English → Hindi, Nepali, Bengali | Only these directions/pairs were called successfully. Other target languages are untested. |
+| **Sarvam Translate** (`sarvam-translate:v1`) | English → Hindi, Nepali, Bengali; Hindi → English | Only these directions/pairs were called successfully. Other pairs are untested. |
 
 Configured but **not** verified end to end: `as-IN`, `ur-IN`, `ne-IN`, `kok-IN`, `ks-IN`, `sd-IN`, `sa-IN`, `sat-IN`, `mni-IN`, `brx-IN`, `mai-IN`, `doi-IN`.
 
