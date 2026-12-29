@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import { fetchSpeech } from '../api/media';
 import { toast } from '../components/ui/Toast';
 import { en } from '../i18n/en';
@@ -7,17 +7,24 @@ import type { Language } from '../types';
 export type AudioState = 'idle' | 'loading' | 'playing' | 'ready';
 
 // One module-level player for the whole app: only one sound plays at a time.
+type AudioSnapshot = {
+  state: AudioState;
+  owner: string | null;
+};
+
 type Listener = () => void;
 const listeners = new Set<Listener>();
-let currentState: AudioState = 'idle';
+const IDLE_SNAPSHOT: AudioSnapshot = { state: 'idle', owner: null };
+let currentSnapshot: AudioSnapshot = IDLE_SNAPSHOT;
 let requestId = 0;
 let abortController: AbortController | null = null;
 let currentAudio: HTMLAudioElement | null = null;
 let currentUrl: string | null = null;
 
-function setState(next: AudioState): void {
-  if (currentState === next) return;
-  currentState = next;
+function setState(next: AudioState, owner: string | null = currentSnapshot.owner): void {
+  const nextOwner = next === 'idle' ? null : owner;
+  if (currentSnapshot.state === next && currentSnapshot.owner === nextOwner) return;
+  currentSnapshot = next === 'idle' ? IDLE_SNAPSHOT : { state: next, owner: nextOwner };
   for (const listener of listeners) listener();
 }
 
@@ -28,8 +35,8 @@ function subscribe(listener: Listener): () => void {
   };
 }
 
-function getSnapshot(): AudioState {
-  return currentState;
+function getSnapshot(): AudioSnapshot {
+  return currentSnapshot;
 }
 
 function errorName(err: unknown): string {
@@ -61,17 +68,18 @@ function releaseAudio(): void {
 export function stopAudio(): void {
   requestId += 1;
   releaseAudio();
-  setState('idle');
+  setState('idle', null);
 }
 
 function activeRequestId(): number {
   return requestId;
 }
 
-function playAudio(text: string, language: Language): number {
-  stopAudio();
-  const myId = (requestId += 1);
-  setState('loading');
+function playAudio(text: string, language: Language, owner: string): number {
+  requestId += 1;
+  releaseAudio();
+  const myId = requestId;
+  setState('loading', owner);
   const controller = new AbortController();
   abortController = controller;
 
@@ -110,33 +118,35 @@ function playAudio(text: string, language: Language): number {
       if (errorName(err) === 'NotAllowedError') {
         // The browser blocked play() after the network wait. Keep the blob so
         // the next tap can play it (state "ready").
-        setState('ready');
+        setState('ready', owner);
         return;
       }
       fail();
       return;
     }
     if (myId !== requestId) return;
-    setState('playing');
+    setState('playing', owner);
   })();
 
   return myId;
 }
 
-function replayAudio(): boolean {
-  if (currentState !== 'ready' || !currentAudio) return false;
+function replayAudio(owner: string): boolean {
+  if (currentSnapshot.state !== 'ready' || currentSnapshot.owner !== owner || !currentAudio) {
+    return false;
+  }
   const myId = requestId;
   const audio = currentAudio;
-  setState('loading');
+  setState('loading', owner);
   audio.play().then(
     () => {
       if (myId !== requestId) return;
-      setState('playing');
+      setState('playing', owner);
     },
     (err: unknown) => {
       if (myId !== requestId) return;
       if (errorName(err) === 'NotAllowedError') {
-        setState('ready');
+        setState('ready', owner);
         return;
       }
       stopAudio();
@@ -154,8 +164,10 @@ export type UseAudioResult = {
 };
 
 export function useAudio(): UseAudioResult {
-  const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const owner = useId();
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   const ownedRef = useRef<number | null>(null);
+  const state: AudioState = snapshot.owner === owner ? snapshot.state : 'idle';
 
   useEffect(
     () => () => {
@@ -168,17 +180,22 @@ export function useAudio(): UseAudioResult {
     [],
   );
 
-  const play = useCallback((text: string, language: Language) => {
-    ownedRef.current = playAudio(text, language);
-  }, []);
+  const play = useCallback(
+    (text: string, language: Language) => {
+      ownedRef.current = playAudio(text, language, owner);
+    },
+    [owner],
+  );
 
   const replay = useCallback(() => {
-    if (replayAudio()) ownedRef.current = activeRequestId();
-  }, []);
+    if (replayAudio(owner)) ownedRef.current = activeRequestId();
+  }, [owner]);
 
   const stop = useCallback(() => {
-    ownedRef.current = null;
-    stopAudio();
+    if (ownedRef.current !== null && ownedRef.current === activeRequestId()) {
+      ownedRef.current = null;
+      stopAudio();
+    }
   }, []);
 
   return { state, play, replay, stop };
